@@ -136,7 +136,20 @@ td small{color:var(--muted);font-weight:400;font-size:12px}
 .tsum td.sel{outline:2px solid var(--ink);outline-offset:-2px}
 .tsum td:not(:first-child):hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .tsum .wn{color:var(--warn);font-weight:600}
-@media (max-width:820px){.tsamp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tvars{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.tvar{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:5px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:12px;line-height:1.35}
+.tvar:hover{border-color:var(--muted)}.tvar:focus-visible{outline:2px solid var(--ink)}
+.tvar.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tvar canvas{width:100%;height:92px;display:block;border-radius:3px}
+.tvar b{font:600 13px var(--f-body)}.tvar small{color:var(--muted);font-family:var(--f-mono);font-size:11px}
+.tvar .bd{display:flex;flex-wrap:wrap;gap:4px}.tvar .bd i{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:9px;background:color-mix(in srgb,var(--olive) 22%,transparent)}
+.tvar .bd i.w{background:color-mix(in srgb,var(--warn) 22%,transparent)}.tvar .bd i.p{background:color-mix(in srgb,var(--oak) 28%,transparent)}
+.tmat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.tmat table{width:100%}.tmat td,.tmat th{font-size:13px}.tmat ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.45}
+.tvt tr.vs td{background:color-mix(in srgb,var(--ink) 4%,transparent);font-weight:600}
+.tvt tbody tr:not(.vs){cursor:pointer}.tvt tbody tr:not(.vs):hover td{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.tvt td{font-size:12.5px}.tvt td:nth-child(2){min-width:230px}.tvt tr.pj td:first-child{box-shadow:inset 3px 0 0 var(--oak)}
+@media (max-width:820px){.tsamp{grid-template-columns:repeat(2,minmax(0,1fr))}.tmat{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -412,6 +425,8 @@ td small{color:var(--muted);font-weight:400;font-size:12px}
   <div class="tsamp" id="tsamp"></div>
   <h3>Раскладка по помещению</h3>
   <p style="font-size:14px;color:var(--muted);max-width:80ch">Сетка ставится так, чтобы подрезы у стен и у проёмов вышли как можно крупнее: на полу от центра комнаты, на стенах от пола целой плиткой, срез уходит под потолок. Шов 2 мм, пропил 3 мм. Обрезки от 60 мм идут в дело на противоположную стену. Запас на бой 3 %, для плитки длиной 1200 мм 5 %. В упаковке типовое число штук, по конкретной коллекции его нужно сверить.</p>
+  <p style="font-size:14px;margin:4px 0 2px"><b>Варианты для выбранного помещения.</b> Вариант 1 — принятый в проекте, дальше популярные форматы: 60×60, 60×120 (прямая и вразбежку 1/3), 80×80, 120×120, 30×60, 20×120 для пола; на стенах 30×60, 60×120 вертикально и горизонтально, 60×60, 20×60, «кабанчик». Направление подобрано то, где меньше узких подрезов. Нажмите на карточку — ниже покажется раскладка, расходники и остатки.</p>
+  <div class="tvars" id="tvars"></div>
   <div class="tctl">
     <label>Поверхность<select id="tSurf"></select></label>
     <label>Формат<select id="tFmt"></select></label>
@@ -423,11 +438,18 @@ td small{color:var(--muted);font-weight:400;font-size:12px}
   <div class="tbox"><canvas id="tcv" role="img" aria-label="Раскладка плитки по выбранной поверхности"></canvas></div>
   <div class="legend"><span><i style="background:transparent;border:2px solid #E08B2A"></i>подрезанная плитка, на ней ширина подреза, мм</span><span><i style="background:rgba(214,48,49,.45)"></i>узкий подрез: лучше сдвинуть сетку или взять другой формат</span><span><i style="background:rgba(130,80,200,.4)"></i>фигурный рез у проёма</span></div>
   <div class="stamp" id="tst"></div>
+  <div class="tmat" id="tmat"></div>
   <h3>Все помещения и форматы</h3>
   <p style="font-size:14px;color:var(--muted)">В ячейке: плиток в дело и упаковок к покупке, ниже число подрезов, самый узкий подрез и отход. Выделен формат, принятый в проекте. Нажмите на ячейку, чтобы увидеть её раскладку выше.</p>
   <div class="tbl"><table id="tsum" class="tsum"><tbody><tr><td>Считаю…</td></tr></tbody></table></div>
+  <h3>Варианты по всем помещениям</h3>
+  <p style="font-size:14px;color:var(--muted);max-width:80ch">Для каждого помещения все варианты с покупкой, отходом, остатками и главными расходниками. Остаток целых — плитка, что останется в упаковках, если не будет боя (запас на бой входит). Деловые обрезки — куски от 100×100 мм после раскроя, годятся на ремонт и мелкие подрезы. Нажмите на строку, чтобы открыть раскладку.</p>
+  <div class="tbl"><table id="tvt" class="tvt"><tbody><tr><td>Считаю…</td></tr></tbody></table></div>
   <h3>Итог по проекту</h3>
   <div class="tbl"><table id="ttot"><tbody><tr><td>Считаю…</td></tr></tbody></table></div>
+  <h3>Расходники по проекту</h3>
+  <p style="font-size:14px;color:var(--muted);max-width:80ch">Для форматов, принятых в проекте (вариант 1 в каждом помещении). Нормы — по техкартам Ceresit для шва 2 мм; клей и затирка с запасом 5–10 %. Перед покупкой проверьте ровность основания: от неё зависит расход клея.</p>
+  <div class="tbl"><table id="tcons"><tbody><tr><td>Считаю…</td></tr></tbody></table></div>
 </section>
 
 <script>
@@ -511,17 +533,61 @@ function tilePatch(g,size,kind,P,tw,th,frac,j,seed){const k=size/P;g.fillStyle=T
 /* ===== Расчёт раскладки плитки с подрезами ===== */
 const TJ=2,KERF=3,MINOFF=60;
 const TF=[ // L — длинная сторона, S — короткая, мм; pk — штук в типовой упаковке; pat — раскладка по умолчанию (сдвиг рядов в долях плитки)
- {id:"300×600",L:600,S:300,pk:6,pat:.5},
- {id:"600×600",L:600,S:600,pk:4,pat:0},
+ {id:"300×300",L:300,S:300,pk:12,pat:0,T:8},
+ {id:"450×450",L:450,S:450,pk:8,pat:0,T:8},
+ {id:"300×600",L:600,S:300,pk:6,pat:.5,T:9},
+ {id:"600×600",L:600,S:600,pk:4,pat:0,T:9},
  {id:"800×800",L:800,S:800,pk:3,pat:0},
  {id:"1200×1200",L:1200,S:1200,pk:2,pat:0},
- {id:"600×1200",L:1200,S:600,pk:2,pat:0},
+ {id:"600×1200",L:1200,S:600,pk:2,pat:0,T:9},
  {id:"300×900",L:900,S:300,pk:5,pat:1/3},
  {id:"200×1200",L:1200,S:200,pk:6,pat:1/3},
- {id:"200×600",L:600,S:200,pk:12,pat:1/3},
- {id:"297×598",L:600,S:300,pk:8,pat:0},
+ {id:"200×600",L:600,S:200,pk:12,pat:1/3,T:8},
+ {id:"297×598",L:600,S:300,pk:8,pat:0,T:8},
  {id:"150×900",L:900,S:150,pk:8,pat:1/3},
- {id:"75×300",L:300,S:75,pk:44,pat:.5}];
+ {id:"75×300",L:300,S:75,pk:44,pat:.5,T:7}];
+/* Варианты по помещениям: [формат, сдвиг рядов, направление]; "proj" — принятый в проекте; без направления — берётся лучшее из двух */
+const TVAR={floor:[["proj"],["600×600",0],["600×1200",0],["600×1200",1/3],["800×800",0],["1200×1200",0],["300×600",.5],["200×1200",1/3]],
+ wall:[["proj"],["600×1200",0,"y"],["600×1200",0,"x"],["600×600",0],["300×600",.5,"x"],["200×600",0,"x"],["75×300",.5,"x"]]};
+const tScore=L=>L.narrow*1000+L.complex*20+L.waste*100;
+function tVariants(sf){const out=[],seen=new Set();
+ TVAR[sf.wall?"wall":"floor"].forEach(v=>{const f=TF.find(x=>x.id===(v[0]==="proj"?sf.proj:v[0]));let o,L;
+  if(v[0]==="proj"){o=defOpt(sf,f);L=tileLayout(sf,f,o)}
+  else if(v[2]||f.L===f.S){o={dir:v[2]||sf.dir,pat:v[1]};L=tileLayout(sf,f,o)}
+  else{const a=tileLayout(sf,f,{dir:"x",pat:v[1]}),b=tileLayout(sf,f,{dir:"y",pat:v[1]});L=tScore(a)<=tScore(b)?a:b;o={dir:L.dir,pat:v[1]}}
+  const key=f.id+"|"+o.dir+"|"+(+o.pat).toFixed(2);if(seen.has(key))return;seen.add(key);
+  out.push({f,o,L,M:tileMat(L),proj:v[0]==="proj"})});
+ out.forEach((v,i)=>v.n=i+1);
+ const bw=Math.min(...out.map(v=>v.L.waste)),bs=Math.min(...out.map(v=>tScore(v.L)));
+ out.forEach(v=>{v.best=v.L.waste-bw<.005;v.top=tScore(v.L)===bs});return out}
+/* Расходники и остатки для раскладки. Нормы клея — Ceresit CM 11/CM 17 (гребёнка 6/8/10/12 мм → 2,7/3,5/4,2/5,1 кг/м²), для крупного формата + обмазка тыльной стороны;
+   затирка: (A+B)/(A·B) × шов × толщина × 1,6 кг/м² */
+function tileMat(L){const f=L.f,sf=L.sf,A=L.area,wall=!!sf.wall,big=f.L>=1200||f.S>=800,wet=sf.id.startsWith("bath"),M=sf.rects[0];
+ const comb=f.L<=300?6:f.L<=600?(wall?8:10):12,gk={6:2.7,8:3.5,10:4.2,12:5.1}[comb]+(big?1.5:0),glueKg=A*gk*1.05;
+ const T=f.T||9,grKg=(f.L+f.S)/(f.L*f.S)*TJ*T*1.6*A*1.1;
+ const svp=f.L>=600,cpt=Math.ceil(f.L/400)+Math.ceil(f.S/400);
+ const clips=svp?Math.ceil(L.tiles*cpt*1.1/100)*100:0,wedges=svp?Math.max(100,Math.ceil(Math.min(clips,300)/100)*100):0,cross=svp?0:Math.ceil(L.tiles*1.3/100)*100;
+ let wpA=0,tape=0,seal=0;const W=(M[2]-M[0])/1000,H=(M[3]-M[1])/1000;
+ if(sf.id==="bathF"){const per=2*(W+H);wpA=A+per*.3;tape=per;seal=per-.8}
+ else if(sf.id==="bathW4"){wpA=W*2;tape=4+W;seal=2.75+1.7}
+ else if(wet&&wall)seal=2.75;
+ let prof=0;(sf.holes||[]).forEach(h=>{if(h[3]>=2400)prof+=(2*(h[3]-h[1])+(h[2]-h[0]))/1000});
+ const thr=wall?[]:sf.rects.slice(1).map(r=>Math.max(r[2]-r[0],r[3]-r[1])/1000);
+ const spare=L.packs*f.pk-L.tiles,tA=f.L*f.S/1e6,off=(L.pool||[]).filter(p=>Math.min(p[0],p[1])>=100).sort((a,b)=>b[0]*b[1]-a[0]*a[1]);
+ const offM2=off.reduce((t,p)=>t+p[0]*p[1],0)/1e6,usedM2=L.tiles*tA*(1-L.waste);
+ const need=[];
+ need.push("все упаковки из одной партии: одинаковые тон и калибр на коробке");
+ if(f.L>=1200)need.push("плиткорез с длиной реза от 1300 мм или шина с болгаркой; вакуумные присоски, класть вдвоём");
+ if(f.L>=1200)need.push("основание: перепад не больше 2 мм на 2 м, иначе выравнивающая смесь");else if(f.L>=600)need.push("основание: перепад не больше 3 мм на 2 м");
+ if(f.L>=600&&L.pat>.4)need.push("сдвиг 1/2 у длинной плитки даёт перепады из-за выгиба: производители советуют сдвиг не больше 1/3");
+ if(L.complex)need.push("фигурные резы у проёмов ("+L.complex+" шт): болгарка с алмазным диском по керамограниту");
+ if(L.narrow)need.push("узких подрезов "+L.narrow+": лучше другой вариант или сдвиг сетки");
+ if(wet)need.push("алмазные коронки под выводы труб Ø 20–35 мм"+(sf.id==="bathF"?"; уклон к трапу 1–2 %":""));
+ if(wet&&sf.id!=="bathF"&&sf.id!=="bathW4")need.push("гидроизоляция этой стены — только полоса 300 мм от пола, она учтена в расчёте пола");
+ if(thr.length)need.push("в проёмах плитка разных комнат стыкуется: профиль-разделитель или ровный шов по оси двери");
+ return{A,comb,gk,glueKg,glueBags:Math.ceil(glueKg/25),glueCls:big?"C2TE S1, эластичный":wall?"C2T":"C2TE",T,grKg,grPk:Math.ceil(grKg/2),svp,clips,wedges,cross,
+  primL:A*.2*(wpA?2:1),wpA,wpKg:wpA*1.4,tape,seal,sealTb:seal?Math.ceil(seal/10):0,prof,profSt:prof?Math.ceil(prof/2.5):0,thr,
+  spare,spareM2:spare*tA,offN:off.length,offM2,offBig:off[0]?Math.round(off[0][0])+"×"+Math.round(off[0][1]):null,wasteM2:Math.max(0,L.tiles*tA-usedM2-offM2),need}}
 const SURF=[ // rects: первый — основная комната (от неё строится сетка), остальные — пороги в проёмах; holes — проёмы в стене
  {id:"liv",name:"Кухня-гостиная, пол",mat:"devon",dir:"x",proj:"600×600",rects:[[340,3660,7320,8760],[7320,7900,7620,8750],[0,6700,340,8400]]},
  {id:"kid",name:"Детская, пол",mat:"oak",dir:"x",proj:"200×600",rects:[[340,360,4780,3460],[3700,3460,4600,3660]]},
@@ -584,7 +650,7 @@ function tileLayout(sf,f,o){
  const area=rects.reduce((s,r)=>s+(r[2]-r[0])*(r[3]-r[1]),0)-holes.reduce((s,h)=>s+rects.reduce((t,r)=>{const q=rI(r,h);return t+(q?(q[2]-q[0])*(q[3]-q[1]):0)},0),0);
  const res=f.L>=1200?.05:.03,buy=Math.ceil(tiles*(1+res)),packs=Math.ceil(buy/f.pk),tA=f.L*f.S/1e6;
  return{f,sf,dir,pat,rot,cells,tiles,full:cells.filter(c=>c.full).length,cuts:cut.length,complex:cut.filter(c=>!c.simple).length,narrow,minP:minP<1e9?Math.round(minP):null,cutLen:cutLen/1000,area:area/1e6,
-  waste:1-used/(tiles*tA),buy,packs,m2:packs*f.pk*tA,tx,ty,bb,rects,holes}}
+  waste:1-used/(tiles*tA),buy,packs,m2:packs*f.pk*tA,tx,ty,bb,rects,holes,pool:pool.slice()}}
 function defOpt(sf,f){if(sf.popt&&f.id===sf.proj)return sf.popt;return{dir:f.L===f.S?sf.dir:(sf.wall?(f.L>=1200?"y":"x"):sf.dir),pat:sf.wall&&f.L>=1200?0:f.pat}}
 
 /* ===== Лист 6а: образцы, раскладка, сводка ===== */
@@ -598,7 +664,7 @@ const SAMP=[["devon","Devon чёрный 60×60","кухня-гостиная",6
 SAMP.forEach((s,i)=>{const f=document.createElement("figure"),c=document.createElement("canvas");c.width=c.height=560;f.appendChild(c);
   f.insertAdjacentHTML("beforeend",`<figcaption>${s[1]}<br><small>${s[2]}</small></figcaption>`);$("tsamp").appendChild(f);
   tilePatch(c.getContext("2d"),560,s[0],1200,s[3],s[4],s[5],2,i*1000+7)});
-SURF.forEach((s,i)=>$("tSurf").add(new Option(s.name,i)));TF.forEach((f,i)=>$("tFmt").add(new Option(f.id,i)));
+SURF.forEach((s,i)=>$("tSurf").add(new Option(s.name,i)));TF.forEach((f,i)=>$("tFmt").add(new Option(f.id+(f.id==="600×1200"?" (60×120)":""),i)));
 const rectPx=(sf,bb,k,pad,r)=>sf.wall?[pad+(r[0]-bb[0])*k,pad+(bb[3]-r[3])*k,(r[2]-r[0])*k,(r[3]-r[1])*k]:[pad+(r[0]-bb[0])*k,pad+(r[1]-bb[1])*k,(r[2]-r[0])*k,(r[3]-r[1])*k];
 function setSel(si,fi,keep){const sf=SURF[si],f=TF[fi],d=defOpt(sf,f);$("tSurf").value=si;$("tFmt").value=fi;
   $("tDir").innerHTML="";(sf.wall?[["x","длинной стороной горизонтально"],["y","длинной стороной вертикально"]]:[["x","длинной стороной слева направо"],["y","длинной стороной сверху вниз"]]).forEach(o=>$("tDir").add(new Option(o[1],o[0])));
@@ -622,17 +688,70 @@ function draw(){const sf=SURF[+$("tSurf").value],f=TF[+$("tFmt").value];
   const M=sf.rects[0],pm=rectPx(sf,bb,k,pad,M);g.fillStyle=css("--oak");g.font="500 12px 'JetBrains Mono',monospace";g.textAlign="center";g.textBaseline="alphabetic";
   g.fillText((M[2]-M[0])+" мм",pm[0]+pm[2]/2,pad-12);g.save();g.translate(pad-14,pm[1]+pm[3]/2);g.rotate(-Math.PI/2);g.fillText((M[3]-M[1])+" мм",0,0);g.restore();
   if(sf.wall){g.fillStyle=css("--muted");g.font="500 11px Manrope,system-ui";g.textAlign="left";g.fillText("пол",pad,H-12);g.textAlign="right";g.fillText("плитка до 2750",W-pad,pad-12)}
-  $("tst").innerHTML=[["Площадь",FMT(L.area)+" м²"],["Плиток в дело",L.tiles+" шт: целых "+L.full+", подрезов "+L.cuts],["Купить",L.buy+" шт = "+L.packs+" уп. ("+FMT(L.m2)+" м²)"],["Отход",Math.round(L.waste*100)+" %"],["Резы",FMT(L.cutLen)+" п.м"],["Самый узкий подрез",(L.minP||"—")+" мм"+(L.narrow?", узких "+L.narrow:"")],["Раскладка",patName(L.pat)]].map(s=>`<div><span class="eyebrow">${s[0]}</span><b class="mono">${s[1]}</b></div>`).join("");
+  $("tst").innerHTML=[["Площадь",FMT(L.area)+" м²"],["Плиток в дело",L.tiles+" шт: целых "+L.full+", подрезов "+L.cuts],["Купить",L.buy+" шт = "+L.packs+" уп. ("+FMT(L.m2)+" м²)"],["Отход",Math.round(L.waste*100)+" %"],["Резы",FMT(L.cutLen)+" п.м"],["Самый узкий подрез",(L.minP||"—")+" мм"+(L.narrow?", узких "+L.narrow:"")],["Раскладка",patName(L.pat)],["Остаток целых",(()=>{const m=tileMat(L);return m.spare+" шт ("+FMT(m.spareM2)+" м²)"})()]].map(s=>`<div><span class="eyebrow">${s[0]}</span><b class="mono">${s[1]}</b></div>`).join("");
+  matBox(L);markVar();
   document.querySelectorAll("#tsum td.sel").forEach(t=>t.classList.remove("sel"));const sc=document.querySelector(`#tsum td[data-s="${$("tSurf").value}"][data-f="${$("tFmt").value}"]`);if(sc)sc.classList.add("sel")}
+const patV=p=>String(p>.49?.5:p>.3?.3333333333:p>.2?.25:0);
+const fName=f=>f.id+(f.id==="600×1200"?" (60×120)":"");
+const dirName=(sf,v)=>v.f.L===v.f.S?"":sf.wall?(v.o.dir==="y"?", вертикально":", горизонтально"):(v.o.dir==="y"?", длинной стороной ↕":", длинной стороной ↔");
+const VC={};const varsOf=si=>VC[si]||(VC[si]=tVariants(SURF[si]));
+function showVar(si,n){const v=varsOf(si)[n-1];setSel(si,TF.indexOf(v.f));$("tDir").value=v.o.dir;$("tPat").value=patV(v.o.pat);draw()}
+function thumb(c,v){const L=v.L,sf=L.sf,bb=sf.rects.reduce((b,r)=>[Math.min(b[0],r[0]),Math.min(b[1],r[1]),Math.max(b[2],r[2]),Math.max(b[3],r[3])],[1e9,1e9,-1e9,-1e9]);
+  const dpr=Math.min(2,devicePixelRatio||1),cw=c.clientWidth||160,chh=92;c.width=cw*dpr;c.height=chh*dpr;const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+  const k=Math.min((cw-6)/(bb[2]-bb[0]),(chh-6)/(bb[3]-bb[1])),ox=(cw-(bb[2]-bb[0])*k)/2,oy=(chh-(bb[3]-bb[1])*k)/2;
+  const P=r=>{r=L.rot?[r[1],r[0],r[3],r[2]]:r;return sf.wall?[ox+(r[0]-bb[0])*k,oy+(bb[3]-r[3])*k,(r[2]-r[0])*k,(r[3]-r[1])*k]:[ox+(r[0]-bb[0])*k,oy+(r[1]-bb[1])*k,(r[2]-r[0])*k,(r[3]-r[1])*k]};
+  g.fillStyle="#8a847b";sf.rects.forEach(r=>{const a=P(L.rot?[r[1],r[0],r[3],r[2]]:r);g.fillRect(...a)});
+  L.cells.forEach(cl=>cl.fr.forEach(q=>{const a=P(q);g.fillStyle=cl.full?"#e9e4da":!cl.simple?"#b79be0":cl.small?"#e07a7a":"#f0c48f";g.fillRect(a[0]+.4,a[1]+.4,Math.max(.5,a[2]-.8),Math.max(.5,a[3]-.8))}));
+  (sf.holes||[]).forEach(h=>{const a=P(L.rot?[h[1],h[0],h[3],h[2]]:h);g.fillStyle=css("--paper");g.fillRect(...a)})}
+function renderVars(){const si=+$("tSurf").value,V=varsOf(si),box=$("tvars");box.innerHTML="";
+  V.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="tvar";b.dataset.n=v.n;
+    const bd=[v.proj?'<i class="p">в проекте</i>':"",v.top?"<i>лучший по подрезам</i>":"",v.best&&!v.top?"<i>меньше отхода</i>":"",v.L.narrow?'<i class="w">узких '+v.L.narrow+"</i>":""].join("");
+    b.innerHTML='<b>Вариант '+v.n+'</b><canvas></canvas><span>'+fName(v.f)+", "+patName(v.L.pat)+dirName(SURF[si],v)+'</span><small>'+v.L.tiles+" шт · "+v.L.packs+" уп · отход "+Math.round(v.L.waste*100)+" %<br>клей "+v.M.glueBags+" меш. · остаток "+v.M.spare+' шт</small><span class="bd">'+bd+"</span>";
+    b.addEventListener("click",()=>showVar(si,v.n));box.appendChild(b);thumb(b.querySelector("canvas"),v)});markVar()}
+function markVar(){const si=+$("tSurf").value,V=VC[si];if(!V)return;const f=TF[+$("tFmt").value],d=$("tDir").value,p=+$("tPat").value;
+  document.querySelectorAll("#tvars .tvar").forEach(b=>{const v=V[b.dataset.n-1];b.classList.toggle("on",v.f===f&&(f.L===f.S||v.o.dir===d)&&Math.abs(v.o.pat-p)<.02)})}
+function matBox(L){const m=tileMat(L),f=L.f,K=n=>FMT(n),rows=[
+  ["Плитка "+fName(f),L.buy+" шт = "+L.packs+" уп. по "+f.pk+" шт ("+K(L.m2)+" м²)","в дело "+L.tiles+" шт + запас на бой "+(L.buy-L.tiles)],
+  ["Плиточный клей "+m.glueCls,K(m.glueKg)+" кг = "+m.glueBags+" меш. по 25 кг","гребёнка "+m.comb+" мм, "+K(m.gk)+" кг/м²"+(f.L>=1200||f.S>=800?", с обмазкой плитки":"")],
+  ["Затирка цементная CG2WA",K(m.grKg)+" кг = "+m.grPk+" уп. по 2 кг","шов 2 мм, толщина плитки "+m.T+" мм"+(L.sf.id.startsWith("bath")?"; в душе лучше эпоксидная":"")],
+  m.svp?["СВП: клипсы 2 мм",m.clips+" шт","по "+(Math.ceil(f.L/400)+Math.ceil(f.S/400))+" на плитку; клинья многоразовые "+m.wedges+" шт"]:["Крестики 2 мм",m.cross+" шт","для мелкого формата СВП не нужна"],
+  ["Грунтовка глубокого проникновения",K(m.primL)+" л","0,2 л/м²"+(m.wpA?", и под гидроизоляцию":"")],
+  m.wpA?["Гидроизоляция, мастика",K(m.wpKg)+" кг","2 слоя, 1,4 кг/м² на "+K(m.wpA)+" м²"+(L.sf.id==="bathF"?" (пол и 300 мм на стены)":" (зона душа до 2 м)")]:null,
+  m.tape?["Гидроизоляционная лента",K(m.tape)+" м","углы пол-стена"+(L.sf.id==="bathW4"?", вертикальные углы душа и край ванны":"")+"; манжеты — по числу выводов"]:null,
+  m.seal?["Санитарный силикон",m.sealTb+" туб. 280 мл",K(m.seal)+" м шва: углы"+(L.sf.id==="bathW4"?" и примыкание ванны":"")]:null,
+  m.prof?["Профиль на внешние углы откосов",m.profSt+" шт по 2,5 м",K(m.prof)+" м: откосы окна"]:null,
+  m.thr.length?["Профиль-разделитель в проёмах",m.thr.length+" шт, "+K(m.thr.reduce((a,b)=>a+b,0))+" м","между полами разных комнат"]:null].filter(Boolean);
+  $("tmat").innerHTML='<div><span class="eyebrow">Расходники</span><div class="tbl"><table><thead><tr><th>Что</th><th class="num">Сколько</th><th>Норма, примечание</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td><td style="color:var(--muted)">'+r[2]+"</td></tr>").join("")+"</tbody></table></div></div>"+
+   '<div><span class="eyebrow">Остатки</span><div class="tbl"><table><tbody>'+
+   [["Целых плиток в упаковках",m.spare+" шт, "+K(m.spareM2)+" м²"],["Деловые обрезки от 100×100",m.offN?m.offN+" шт, "+K(m.offM2)+" м², крупный "+m.offBig+" мм":"нет"],["Отход всего",K(m.offM2+m.wasteM2)+" м² ("+Math.round(L.waste*100)+" %), из них в мусор "+K(m.wasteM2)+" м²"]].map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+r[1]+"</td></tr>").join("")+
+   '</tbody></table></div><span class="eyebrow" style="display:block;margin-top:12px">Что ещё нужно</span><ul>'+m.need.map(x=>"<li>"+x+"</li>").join("")+"</ul></div>"}
+function varTable(){const tb=$("tvt");tb.innerHTML="<thead><tr><th>Вариант</th><th>Формат, раскладка</th><th class='num'>В дело / купить</th><th class='num'>м² к покупке</th><th class='num'>Подрезов, мин.</th><th class='num'>Отход</th><th class='num'>Остаток целых</th><th class='num'>Деловые обрезки</th><th class='num'>Клей</th><th class='num'>Затирка</th><th class='num'>СВП / крестики</th></tr></thead><tbody></tbody>";
+  let i=0;(function st(){if(i>=SURF.length)return;const sf=SURF[i],V=varsOf(i),si=i,body=tb.tBodies[0];
+    body.insertAdjacentHTML("beforeend",'<tr class="vs"><td colspan="11">'+sf.name+" · "+FMT(V[0].L.area)+" м²</td></tr>");
+    V.forEach(v=>{const tr=document.createElement("tr");if(v.proj)tr.className="pj";const L=v.L,m=v.M;
+      tr.innerHTML="<td>"+v.n+(v.proj?" · проект":"")+(v.top?" ★":"")+"</td><td>"+fName(v.f)+", "+patName(L.pat)+dirName(sf,v)+'</td><td class="num">'+L.tiles+" / "+L.buy+" шт ("+L.packs+' уп)</td><td class="num">'+FMT(L.m2)+'</td><td class="num">'+L.cuts+", "+(L.minP||"—")+" мм"+(L.narrow?' <b style="color:var(--warn)">узких '+L.narrow+"</b>":"")+'</td><td class="num">'+Math.round(L.waste*100)+' %</td><td class="num">'+m.spare+" шт</td><td class=\"num\">"+(m.offN?m.offN+" шт, "+FMT(m.offM2)+" м²":"—")+'</td><td class="num">'+m.glueBags+" меш.</td><td class=\"num\">"+m.grPk+" уп.</td><td class=\"num\">"+(m.svp?m.clips+" клипс":m.cross+" крест.")+"</td>";
+      tr.title="Открыть раскладку";tr.addEventListener("click",()=>{showVar(si,v.n);$("tvars").scrollIntoView({behavior:"smooth",block:"start"})});body.appendChild(tr)});
+    i++;setTimeout(st,0)})()}
+function consTable(){const P=SURF.map((sf,i)=>varsOf(i)[0]),S=k=>P.reduce((t,v)=>t+v.M[k],0),K=n=>FMT(n);
+  const glue={};P.forEach(v=>{const c=v.M.glueCls;glue[c]=(glue[c]||0)+v.M.glueKg});
+  const where=f=>SURF.filter((sf,i)=>f(P[i])).map(sf=>sf.name.replace(", пол"," (пол)").replace("Санузел, ","санузел: ")).join("; ");
+  const rows=[...Object.keys(glue).map(c=>["Плиточный клей "+c,K(glue[c])+" кг = "+Math.ceil(glue[c]/25)+" меш. 25 кг",where(v=>v.M.glueCls===c)]),
+   ["Затирка цементная CG2WA",K(S("grKg"))+" кг = "+Math.ceil(S("grKg")/2)+" уп. 2 кг","цвет под каждую плитку: считать по помещениям в таблице выше"],
+   ["Клипсы СВП 2 мм",S("clips")+" шт",where(v=>v.M.svp)],["Клинья СВП многоразовые",Math.max(...P.map(v=>v.M.wedges))+" шт","переносятся из комнаты в комнату"],
+   ...(S("cross")?[["Крестики 2 мм",S("cross")+" шт",where(v=>!v.M.svp)]]:[]),["Грунтовка",K(S("primL"))+" л = "+Math.ceil(S("primL")/10)+" канистр 10 л","все поверхности"],
+   ["Гидроизоляционная мастика",K(S("wpKg"))+" кг","санузел: пол и зона душа"],["Гидроизоляционная лента",K(S("tape"))+" м","санузел"],
+   ["Санитарный силикон",S("sealTb")+" туб.","санузел"],["Профиль на углы откосов",S("profSt")+" шт по 2,5 м","санузел, окно"],
+   ["Профиль-разделитель",P.reduce((t,v)=>t+v.M.thr.length,0)+" шт","дверные проёмы"]];
+  $("tcons").innerHTML="<thead><tr><th>Материал</th><th class='num'>Сколько</th><th>Где</th></tr></thead><tbody>"+rows.map(r=>"<tr><td>"+r[0]+'</td><td class="num">'+r[1]+'</td><td style="color:var(--muted)">'+r[2]+"</td></tr>").join("")+"</tbody>"}
 ["tPat","tDir","tMat","tCuts"].forEach(id=>$(id).addEventListener("change",draw));
-$("tSurf").addEventListener("change",()=>{const s=+$("tSurf").value;setSel(s,TF.findIndex(f=>f.id===SURF[s].proj))});
+$("tSurf").addEventListener("change",()=>{const s=+$("tSurf").value;setSel(s,TF.findIndex(f=>f.id===SURF[s].proj));renderVars()});
 $("tFmt").addEventListener("change",()=>setSel(+$("tSurf").value,+$("tFmt").value));
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
-setSel(0,TF.findIndex(f=>f.id===SURF[0].proj));
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{draw();renderVars()},150)});
+setSel(0,TF.findIndex(f=>f.id===SURF[0].proj));renderVars();
 // сводная таблица: по одной поверхности за шаг, чтобы страница не подвисала
 const tb=$("tsum");tb.innerHTML="<thead><tr><th>Поверхность</th>"+TF.map(f=>`<th class="num">${f.id}</th>`).join("")+"</tr></thead><tbody></tbody>";
 const RES={};let si=0;
-(function step(){if(si>=SURF.length){totals();return}const sf=SURF[si],tr=document.createElement("tr");let area=0;
+(function step(){if(si>=SURF.length){totals();consTable();varTable();return}const sf=SURF[si],tr=document.createElement("tr");let area=0;
   TF.forEach((f,fi)=>{const r=tileLayout(sf,f,defOpt(sf,f));area=r.area;RES[sf.id+"|"+f.id]=r;const td=document.createElement("td");td.className="num"+(f.id===sf.proj?" pj":"");td.dataset.s=si;td.dataset.f=fi;
     td.innerHTML=`<b>${r.tiles}</b> шт · <b>${r.packs}</b> уп<br><small>подрезов ${r.cuts}, мин. ${r.minP||"—"} мм, отход ${Math.round(r.waste*100)} %</small>${r.narrow?`<br><small class="wn">узких ${r.narrow}</small>`:""}`;
     td.title=sf.name+", "+f.id+", "+patName(r.pat);td.addEventListener("click",()=>{setSel(+td.dataset.s,+td.dataset.f);$("tcv").scrollIntoView({behavior:"smooth",block:"center"})});tr.appendChild(td)});
