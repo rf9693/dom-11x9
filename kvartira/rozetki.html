@@ -132,7 +132,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
-<title>Розетки спальни</title>
+<title>Розетки квартиры</title>
 <style>
 :root{
   --bg:#F2F2F0; --paper:#FFFFFF; --ink:#212427; --muted:#6A6E72; --line:#DCDDDA;
@@ -241,6 +241,10 @@ const SWING=[[[6830,5840],[6830,5240],[7430,5840]],[[6830,4640],[6830,5240],[743
   [[10070,3540],[10070,4140],[9470,3540]],[[10070,5440],[10070,4840],[9470,5440]],
   [[1350,4360],[1350,5060],[2050,4360]],[[4170,800],[4170,1500],[4870,800]]];
 /* мебель: r — габарит на плане, h — высота, z0 — от пола, k — тип для 3D */
+/* розетка: стена a|b|v|g (север/восток/юг/запад), u — ось по стене (x или y), z — высота оси, p — постов */
+const SO=(room,n,w,u,z,p=2)=>{const R=ROOMS.find(q=>q.id===room).r,h=p*40;
+  const r=w==="a"?[u-h,R[1],u+h,R[1]+15]:w==="v"?[u-h,R[3]-15,u+h,R[3]]:w==="b"?[R[2]-15,u-h,R[2],u+h]:[R[0],u-h,R[0]+15,u+h];
+  return {room,n,r,h:80,z0:z,k:"socket",c:"white"}};
 const F=[
   // гостиная
   /* 30.11.2026 по эскизам заказчика: шкаф-портал вокруг проёма 1200, подоконник продлён в стол до угла, диван у северной стены, ТВ напротив */
@@ -275,6 +279,24 @@ const F=[
   {room:"bed",n:"Зеркало овальное над столиком",r:[8355,1900,8370,2500],h:1000,z0:900,k:"mirror",c:"steel"},
   {room:"bed",n:"Стул букле",r:[7250,1980,7700,2430],h:820,k:"chair",c:"boucle",face:"e"},
   {room:"bed",n:"Телевизор 60″ на стене напротив кровати",r:[5260,3480,6640,3520],h:800,z0:950,k:"tv",c:"black"},
+  /* розетки общих комнат (планировка одна для всех дизайнов), 30.11.2026 */
+  SO("liv","Розетки тройные за телевизором: ТВ, приставка, резерв","a",4400,1300,3),
+  SO("liv","Розетки двойные в ТВ-тумбе: саундбар, роутер","a",3900,450),
+  SO("liv","Розетка двойная низко у шкафа-портала: пылесос, гирлянда","a",5950,300),
+  SO("liv","Розетки двойные с USB-C над столом-подоконником: ноутбук, лампа, зарядка","g",6770,950),
+  SO("liv","Розетка двойная у дивана слева: торшер, зарядка","v",3150,300),
+  SO("liv","Розетка двойная у дивана справа: зарядка, лампа","v",5600,300),
+  SO("kit","Розетки двойные с USB-C у рабочей зоны на подоконнике: ноутбук, блендер","a",8880,950),
+  SO("kit","Розетка одинарная в модуле под варочной панелью: электроподжиг (не ближе 0,5 м к газовой трубе)","b",1000,300,1),
+  SO("kit","Розетка одинарная в шкафу над панелью: вытяжка","b",1000,2350,1),
+  SO("kit","Розетки тройные над столешницей: чайник, кофемашина, мелкая техника","b",1450,1100,3),
+  SO("kit","Розетка одинарная в соседнем модуле: посудомоечная машина","b",1450,300,1),
+  SO("kit","Розетка одинарная в верхнем шкафу: блок питания подсветки столешницы","b",2300,2350,1),
+  SO("kit","Розетка одинарная в шкафчике над холодильником: холодильник","g",2200,2200,1),
+  SO("kit","Розетки двойные в колонне над СВЧ: духовой шкаф (отдельная линия 16 А) и СВЧ","g",2820,2000),
+  SO("bath","Розетки двойные IP44 с крышкой у раковины: стиральная машина (линия 16 А), фен — через УЗО 30 мА","v",10430,1000),
+  SO("bath","Розетка одинарная IP44 для электрического полотенцесушителя (если водяной — не нужна)","a",10250,1100,1),
+  SO("hall","Розетка двойная низко у двери в спальню: пылесос, зарядка робота-пылесоса","a",8200,300),
   /* розетки по эскизу: z — высота центра, мм */
   {room:"bed",n:"Розетка двойная над тумбой",r:[4800,200,4960,215],h:80,z0:500,k:"socket",c:"white"},
   {room:"bed",n:"Розетка двойная над тумбой",r:[6980,200,7140,215],h:80,z0:500,k:"socket",c:"white"},
@@ -898,142 +920,145 @@ if(typeof module!=="undefined")module.exports=KV;
 </script>
 <main class="wrap">
   <header style="display:grid;gap:10px">
-    <div class="eyebrow">Квартира 53,76 м² · спальня · лист электрика</div>
-    <h1>Розетки спальни: план и развёртки стен</h1>
+    <div class="eyebrow">Квартира 53,76 м² · лист электрика</div>
+    <h1>Розетки квартиры: планы, развёртки стен, привязки</h1>
     <p class="lead" id="lead"></p>
-    <nav class="nav"><a class="pri" href="kvartira.html">← Проект квартиры</a><a href="#plan-s">План</a><a href="#wA">Стена А</a><a href="#wB">Стена Б</a><a href="#wV">Стена В</a><a href="#wG">Стена Г</a><a href="#tbl">Таблица</a></nav>
+    <nav class="nav" id="nav"><a class="pri" href="kvartira.html">← Проект квартиры</a></nav>
   </header>
-  <section class="sheet" id="plan-s">
-    <header><h2>План спальни</h2><span id="psz"></span></header>
-    <div class="legend"><span><i></i>розетка (номер — как в таблице)</span><span><i class="l"></i>светильник на стене</span><span><i class="o"></i>окно, балконная дверь</span><span><i class="f"></i>мебель</span></div>
-    <svg class="dwg" id="plan"></svg>
-  </section>
-  <div class="grid2" id="els"></div>
+  <div id="rooms" style="display:grid;gap:28px"></div>
   <section class="sheet" id="tbl">
     <header><h2>Таблица розеток</h2><span id="tsum"></span></header>
-    <div class="tw"><table><thead><tr><th>№</th><th>Стена</th><th>Что</th><th>Постов</th><th>Высота оси</th><th>Ось от левого угла</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>№</th><th>Комната</th><th>Стена</th><th>Что подключается</th><th>Постов</th><th>Высота оси</th><th>Ось от левого угла</th></tr></thead><tbody id="tb"></tbody></table></div>
     <ul class="notes">
-      <li>Высота — от чистого пола до оси подрозетника. Привязка по горизонтали — от левого угла стены (как стоишь лицом к стене) до оси блока, по чистовой отделке.</li>
+      <li>Высота — от чистого пола до оси подрозетника. Привязка по горизонтали — от левого угла стены (стоишь в комнате лицом к стене) до оси блока, по чистовой отделке.</li>
       <li>Двойные и тройные — горизонтальный блок, шаг подрозетников 71 мм.</li>
-      <li>Над тумбами (высота тумбы 400) розетки на 500 — вилка не упирается в столешницу, бра на 1500 со своим выключателем у кровати.</li>
-      <li>За ТВ блок на 1300 прячется за экраном 60″ (низ экрана 950), нужна закладная труба 50 мм от блока вниз к розетке на 300 под кабели.</li>
-      <li>У столика розетка на 850 — над столешницей 750, под фен и плойку.</li>
+      <li>Розетки внутри шкафов (вытяжка, холодильник, духовка, посудомойка, подсветка) ставятся по стене до монтажа мебели; в задних стенках модулей — вырезы под вилку.</li>
+      <li>ТВ, интернет и слаботочка здесь не показаны: рядом с блоками за телевизорами и в ТВ-тумбе нужна ещё розетка RJ-45 и закладная труба 50 мм.</li>
+      <li>Мощная техника — на отдельных линиях: духовой шкаф, посудомоечная и стиральная машины (16 А, кабель 3 × 2,5); ванная и кухня — через УЗО 30 мА.</li>
     </ul>
   </section>
 </main>
 <script>
 (()=>{
 const {F,L,OPEN,H,DOOR_H,WIN_TOP,SILL}=KV;
-const RM=KV.ROOMS.find(r=>r.id==="bed"),[X0,Y0,X1,Y1]=RM.r;
 const NS="http://www.w3.org/2000/svg";
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const mm=v=>Math.round(v).toLocaleString("ru-RU");
-const WALLS=[
-  {id:"А",key:"wA",n:"у кровати",ax:"y",v:Y0,a:X0,b:X1,flip:0,out:[0,-1]},
-  {id:"Б",key:"wB",n:"у туалетного столика",ax:"x",v:X1,a:Y0,b:Y1,flip:0,out:[1,0]},
-  {id:"В",key:"wV",n:"с телевизором и дверью",ax:"y",v:Y1,a:X0,b:X1,flip:1,out:[0,1]},
-  {id:"Г",key:"wG",n:"с окном и балконной дверью",ax:"x",v:X0,a:Y0,b:Y1,flip:1,out:[-1,0]}];
-const along=(w,r)=>w.ax==="y"?[r[0],r[2]]:[r[1],r[3]];
-const dist=(w,r)=>w.ax==="y"?(w.v===Y0?r[1]-Y0:Y1-r[3]):(w.v===X1?X1-r[2]:r[0]-X0);
-const U=(w,s)=>w.flip?w.b-s:s-w.a;
-const span=(w,r)=>{const [p,q]=along(w,r);const u1=U(w,p),u2=U(w,q);return [Math.min(u1,u2),Math.max(u1,u2)]};
-const wallOf=r=>WALLS.reduce((b,w)=>{const d=Math.abs(dist(w,r));return d<b.d?{w,d}:b},{d:1e9}).w;
-const posts=f=>{const [p,q]=along(wallOf(f.r),f.r);return Math.max(1,Math.round((q-p)/80))};
-const kind=n=>n>=3?"тройная":n===2?"двойная":"одинарная";
-// розетки по стенам и по порядку слева направо
-const SK=F.filter(f=>f.room==="bed"&&f.k==="socket").map(f=>{const w=wallOf(f.r),[u1,u2]=span(w,f.r);return {f,w,u:(u1+u2)/2,z:f.z0,p:posts(f)}})
-  .sort((a,b)=>WALLS.indexOf(a.w)-WALLS.indexOf(b.w)||a.u-b.u||b.z-a.z);
-SK.forEach((s,i)=>s.no=i+1);
-const totalPosts=SK.reduce((a,s)=>a+s.p,0);
-document.getElementById("lead").textContent=`${SK.length} блоков, ${totalPosts} постов. Стены названы буквами по часовой стрелке, на развёртке стоишь в комнате лицом к стене. Всё берётся из той же модели, что 3D и проект: меняется мебель — лист пересобирается.`;
-document.getElementById("tsum").textContent=`${SK.length} блоков · ${totalPosts} постов`;
+const CFG=[
+  {id:"liv",t:"Гостиная",w:["с телевизором","шкаф-портал и проём в прихожую","с диваном","окно, балконная дверь и стол"],
+   notes:["Блок за ТВ на 1300 закрыт экраном 55″ (низ экрана 950); от него вниз в ТВ-тумбу — закладная труба 50 мм под кабели.","У дивана розетки на 300 — под торшер и зарядки, вилка не видна за подлокотником.","Над столом-подоконником (столешница 800) блок с USB-C на 950 — в простенке у угла, рулонная штора не мешает."]},
+  {id:"bed",t:"Спальня",w:["у кровати","у туалетного столика","с телевизором и дверью","с окном и балконной дверью"],
+   notes:["Набор розеток спальни свой в каждом из 8 дизайнов — переключите дизайн в 3D или в проекте, лист пересоберётся.","Над тумбами (высота 400) розетки на 500–650: вилка не упирается в столешницу.","За ТВ блок на 1300 прячется за экраном, нужна закладная труба 50 мм вниз к низкой розетке."]},
+  {id:"kit",t:"Кухня",w:["с окном","столешница, мойка, газовая панель","с дверью и полочками","колонна и холодильник"],
+   notes:["Розетки не ближе 0,5 м к газовой трубе: ближние (поджиг и вытяжка) — 525 мм.","Над столешницей (900) блок на 1100: на 200 выше столешницы и ниже верхних шкафов (низ 1500); к мойке не ближе 600 мм.","Под столешницей розетки на 300 — в соседнем модуле, а не за техникой: посудомойку можно выдвинуть, не отключая.","Холодильник, духовка и СВЧ — розетки в шкафчиках над ними, доступны после монтажа техники."]},
+  {id:"bath",t:"Ванная",w:["с полотенцесушителем","у ванны","столешница и зеркало","с дверью"],
+   notes:["Только IP44 с крышкой, через УЗО 30 мА, не ближе 600 мм от ванны (у раковины — 610 мм).","Подсветка зеркала — от выключателя, без розетки.","Розетка для полотенцесушителя нужна, только если он электрический."]},
+  {id:"hall",t:"Прихожая",w:["с дверью в спальню","входная дверь, обувница, зеркало","со шкафами","проём в гостиную"],
+   notes:["Низкая розетка у двери в спальню — для пылесоса и базы робота-пылесоса."]}];
+const SH={bed:"кровать",sofa:"диван",wardrobe:"шкаф",table:"стол",rtable:"стол",base:"столешница",counter:"подоконник",fridge:"холодильник",pantry:"колонна",tub:"ванна",washer:"стиралка",vanity:"тумба",tv:"ТВ",shelf:"стеллаж",bench:"обувница",mirror:"зеркало",hob:"",sinkTop:"",appl:"",chair:"",lamp:"",plant:"",bowl:""};
+const short=f=>f.k in SH?SH[f.k]:/тумба|Тумба/.test(f.n)?"тумба":/Верхн|шкаф|Шкаф/.test(f.n)?"шкаф":/Посудомо/.test(f.n)?"посудомойка":/Полотенце/.test(f.n)?"сушитель":"";
 const el=(svg,tag,at,txt)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
-const purpose=n=>n.replace(/^Розетк[аи] (двойная|тройные|тройная|одинарная)\s*/,"").replace(/^:\s*/,"");
+const purpose=n=>n.replace(/^(Блок розеток|Розетк[аи])( (двойная|двойные|тройные|тройная|одинарная))?\s*/,"").replace(/^:\s*/,"").replace(/^./,c=>c.toUpperCase());
 const cls=f=>f.k==="tv"?"f dark":f.k==="mirror"?"f glassy":f.k==="curtain"?"f cur":f.z0?"f hang":"f";
-/* ---------- план ---------- */
-{const svg=document.getElementById("plan"),T=120,P=640;
- svg.setAttribute("viewBox",`${X0-P} ${Y0-P} ${X1-X0+2*P} ${Y1-Y0+2*P}`);
- el(svg,"rect",{class:"wall",x:X0-T,y:Y0-T,width:X1-X0+2*T,height:Y1-Y0+2*T});
- el(svg,"rect",{x:X0,y:Y0,width:X1-X0,height:Y1-Y0,fill:"var(--paper)"});
- for(const o of OPEN){const r=o.r;if(r[2]<X0-T||r[0]>X1+T||r[3]<Y0-T||r[1]>Y1+T)continue;
-   const x=Math.max(r[0],X0-T),y=Math.max(r[1],Y0-T),x2=Math.min(r[2],X1+T),y2=Math.min(r[3],Y1+T);
-   el(svg,"rect",{class:o.t==="door"?"door":"op",x,y,width:x2-x,height:y2-y})}
- for(const f of F.filter(f=>f.room==="bed"&&f.k!=="socket"&&f.k!=="rug")){const r=f.r;
-   el(svg,"rect",{class:cls(f),x:r[0],y:r[1],width:r[2]-r[0],height:r[3]-r[1]})}
- const lbl=[["Кровать",5970,1300],["Тумба",4895,560],["Тумба",7045,560],["Шкаф",4420,560],["Шкаф",7520,560],["Шкаф",8070,800],["Шкаф",8070,1590],["Столик",8070,2250],["Стул",7475,2240],["ТВ",5950,3420]];
- for(const [t,x,y] of lbl)el(svg,"text",{class:"ft","text-anchor":"middle",x,y},t);
- for(const l of L.filter(l=>l.room==="bed"&&(l.t==="wall"||l.t==="desk")))el(svg,"circle",{class:"lamp",cx:l.x,cy:l.y,r:55});
- // буквы стен
- for(const w of WALLS){const m=(w.a+w.b)/2,[ox,oy]=w.out,cx=w.ax==="y"?m+(w.id==="А"?-900:900):w.v+ox*(T+260),cy=w.ax==="y"?w.v+oy*(T+260):m+(w.id==="Б"?-1000:1000);
-   const g=el(svg,"g",{});el(g,"circle",{class:"wc",cx,cy,r:140});el(g,"text",{class:"wl","text-anchor":"middle","dominant-baseline":"central",x:cx,y:cy+6},w.id);
-   const ax=cx-ox*190,ay=cy-oy*190;
-   el(g,"path",{class:"arr",d:oy?`M${cx-70} ${ay+oy*30}L${cx+70} ${ay+oy*30}L${cx} ${ay-oy*60}Z`:`M${ax+ox*30} ${cy-70}L${ax+ox*30} ${cy+70}L${ax-ox*60} ${cy}Z`})}
- // розетки
- for(const s of SK){const r=s.f.r,cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2,[ox,oy]=s.w.out;
-   const prev=SK.filter(q=>q.w===s.w&&q.no<s.no&&Math.abs(q.u-s.u)<250).length,sh=prev*240*(s.w.flip?-1:1);
-   const tx=cx+ox*330+(oy?sh:0),ty=cy+oy*330+(ox?sh:0);
-   el(svg,"line",{x1:cx,y1:cy,x2:tx,y2:ty,stroke:"var(--sock)","stroke-width":8});
-   el(svg,"circle",{class:"sd",cx:tx,cy:ty,r:85});
-   el(svg,"text",{class:"snt","text-anchor":"middle","dominant-baseline":"central",x:tx,y:ty+4},s.no);
-   el(svg,"rect",{class:"s",x:cx-45,y:cy-45,width:90,height:90,rx:14})}
- // габариты
- const dimH=(x1,x2,y,t)=>{el(svg,"line",{class:"dim",x1,y1:y,x2,y2:y});for(const x of[x1,x2])el(svg,"line",{class:"dim",x1:x-25,y1:y+25,x2:x+25,y2:y-25});el(svg,"text",{class:"dt","text-anchor":"middle",x:(x1+x2)/2,y:y-22},t)};
- const dimV=(y1,y2,x,t)=>{el(svg,"line",{class:"dim",x1:x,y1,x2:x,y2});for(const y of[y1,y2])el(svg,"line",{class:"dim",x1:x-25,y1:y+25,x2:x+25,y2:y-25});el(svg,"text",{class:"dt","text-anchor":"middle",transform:`translate(${x-22} ${(y1+y2)/2}) rotate(-90)`},t)};
- dimH(X0,X1,Y1+T+330,mm(X1-X0));dimV(Y0,Y1,X1+T+480,mm(Y1-Y0));
- document.getElementById("psz").textContent=`${String(RM.tp).replace(".",",")} м² · ${mm(X1-X0)} × ${mm(Y1-Y0)} мм · потолок ${mm(H)}`}
-/* ---------- развёртки ---------- */
-const box=document.getElementById("els");
-for(const w of WALLS){
-  const len=w.b-w.a,sec=document.createElement("section");sec.className="sheet";sec.id=w.key;
-  const mine=SK.filter(s=>s.w===w);
-  sec.innerHTML=`<header><h2>Стена ${w.id} — ${w.n}</h2><span>${mm(len)} × ${mm(H)} мм · ${mine.length?mine.map(s=>"№"+s.no).join(", "):"розеток нет"}</span></header>`;
-  const svg=document.createElementNS(NS,"svg");svg.setAttribute("class","dwg");svg.setAttribute("role","img");svg.setAttribute("aria-label","Развёртка стены "+w.id);sec.appendChild(svg);box.appendChild(sec);
-  const PL=520,PR=260,PT=200,PB=mine.length?560:260;
-  svg.setAttribute("viewBox",`${-PL} ${-H-PT} ${len+PL+PR} ${H+PT+PB}`);
-  const Y=z=>-z;
-  el(svg,"rect",{x:0,y:-H,width:len,height:H,fill:"var(--paper)"});
-  // проёмы
-  for(const o of OPEN){const r=o.r,inW=w.ax==="y"?(r[1]<=w.v&&w.v<=r[3]):(r[0]<=w.v&&w.v<=r[2]);if(!inW)continue;
-    const [p,q]=along(w,r);if(q<=w.a||p>=w.b)continue;const [u1,u2]=span(w,w.ax==="y"?[Math.max(r[0],w.a),r[1],Math.min(r[2],w.b),r[3]]:[r[0],Math.max(r[1],w.a),r[2],Math.min(r[3],w.b)]);
-    const z1=o.t==="win"?SILL:0,z2=o.t==="win"?WIN_TOP:o.t==="bdoor"?WIN_TOP:DOOR_H;
-    el(svg,"rect",{class:o.t==="door"?"door":"op",x:u1,y:Y(z2),width:u2-u1,height:z2-z1});
-    if(o.t!=="door")el(svg,"line",{x1:(u1+u2)/2,y1:Y(z2),x2:(u1+u2)/2,y2:Y(z1),stroke:"var(--glass)","stroke-width":8});
-    el(svg,"text",{class:"ft","text-anchor":"middle",x:(u1+u2)/2,y:Y(z2)-30},o.t==="win"?"окно":o.t==="bdoor"?"балконная дверь":"дверь")}
-  // мебель у стены
-  const near=F.filter(f=>f.room==="bed"&&f.k!=="socket"&&f.k!=="rug"&&dist(w,f.r)>=-5&&dist(w,f.r)<=30)
-    .sort((a,b)=>(a.k==="curtain")-(b.k==="curtain"));
-  for(const f of near){const [u1,u2]=span(w,f.r),z1=f.z0||0,z2=z1+f.h;
-    if(f.k==="mirror")el(svg,"ellipse",{class:"f glassy",cx:(u1+u2)/2,cy:Y((z1+z2)/2),rx:(u2-u1)/2,ry:(z2-z1)/2});
-    else el(svg,"rect",{class:cls(f),x:u1,y:Y(z2),width:u2-u1,height:z2-z1,rx:f.k==="bed"?40:0});
-    const short=f.k==="bed"?"кровать":f.k==="tv"?"ТВ 60″":f.k==="mirror"?"зеркало":f.k==="table"?"столик":f.k==="curtain"?"":f.k==="box"?"тумба":/Верхний/.test(f.n)?"верхний ряд":f.k==="wardrobe"?"шкаф":"";
-    if(short&&u2-u1>300)el(svg,"text",{class:"ft","text-anchor":"middle",x:(u1+u2)/2,y:f.k==="tv"?Y(z1)+70:Y(z2)+80,style:f.k==="tv"?"fill:#bbb":""},short)}
-  // светильники
-  for(const l of L.filter(l=>l.room==="bed"&&(l.t==="wall"||l.t==="desk"))){const d=w.ax==="y"?(w.v===Y0?l.y-Y0:Y1-l.y):(w.v===X1?X1-l.x:l.x-X0);if(d<0||d>120)continue;
-    const u=U(w,w.ax==="y"?l.x:l.y);el(svg,"circle",{class:"lamp",cx:u,cy:Y(l.h),r:60});
-    el(svg,"text",{class:"lt","text-anchor":"middle",x:u,y:Y(l.h)-90},(l.t==="wall"?"бра":"подсветка")+" "+mm(l.h))}
-  // пол, потолок, углы
-  el(svg,"line",{class:"floor",x1:-60,y1:0,x2:len+60,y2:0});el(svg,"line",{class:"ceil",x1:0,y1:-H,x2:len,y2:-H});
-  el(svg,"line",{class:"floor",x1:0,y1:0,x2:0,y2:-H,style:"stroke-width:10"});el(svg,"line",{class:"floor",x1:len,y1:0,x2:len,y2:-H,style:"stroke-width:10"});
-  el(svg,"text",{class:"ft",x:8,y:-H-40},"потолок "+mm(H));
-  const L0=WALLS[(WALLS.indexOf(w)+3)%4].id,R0=WALLS[(WALLS.indexOf(w)+1)%4].id;
-  el(svg,"text",{class:"ft","text-anchor":"middle",x:0,y:-H-120},"угол "+L0+"/"+w.id);el(svg,"text",{class:"ft","text-anchor":"middle",x:len,y:-H-120},"угол "+w.id+"/"+R0);
-  // розетки
-  const dim=(x1,x2,y,t)=>{el(svg,"line",{class:"dim",x1,y1:y,x2,y2:y});for(const x of[x1,x2])el(svg,"line",{class:"dim",x1:x-22,y1:y+22,x2:x+22,y2:y-22});el(svg,"text",{class:"dt","text-anchor":"middle",x:(x1+x2)/2,y:y-20},t)};
-  mine.forEach((s,i)=>{const P=71,wd=s.p*P,x=s.u-wd/2,yc=Y(s.z);
-    el(svg,"rect",{x:x-14,y:yc-50,width:wd+28,height:100,rx:12,fill:"var(--paper)",stroke:"var(--sock)","stroke-width":10});
-    for(let k=0;k<s.p;k++)el(svg,"circle",{class:"s",cx:x+P/2+k*P,cy:yc,r:24,style:"stroke-width:7"});
-    // высота
-    const vx=s.u+wd/2+70+ (i%2)*0;
-    el(svg,"line",{class:"ext",x1:s.u,y1:yc+50,x2:s.u,y2:0});
-    el(svg,"line",{class:"dim",x1:vx,y1:yc,x2:vx,y2:0});for(const y of[yc,0])el(svg,"line",{class:"dim",x1:vx-22,y1:y+22,x2:vx+22,y2:y-22});
-    el(svg,"text",{class:"dt v","text-anchor":"middle",transform:`translate(${vx+60} ${yc/2}) rotate(-90)`},mm(s.z));
-    // номер
-    el(svg,"circle",{class:"sd",cx:x-110,cy:yc,r:62});el(svg,"text",{class:"snt","text-anchor":"middle","dominant-baseline":"central",x:x-110,y:yc+3,style:"font-size:64px"},s.no);
-    // привязка от левого угла
-    const dy=150+i*130;el(svg,"line",{class:"ext",x1:s.u,y1:0,x2:s.u,y2:dy+30});el(svg,"line",{class:"ext",x1:0,y1:0,x2:0,y2:dy+30});
-    dim(0,s.u,dy,mm(s.u))});
-  if(mine.length)el(svg,"text",{class:"ft",x:-PL+20,y:PB-60},"привязки — до оси блока от левого угла, высоты — до оси от чистого пола")}
-/* ---------- таблица ---------- */
-document.getElementById("tb").innerHTML=SK.map(s=>`<tr><td class="n"><b>${s.no}</b></td><td>${s.w.id}</td><td>${esc(purpose(s.f.n)||s.f.n)}</td><td>${s.p} · ${kind(s.p)}</td><td>${mm(s.z)} мм</td><td>${mm(s.u)} мм</td></tr>`).join("");
+const kind=n=>n>=3?"тройная":n===2?"двойная":"одинарная";
+const ALL=[];let no=0;
+const nav=document.getElementById("nav"),box=document.getElementById("rooms");
+for(const C of CFG){
+  const RM=KV.ROOMS.find(r=>r.id===C.id),[X0,Y0,X1,Y1]=RM.r;
+  const WALLS=["А","Б","В","Г"].map((id,i)=>({id,key:C.id+"-w"+i,n:C.w[i],ax:i%2?"x":"y",v:[Y0,X1,Y1,X0][i],a:i%2?Y0:X0,b:i%2?Y1:X1,flip:i>1?1:0,out:[[0,-1],[1,0],[0,1],[-1,0]][i]}));
+  const along=(w,r)=>w.ax==="y"?[r[0],r[2]]:[r[1],r[3]];
+  const dist=(w,r)=>w.ax==="y"?(w.v===Y0?r[1]-Y0:Y1-r[3]):(w.v===X1?X1-r[2]:r[0]-X0);
+  const U=(w,s)=>w.flip?w.b-s:s-w.a;
+  const span=(w,r)=>{const [p,q]=along(w,r);const u1=U(w,p),u2=U(w,q);return [Math.min(u1,u2),Math.max(u1,u2)]};
+  const wallOf=r=>WALLS.reduce((b,w)=>{const d=Math.abs(dist(w,r));return d<b.d?{w,d}:b},{d:1e9}).w;
+  const posts=f=>{const [p,q]=along(wallOf(f.r),f.r);return Math.max(1,Math.round((q-p)/80))};
+  const SK=F.filter(f=>f.room===C.id&&f.k==="socket").map(f=>{const w=wallOf(f.r),[u1,u2]=span(w,f.r);return {f,w,u:(u1+u2)/2,z:f.z0,p:posts(f),room:C.t}})
+    .sort((a,b)=>WALLS.indexOf(a.w)-WALLS.indexOf(b.w)||a.u-b.u||b.z-a.z);
+  SK.forEach(s=>s.no=++no);ALL.push(...SK);
+  const FS=F.filter(f=>f.room===C.id&&f.k!=="socket"&&f.k!=="rug"&&!f.flat);
+  nav.insertAdjacentHTML("beforeend",`<a href="#${C.id}">${C.t}</a>`);
+  const head=document.createElement("section");head.className="sheet";head.id=C.id;
+  head.innerHTML=`<header><h2>${C.t}: план</h2><span>${String(RM.tp).replace(".",",")} м² · ${mm(X1-X0)} × ${mm(Y1-Y0)} мм · потолок ${mm(H)} · ${SK.length} блоков, ${SK.reduce((a,s)=>a+s.p,0)} постов</span></header>
+   <div class="legend"><span><i></i>розетка (номер — как в таблице)</span><span><i class="l"></i>светильник на стене</span><span><i class="o"></i>окно, балконная дверь</span><span><i class="f"></i>мебель</span></div>`;
+  box.appendChild(head);
+  /* ---------- план ---------- */
+  {const svg=document.createElementNS(NS,"svg");svg.setAttribute("class","dwg");svg.setAttribute("role","img");svg.setAttribute("aria-label","План: "+C.t);head.appendChild(svg);
+   const T=120,P=860,K=Math.max(1,Math.max(X1-X0,Y1-Y0)/3300);
+   svg.setAttribute("viewBox",`${X0-P} ${Y0-P} ${X1-X0+2*P} ${Y1-Y0+2*P}`);svg.style.maxHeight="720px";
+   el(svg,"rect",{class:"wall",x:X0-T,y:Y0-T,width:X1-X0+2*T,height:Y1-Y0+2*T});
+   el(svg,"rect",{x:X0,y:Y0,width:X1-X0,height:Y1-Y0,fill:"var(--paper)"});
+   for(const o of OPEN){const r=o.r;if(r[2]<X0-T||r[0]>X1+T||r[3]<Y0-T||r[1]>Y1+T)continue;
+     const x=Math.max(r[0],X0-T),y=Math.max(r[1],Y0-T),x2=Math.min(r[2],X1+T),y2=Math.min(r[3],Y1+T);if(x2<=x||y2<=y)continue;
+     el(svg,"rect",{class:o.t==="door"||o.t==="open"?"door":"op",x,y,width:x2-x,height:y2-y})}
+   for(const f of FS){const r=f.r;el(svg,"rect",{class:cls(f),x:r[0],y:r[1],width:r[2]-r[0],height:r[3]-r[1]})}
+   for(const f of FS){const r=f.r,w=r[2]-r[0],d=r[3]-r[1],s=short(f);if(!s||(f.z0||0)>=600||w*d<150000||Math.min(w,d)<250)continue;
+     const cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2;
+     el(svg,"text",{class:"ft","text-anchor":"middle","dominant-baseline":"central",x:cx,y:cy,transform:d>w*1.6&&w<700?`rotate(-90 ${cx} ${cy})`:""},s)}
+   for(const l of L.filter(l=>l.room===C.id&&(l.t==="wall"||l.t==="desk")))el(svg,"circle",{class:"lamp",cx:l.x,cy:l.y,r:55});
+   for(const w of WALLS){const m=(w.a+w.b)/2,[ox,oy]=w.out,q=(w.b-w.a)*.3,cx=w.ax==="y"?m-q:w.v+ox*(T+600),cy=w.ax==="y"?w.v+oy*(T+600):m-q;
+     const g=el(svg,"g",{});el(g,"circle",{class:"wc",cx,cy,r:140});el(g,"text",{class:"wl","text-anchor":"middle","dominant-baseline":"central",x:cx,y:cy+6},w.id);
+     const ax=cx-ox*190,ay=cy-oy*190;
+     el(g,"path",{class:"arr",d:oy?`M${cx-70} ${ay+oy*30}L${cx+70} ${ay+oy*30}L${cx} ${ay-oy*60}Z`:`M${ax+ox*30} ${cy-70}L${ax+ox*30} ${cy+70}L${ax-ox*60} ${cy}Z`})}
+   for(const s of SK){const r=s.f.r,cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2,[ox,oy]=s.w.out;
+     const prev=SK.filter(q=>q.w===s.w&&q.no<s.no&&Math.abs(q.u-s.u)<250).length,sh=prev*240*(s.w.flip?-1:1);
+     const tx=cx+ox*330*K+(oy?sh*K:0),ty=cy+oy*330*K+(ox?sh*K:0);
+     el(svg,"line",{x1:cx,y1:cy,x2:tx,y2:ty,stroke:"var(--sock)","stroke-width":8});
+     el(svg,"circle",{class:"sd",cx:tx,cy:ty,r:85*K});
+     el(svg,"text",{class:"snt","text-anchor":"middle","dominant-baseline":"central",x:tx,y:ty+4,style:`font-size:${70*K}px`},s.no);
+     el(svg,"rect",{class:"s",x:cx-45,y:cy-45,width:90,height:90,rx:14})}
+   const dimH=(x1,x2,y,t)=>{el(svg,"line",{class:"dim",x1,y1:y,x2,y2:y});for(const x of[x1,x2])el(svg,"line",{class:"dim",x1:x-25,y1:y+25,x2:x+25,y2:y-25});el(svg,"text",{class:"dt","text-anchor":"middle",x:(x1+x2)/2,y:y-22},t)};
+   const dimV=(y1,y2,x,t)=>{el(svg,"line",{class:"dim",x1:x,y1,x2:x,y2});for(const y of[y1,y2])el(svg,"line",{class:"dim",x1:x-25,y1:y+25,x2:x+25,y2:y-25});el(svg,"text",{class:"dt","text-anchor":"middle",transform:`translate(${x-22} ${(y1+y2)/2}) rotate(-90)`},t)};
+   dimH(X0,X1,Y1+T+330,mm(X1-X0));dimV(Y0,Y1,X1+T+480,mm(Y1-Y0));
+   const ul=document.createElement("ul");ul.className="notes";ul.innerHTML=C.notes.map(n=>`<li>${esc(n)}</li>`).join("");head.appendChild(ul)}
+  /* ---------- развёртки ---------- */
+  const grid=document.createElement("div");grid.className="grid2";box.appendChild(grid);
+  for(const w of WALLS){
+    const mine=SK.filter(s=>s.w===w);if(!mine.length)continue;
+    const len=w.b-w.a,sec=document.createElement("section");sec.className="sheet";sec.id=w.key;
+    sec.innerHTML=`<header><h2>${C.t} · стена ${w.id} — ${esc(w.n)}</h2><span>${mm(len)} × ${mm(H)} мм · ${mine.map(s=>"№"+s.no).join(", ")}</span></header>`;
+    const svg=document.createElementNS(NS,"svg");svg.setAttribute("class","dwg");svg.setAttribute("role","img");svg.setAttribute("aria-label",C.t+", развёртка стены "+w.id);sec.appendChild(svg);grid.appendChild(sec);
+    const PL=520,PR=300,PT=200,PB=300+mine.length*130;
+    svg.setAttribute("viewBox",`${-PL} ${-H-PT} ${len+PL+PR} ${H+PT+PB}`);
+    const Y=z=>-z;
+    el(svg,"rect",{x:0,y:-H,width:len,height:H,fill:"var(--paper)"});
+    for(const o of OPEN){const r=o.r,inW=w.ax==="y"?(r[1]<=w.v&&w.v<=r[3]):(r[0]<=w.v&&w.v<=r[2]);if(!inW)continue;
+      const [p,q]=along(w,r);if(q<=w.a||p>=w.b)continue;const [u1,u2]=span(w,w.ax==="y"?[Math.max(r[0],w.a),r[1],Math.min(r[2],w.b),r[3]]:[r[0],Math.max(r[1],w.a),r[2],Math.min(r[3],w.b)]);
+      const z1=o.t==="win"?SILL:0,z2=o.t==="win"||o.t==="bdoor"?WIN_TOP:DOOR_H;
+      el(svg,"rect",{class:o.t==="door"||o.t==="open"?"door":"op",x:u1,y:Y(z2),width:u2-u1,height:z2-z1});
+      if(o.t==="win"||o.t==="bdoor")el(svg,"line",{x1:(u1+u2)/2,y1:Y(z2),x2:(u1+u2)/2,y2:Y(z1),stroke:"var(--glass)","stroke-width":8});
+      el(svg,"text",{class:"ft","text-anchor":"middle",x:(u1+u2)/2,y:Y(z2)-30},o.t==="win"?"окно":o.t==="bdoor"?"балконная дверь":o.t==="open"?"проём":"дверь")}
+    const near=F.filter(f=>f.room===C.id&&f.k!=="socket"&&f.k!=="rug"&&!f.flat&&dist(w,f.r)>=-5&&dist(w,f.r)<=40)
+      .sort((a,b)=>(a.k==="curtain")-(b.k==="curtain"));
+    for(const f of near){const [u1,u2]=span(w,f.r),z1=f.z0||0,z2=z1+f.h;
+      if(f.k==="mirror"&&C.id==="bed")el(svg,"ellipse",{class:"f glassy",cx:(u1+u2)/2,cy:Y((z1+z2)/2),rx:(u2-u1)/2,ry:(z2-z1)/2});
+      else el(svg,"rect",{class:cls(f),x:u1,y:Y(z2),width:u2-u1,height:z2-z1,rx:f.k==="bed"?40:0});
+      const s=f.k==="tv"?"ТВ":f.k==="curtain"?"":short(f);
+      if(s&&u2-u1>300&&z2-z1>150)el(svg,"text",{class:"ft","text-anchor":"middle",x:(u1+u2)/2,y:f.k==="tv"?Y(z1)+70:Y(z2)+80,style:f.k==="tv"?"fill:#bbb":""},s)}
+    for(const l of L.filter(l=>l.room===C.id&&(l.t==="wall"||l.t==="desk"))){const d=w.ax==="y"?(w.v===Y0?l.y-Y0:Y1-l.y):(w.v===X1?X1-l.x:l.x-X0);if(d<0||d>120)continue;
+      const u=U(w,w.ax==="y"?l.x:l.y);el(svg,"circle",{class:"lamp",cx:u,cy:Y(l.h),r:60});
+      el(svg,"text",{class:"lt","text-anchor":"middle",x:u,y:Y(l.h)-90},(l.t==="wall"?"бра":"подсветка")+" "+mm(l.h))}
+    el(svg,"line",{class:"floor",x1:-60,y1:0,x2:len+60,y2:0});el(svg,"line",{class:"ceil",x1:0,y1:-H,x2:len,y2:-H});
+    el(svg,"line",{class:"floor",x1:0,y1:0,x2:0,y2:-H,style:"stroke-width:10"});el(svg,"line",{class:"floor",x1:len,y1:0,x2:len,y2:-H,style:"stroke-width:10"});
+    el(svg,"text",{class:"ft",x:8,y:-H-40},"потолок "+mm(H));
+    const i=WALLS.indexOf(w),L0=WALLS[(i+3)%4].id,R0=WALLS[(i+1)%4].id;
+    el(svg,"text",{class:"ft","text-anchor":"middle",x:0,y:-H-120},"угол "+L0+"/"+w.id);el(svg,"text",{class:"ft","text-anchor":"middle",x:len,y:-H-120},"угол "+w.id+"/"+R0);
+    const dim=(x1,x2,y,t)=>{el(svg,"line",{class:"dim",x1,y1:y,x2,y2:y});for(const x of[x1,x2])el(svg,"line",{class:"dim",x1:x-22,y1:y+22,x2:x+22,y2:y-22});el(svg,"text",{class:"dt","text-anchor":"middle",x:(x1+x2)/2,y:y-20},t)};
+    mine.forEach((s,j)=>{const P=71,wd=s.p*P,x=s.u-wd/2,yc=Y(s.z);
+      el(svg,"rect",{x:x-14,y:yc-50,width:wd+28,height:100,rx:12,fill:"var(--paper)",stroke:"var(--sock)","stroke-width":10});
+      for(let k=0;k<s.p;k++)el(svg,"circle",{class:"s",cx:x+P/2+k*P,cy:yc,r:24,style:"stroke-width:7"});
+      const vx=s.u+wd/2+70;
+      el(svg,"line",{class:"ext",x1:s.u,y1:yc+50,x2:s.u,y2:0});
+      el(svg,"line",{class:"dim",x1:vx,y1:yc,x2:vx,y2:0});for(const y of[yc,0])el(svg,"line",{class:"dim",x1:vx-22,y1:y+22,x2:vx+22,y2:y-22});
+      el(svg,"text",{class:"dt v","text-anchor":"middle",transform:`translate(${vx+60} ${yc/2}) rotate(-90)`},mm(s.z));
+      el(svg,"circle",{class:"sd",cx:x-110,cy:yc,r:62});el(svg,"text",{class:"snt","text-anchor":"middle","dominant-baseline":"central",x:x-110,y:yc+3,style:"font-size:64px"},s.no);
+      const dy=150+j*130;el(svg,"line",{class:"ext",x1:s.u,y1:0,x2:s.u,y2:dy+30});el(svg,"line",{class:"ext",x1:0,y1:0,x2:0,y2:dy+30});
+      dim(0,s.u,dy,mm(s.u))});
+    const ul=document.createElement("ul");ul.className="notes";ul.innerHTML=mine.map(s=>`<li><b style="color:var(--sock)">№${s.no}</b> — ${esc(purpose(s.f.n))}: ${kind(s.p)}, ось ${mm(s.u)} от угла ${L0}/${w.id}, высота ${mm(s.z)}</li>`).join("");sec.appendChild(ul)}
+}
+const posts=ALL.reduce((a,s)=>a+s.p,0);
+document.getElementById("lead").textContent=`${ALL.length} блоков, ${posts} постов в ${CFG.length} помещениях. Стены в каждой комнате названы буквами по часовой стрелке от северной (А), на развёртке стоишь в комнате лицом к стене. Всё берётся из той же модели, что 3D и проект: меняется мебель — лист пересобирается.`;
+nav.insertAdjacentHTML("beforeend",`<a href="#tbl">Таблица</a>`);
+document.getElementById("tsum").textContent=`${ALL.length} блоков · ${posts} постов`;
+document.getElementById("tb").innerHTML=ALL.map(s=>`<tr><td class="n"><b>${s.no}</b></td><td>${s.room}</td><td>${s.w.id}</td><td>${esc(purpose(s.f.n))}</td><td>${s.p} · ${kind(s.p)}</td><td>${mm(s.z)} мм</td><td>${mm(s.u)} мм</td></tr>`).join("");
 })();
 </script>
