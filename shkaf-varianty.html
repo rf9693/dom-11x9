@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шесть шкафов в трендах 2026 — дом 11×9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F6F5F1; --sheet:#FFFFFF; --ink:#22262A; --muted:#6B7177; --rule:#D9D9D3; --grid:#ECEBE6;
+  --olive:#C9CDB5; --oak:#E7D3B4; --stone:#E9E2D4; --hatch:#A9ADB1;
+  --dim:#3D5A80; --warn:#B4532A; --ok:#2F7D57;
+  --facade:#C9A87A; --facade2:#DCD0BE; --facadeLine:#A9855C; --inner:#F0E7D7; --brass:#B08D57; --led:#E8B76B;
+  --f-display:"Manrope",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#15181A; --sheet:#1C2023; --ink:#E4E6E3; --muted:#9BA1A6; --rule:#343A3F; --grid:#262B2F;
+  --olive:#4E5640; --oak:#6B5A43; --stone:#4A463F; --hatch:#5D6368;
+  --dim:#8FB2DC; --warn:#E8915F; --ok:#6FCE9B;
+  --facade:#8A6B48; --facade2:#5B564B; --facadeLine:#6B5236; --inner:#3A3630; --brass:#C7A272; --led:#F0C078;
+  color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:24px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(24px,4vw,38px);line-height:1.12}
+h2{font-size:20px}
+h3{font-size:15px}
+p{margin:0;max-width:76ch}
+.eyebrow{font:500 11px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:11.5px}
+header{display:grid;gap:12px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.crumbs a{color:var(--dim);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--dim) 35%,transparent)}
+.stamp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stamp div{background:var(--sheet);padding:8px 12px;display:grid;gap:2px;min-width:0}
+.stamp span{font:500 10px/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stamp b{font-weight:600;font-size:13.5px;line-height:1.3}
+.tools{position:sticky;top:0;z-index:8;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 6px 16px -14px #000}
+.tools button{font:500 13px var(--f-body);color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:7px 11px;cursor:pointer}
+.tools button:hover{border-color:var(--dim)}
+.tools button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.tools .grow{flex:1}
+.sheet{background:var(--sheet);border:1px solid var(--rule);display:grid;gap:14px;padding:20px max(16px,2vw)}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.draw{overflow-x:auto;border-top:1px solid var(--grid);padding-top:8px}
+.draw svg{display:block;min-width:780px;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px;border:1px solid var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px 28px}
+.cols>*{min-width:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{font:500 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.m{font-family:var(--f-mono);font-weight:500;white-space:nowrap}
+.mini svg{width:120px;height:auto;display:block;border:1px solid var(--rule)}
+ul.check{margin:0;padding-left:20px;display:grid;gap:5px;font-size:13.5px}
+ul.check li::marker{color:var(--dim)}
+ul.plus li::marker{color:var(--ok)}
+ul.minus li::marker{color:var(--warn)}
+.note{border-left:3px solid var(--warn);padding:6px 12px;background:var(--paper);font-size:14px}
+a{color:var(--dim)}
+footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
+svg text{font-family:var(--f-mono);fill:var(--ink)}
+svg *{vector-effect:non-scaling-stroke}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.4}
+.thin{fill:none;stroke:var(--ink);stroke-width:.8}
+.dl{fill:none;stroke:var(--dim);stroke-width:.8}
+.dt{fill:var(--dim);font-size:38px}
+.lbl{font-size:42px}
+.mk{font-size:46px;font-weight:600}
+.sm{font-size:33px;fill:var(--muted)}
+.tl{font-size:28px;fill:var(--muted)}
+.carc{fill:var(--stone);stroke:var(--ink);stroke-width:1.2}
+.innerback{fill:var(--inner);stroke:none}
+.shelf{fill:var(--oak);stroke:var(--ink);stroke-width:1.1}
+.drawer{fill:var(--facade2);stroke:var(--ink);stroke-width:1.1}
+.rod{stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.rodh{fill:var(--ink);stroke:none}
+.box{fill:var(--stone);stroke:var(--ink);stroke-width:1}
+.shoe{fill:var(--stone);stroke:var(--ink);stroke-width:1}
+.plinth{fill:var(--hatch);fill-opacity:.35;stroke:var(--ink);stroke-width:.8}
+.door{stroke:var(--ink);stroke-width:1.4;cursor:pointer}
+.door.flute{fill:var(--facade)}
+.door.paint{fill:var(--facade2)}
+.door.glass{fill:#DDE7E4;fill-opacity:.5}
+.groove{stroke:var(--facadeLine);stroke-width:7}
+.gloss{stroke:var(--facade2);stroke-width:5;opacity:.5}
+.reedl{stroke:#6F8180;stroke-width:7;opacity:.8}
+.door.arch{fill:var(--facade)}
+.door.mirror{fill:url(#mirror)}
+.door:hover{filter:brightness(1.04)}
+.frame{fill:none;stroke:var(--ink);stroke-width:3}
+.led{stroke:var(--led);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--led))}
+.hw{fill:none;stroke:var(--brass);stroke-width:3}
+.hg{fill:var(--ink)}
+.hot{fill:transparent;cursor:pointer}
+.hot:hover{fill:var(--dim);fill-opacity:.07}
+.vsheet{display:none}
+.vsheet.on{display:grid}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+@media print{body{background:#fff}.tools{display:none}.sheet{border:0;break-inside:avoid}.draw svg{min-width:0}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Дом 11 090 × 9 100 · спальня 3130 × 5200 · стена прихожей</span>
+  <h1>Шесть шкафов в трендах 2026</h1>
+  <p class="muted">Одна и та же стена 3130 мм, высота 2780 до натяжного потолка 2810, глубина 600. У всех вариантов полный набор наполнения — штанги, полки, ящики, обувные полки, антресоль, подсветка с датчиком — меняется только «одежда» шкафа и акценты. Выберите вариант кнопкой ниже: фасад, развёртка наполнения, материалы, фурнитура и смета переключаются вместе с ним.</p>
+  <div class="crumbs"><a href="shkaf-spalnya.html">Рабочий лист выбранного шкафа</a><a href="dom-11x9-3d.html">3D-модель и прогулка</a><a href="dom-11x9.html">План и проект дома</a></div>
+  <div class="stamp">
+    <div><span>Стена</span><b class="mono">3130 × 2800</b></div>
+    <div><span>Вариантов</span><b class="mono">6 · глубина 600</b></div>
+    <div><span>Общее</span><b>наполнение и LED у всех</b></div>
+    <div><span>Выбран</span><b id="stampV">В1 · Рейки и лён</b></div>
+    <div><span>Смета</span><b class="mono" id="stampSum">≈ 7 900 BYN</b></div>
+    <div><span>Высота</span><b class="mono">2780 · шов 30</b></div>
+  </div>
+</header>
+
+<div class="tools" role="group" aria-label="Выбор варианта">
+  <div class="chips" id="chips"></div>
+  <span class="grow"></span>
+  <button type="button" id="printBtn">Печать / PDF</button>
+  <button type="button" id="csvBtn">Сравнение в CSV</button>
+</div>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист В0</span><h2>Сравнение: что меняется, а что остаётся</h2></div>
+  <span class="muted mono" style="font-size:12px">цены — ориентир по Минску, ноябрь 2026, ±15 %</span></div>
+  <div class="tbl"><table id="tCmp"><thead><tr><th>Вариант</th><th>Фасад</th><th>Наполнение</th><th>Фурнитура и свет</th><th class="n">Смета</th><th>Кому</th></tr></thead><tbody></tbody></table></div>
+  <p class="small muted">Общая база у всех шести: корпус ЛДСП 18 «дуб светлый», цоколь 80 утоплен на 50, задняя стенка ХДФ 8 в паз, зазор между створками 3 мм, шов до потолка 30 мм, LED 2700 K по стойкам и под полкой над штангой, датчик открытия на каждой створке, розетка 220 В в дальней секции. Отличаются фасады, ручки, часть наполнения и цена.</p>
+</section>
+
+<div id="sheets"></div>
+
+<footer>
+  <span>Все варианты — под одну стену спальни 3130 × 2800: ставится вместо нынешнего открытого шкафа 2200 × 2400, когда сцена в 3D обновится. Рабочий чертёж с раскроем и крепежом — на листе <a href="shkaf-spalnya.html">shkaf-spalnya.html</a>.</span>
+  <span class="mono">В0–В6 · размеры в мм · тренды 2026: цвет в цвет стены, рифление, рифлёное стекло, открытые ниши, арка, шпон внутри</span>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const E=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const T=(p,x,y,s,cls,anc,rot)=>{const t=E("text",{x,y,class:cls||"lbl","text-anchor":anc||"middle"},p);if(rot)t.setAttribute("transform","rotate("+rot+" "+x+" "+y+")");t.textContent=s;return t};
+const R=(p,x1,y1,x2,y2,cls,rx)=>E("rect",{x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.abs(x2-x1),height:Math.abs(y2-y1),class:cls||"thin",rx:rx||0},p);
+const L=(p,x1,y1,x2,y2,cls)=>E("line",{x1,y1,x2,y2,class:cls||"thin"},p);
+const C=(p,cx,cy,r,cls)=>E("circle",{cx,cy,r,class:cls||"thin"},p);
+
+const W=3130,H=2780,CEIL=2810,PL=80,PN=18,DEP=600;
+const Y=h=>H-h;
+
+/* ===== Варианты ===== */
+const VAR=[
+ {code:"В1",name:"Рейки и лён",trend:"тёплый минимализм · рифление",price:7900,
+  fac:[{k:"paint"},{k:"flute"},{k:"flute"},{k:"paint"}],handle:"gola",door:"2 мм по периметру, шпон 20/40",
+  mat:"ЛДСП «дуб» внутри; Д1, Д4 — эмаль «льняной грейж», Д2, Д3 — шпон дуба с рейкой 20 мм через 40",
+  hw:"Gola 16 мм, Blum Clip Top 110° (6 на створку), Legrabox, LED 2700 K, датчик на 4 створки",
+  fill:"11 полок 758 × 560, 6 обувных полок, 9 ящиков, 4 штанги, антресоль 2400",
+  sec:[{rod:[1750],sh:[2100,2400]},
+       {rod:[1080,1930],sh:[2050,2400],dr:[[98,215],[313,215],[528,215],[743,215]]},
+       {sh:[500,950,1400,1850,2400],dr:[[98,186],[284,186]]},
+       {rod:[1900],sh:[2100,2400],sho:[98,263,428,593,758,923],dr:[[1120,210],[1330,210],[1540,210]]}],
+  pro:["фактура рейки читается и днём, и при вечернем свете","скрытая Gola — фронт без ручек не цепляет взгляд","дешевле стекла и радиуса на 15–20 %"],
+  con:["бороздки рейки собирают пыль — нужен мягкий ворс раз в месяц","два материала на створках: тон шпона и эмали подбирают по одному образцу"],
+  who:"тёплый дубовый пол в спальне, боковой свет из окна"},
+ {code:"В2",name:"В цвет стены",trend:"colour matching · шкаф-невидимка",price:8600,
+  fac:[{k:"paint"},{k:"paint"},{k:"paint"},{k:"paint"}],handle:"none",door:"2 мм по периметру",
+  mat:"МДФ 18 под эмаль в цвет стены (NCS S 1505-Y20R), корпус и полки — ЛДСП «дуб светлый»",
+  hw:"Push-to-open Blum Tip-On на 4 створки, Clip Top 110°, Legrabox, LED 2700 K",
+  fill:"11 полок, 6 обувных полок, 6 ящиков, 4 штанги, антресоль + выдвижная брючница в B",
+  sec:[{rod:[1750],sh:[2100,2400]},
+       {rod:[1080,1930],sh:[2050,2400],dr:[[98,215],[313,215],[528,215],[743,215]]},
+       {sh:[500,950,1400,1850,2400]},
+       {rod:[1900],sh:[2100,2400],sho:[98,263,428,593,758,923],dr:[[1120,210],[1330,210]]}],
+  pro:["шкаф растворяется в стене — комната читается шире","нет ручек и профилей: самый спокойный фронт из шести","красить в цвет стены можно после штукатурки, по одному колеру"],
+  con:["push-to-open: створку надо толкать, отпечатки на матовой эмали видны","эмаль в цвет стены — самый капризный уход: подкрасить пятно нельзя"],
+  who:"небольшая спальня, где важна не мебель, а стена"},
+ {code:"В3",name:"Рифлёное стекло",trend:"glass vitrine · тонкая рама",price:9400,
+  fac:[{k:"glass"},{k:"glass"},{k:"glass"}],handle:"profile",door:"алюминиевый профиль 20 мм, графит",
+  mat:"Корпус ЛДСП «орех» тёмный, створки — рифлёное стекло 5 мм в алюминиевой раме 20 мм",
+  hw:"Профиль-ручка в раме, Clip Top 110°, 8 полок из закалённого стекла 8 мм, LED 4000 K в витрине",
+  fill:"3 секции по 1019: витрина с 5 стеклянными полками, штанга 1750 + 2 полки, 6 обувных полок и 3 ящика",
+  sec:[{sh:[400,800,1200,1600,2000,2400]},
+       {rod:[1750],sh:[2100,2400]},
+       {sh:[2100,2400],sho:[98,263,428,593,758,923],dr:[[1120,210],[1330,210],[1540,210]]}],
+  pro:["стекло делает стену легче: видно глубину, а не плоскость","витрина с подсветкой 4000 K — под сумки и обувь, как в бутике","рифление скрывает мятые вещи и не даёт «зеркального» блеска"],
+  con:["самый дорогой вариант: стекло, профиль и закалка полок","стекло надо мыть с двух сторон, рифление — мягкой щёткой"],
+  who:"спальня-гардеробная, где шкаф показывают, а не прячут"},
+ {code:"В4",name:"Открытая гардеробная",trend:"open wardrobe · ниша без дверей",price:6100,
+  fac:[],handle:"none",door:"без дверей: открытые ниши",
+  mat:"ЛДСП «дуб светлый», видимые торцы в 2 мм, задняя стенка в цвет корпуса",
+  hw:"Штанги Ø25 на держателях, Legrabox, полкодержатели Ø5, LED 2700 K с датчиком движения, 6 плетёных корзин",
+  fill:"4 открытые ниши: 3 штанги, 9 полок, 8 ящиков-комод внизу, 6 коробов, обувь на 4 полках",
+  sec:[{rod:[1750],sh:[2100,2400],dr:[[98,240],[342,240]]},
+       {rod:[1080,1930],sh:[2400],dr:[[98,240],[342,240]]},
+       {sh:[600,1050,1500,1950,2400],dr:[[98,240],[342,240]]},
+       {rod:[1900],sh:[2100,2400],sho:[700,1100,1500,1900],dr:[[98,240],[342,240]]}],
+  pro:["самый дешёвый: нет створок, петель, профилей и присадки","вещи видно целиком — ничего не теряется в глубине","нет хлопанья створок, шкаф не мешает проходу 1910 мм"],
+  con:["идеальный порядок обязателен: всё на виду","пыль на одежде и открытых полках — уборка чаще","вид на шкаф из кровати: нужен спокойный цвет вешалок и коробов"],
+  who:"гардеробная-спальня или комната, где шкаф — часть интерьера"},
+ {code:"В5",name:"Арка и латунь",trend:"curved edges · мягкий верх",price:9800,
+  fac:[{k:"arch"},{k:"arch"}],handle:"bar",door:"2 мм по периметру, радиус 150",
+  mat:"МДФ 18, шпон дуба светлого, верхние углы створок радиусом 150, корпус ЛДСП «дуб»",
+  hw:"Латунная ручка-скоба 300 мм, Clip Top 110° (7 на створку — створка тяжёлая), Legrabox, LED 2700 K",
+  fill:"2 широкие секции: 2 штанги 1750 и 1100, 8 полок, 3 ящика, обувные полки в нижнем ярусе",
+  sec:[{rod:[1750,1100],sh:[2100,2400]},
+       {sh:[450,850,1250,1650,2050,2400],dr:[[98,240],[342,240],[586,240]]}],
+  pro:["арка снимает «жёсткость» прямоугольника — тренд на скругления","широкие створки 1562 мм: шкаф читается двумя плоскостями","шпон + латунь — самая «дорогая» пара из шести"],
+  con:["створка 1562 × 2660 тяжёлая: 7 петель и усиленный шпон","радиусные створки дороже прямых и дольше в производстве"],
+  who:"спальня с латунными светильниками и мягкой мебелью"},
+ {code:"В6",name:"Тихая роскошь: шпон внутри",trend:"open niche · тёплое дерево внутри",price:8300,
+  fac:[{k:"paint"},{k:"paint"},{k:"paint"},{k:"open"}],handle:"gola",door:"2 мм по периметру",
+  mat:"Створки — матовая эмаль «грейж», корпус и открытая ниша — шпон дуба, полки в нише шпон",
+  hw:"Gola 16 мм, Clip Top 110°, Legrabox, LED 2700 K в нише и под полками, розетка в нише",
+  fill:"3 закрытые секции + открытая ниша 760: штанги 1750 и 1930, 9 полок, 5 ящиков, 4 короба",
+  sec:[{rod:[1750],sh:[2100,2400]},
+       {rod:[1080,1930],sh:[2050,2400],dr:[[98,215],[313,215],[528,215]]},
+       {sh:[500,950,1400,1850,2400]},
+       {sh:[600,1050,1500,1950,2400],dr:[[98,210],[312,210]]}],
+  pro:["открытая ниша оживляет 3,1 м глухого фронта и даёт место под декор","тёплый шпон внутри читается при открывании — «тихая роскошь»","самый универсальный: подойдёт и под рейки, и под гладкую эмаль"],
+  con:["ниша требует порядка и пыли больше, чем закрытая часть","шпон внутри дороже ЛДСП на 12–15 %"],
+  who:"спальня с деревянными акцентами, где нужна одна «витрина»"},
+];
+
+/* ===== Геометрия секций ===== */
+VAR.forEach((v,i)=>{
+  v.i=i;
+  const n=Math.max(1,v.sec.length),inner=W-PN*(n+1),w=Math.floor(inner/n);
+  let x=PN;
+  v.sec.forEach((s,j)=>{s.x0=x;s.x1=j===n-1?W-PN:x+w;x=s.x1+PN});
+});
+
+function defs(svg){
+  let d=null;
+  Array.prototype.forEach.call(svg.childNodes,n=>{if(n.nodeName==="defs")d=n});
+  if(!d)d=E("defs",{},svg);
+  d.innerHTML="";
+
+  const mi=E("linearGradient",{id:"mirror",x1:0,y1:0,x2:1,y2:1},d);
+  E("stop",{offset:"0","stop-color":"#DCE7EA"},mi);E("stop",{offset:".5","stop-color":"#F4F7F6"},mi);E("stop",{offset:"1","stop-color":"#B9C9CD"},mi);
+  Array.prototype.forEach.call(d.querySelectorAll("line,rect,path"),n=>n.setAttribute("vector-effect","none"));
+}
+
+/* рёбра рифления: рисуем линиями, а не паттерном — паттерн на экране сливается в ровную заливку */
+function reeds(g,x0,x1,kind){
+  const y1=Y(H)+4,y2=Y(PL)-4;
+  for(let x=x0+40;x<x1-14;x+=40){
+    E("line",{x1:x,y1:y2,x2:x,y2:y1,class:kind==="glass"?"reedl":"groove","vector-effect":"none"},g);
+    if(kind!=="glass")E("line",{x1:x-16,y1:y2,x2:x-16,y2:y1,class:"gloss","vector-effect":"none"},g);
+  }
+}
+
+/* ===== Фасад ===== */
+function paintFillBody(g,v){
+  const s0=v.sec[0],sN=v.sec[v.sec.length-1];
+  R(g,s0.x0-PN,Y(H),sN.x1+PN,Y(PL),"innerback");
+  v.sec.forEach((s,j)=>{
+    (s.sh||[]).forEach(h=>R(g,s.x0,Y(h+PN),s.x1,Y(h),"shelf"));
+    (s.sho||[]).forEach(h=>{R(g,s.x0+2,Y(h+14),s.x1-2,Y(h),"shelf");R(g,s.x0+8,Y(h+14),s.x1-8,Y(h+3),"shoe")});
+    (s.dr||[]).forEach(([y,dh])=>{R(g,s.x0+3,Y(y+dh),s.x1-3,Y(y),"drawer");L(g,s.x0+70,Y(y+dh-10),s.x1-70,Y(y+dh-10),"thin")});
+    (s.rod||[]).forEach(h=>{L(g,s.x0+16,Y(h),s.x1-16,Y(h),"rod");C(g,s.x0+16,Y(h),10,"rodh");C(g,s.x1-16,Y(h),10,"rodh");
+      for(let k=1;k<=5;k++){const x=s.x0+60+k*((s.x1-s.x0)-120)/6;L(g,x,Y(h),x,Y(h)-26,"thin")}});
+    (s.sh||[]).forEach(h=>L(g,s.x0+26,Y(h-6),s.x1-26,Y(h-6),"led"));
+  });
+  L(g,s0.x0,Y(2698),sN.x1,Y(2698),"thin");
+  v.sec.forEach(s=>{R(g,s.x0+16,Y(2698),s.x1-16,Y(2424),"box");L(g,(s.x0+s.x1)/2-55,Y(2570),(s.x0+s.x1)/2+55,Y(2570),"thin")});
+  R(g,s0.x0-PN,Y(PL+PN),sN.x1+PN,Y(PL),"carc");
+  R(g,s0.x0-PN,Y(PL),sN.x1+PN,Y(0),"plinth");
+  v.sec.forEach((s,j)=>{if(j)L(g,s.x0-PN,Y(H),s.x0-PN,Y(PL),"thin");
+    R(g,s.x0-PN/2-9,Y(H),s.x0+PN/2-9,Y(PL),"thin")});
+  R(g,sN.x1,Y(H),sN.x1+PN,Y(PL),"carc");
+  L(g,s0.x0,Y(PL-4),sN.x1,Y(PL-4),"led");
+}
+
+function paintDoors(g,v,hot){
+  if(!v.fac.length)return;
+  const step=W/v.fac.length;
+  v.fac.forEach((f,i)=>{
+    const x0=i*step+1.5,x1=(i+1)*step-1.5;
+    if(f.k==="open"){return}
+    let node;
+    if(f.k==="arch"){
+      const r=150,rl=i===0?r:0,rr=i===v.fac.length-1?r:0;
+      const d="M"+x0+","+Y(PL)+" L"+x0+","+Y(H-rl)+" Q"+(x0+rl)+","+Y(H)+" "+(x0+rl)+","+Y(H)+
+        " L"+(x1-rr)+","+Y(H)+" Q"+x1+","+Y(H)+" "+x1+","+Y(H-rr)+" L"+x1+","+Y(PL)+" Z";
+      node=E("path",{d,class:"door arch"},g);
+    }else{
+      node=R(g,x0,Y(H),x1,Y(PL),"door "+f.k);
+    }
+    if(f.k==="flute"||f.k==="glass")reeds(g,x0,x1,f.k);
+    if(f.k==="glass")R(g,x0+22,Y(H-22),x1-22,Y(PL+22),"frame");
+    if(f.k==="mirror")R(g,x0+16,Y(H-16),x1-16,Y(PL+16),"thin");
+    /* фурнитура */
+    const hx=i%2?x0+8:x1-8;
+    if(v.handle==="gola")R(g,hx-8,Y(2100),hx+8,Y(700),"hw");
+    if(v.handle==="bar")L(g,i%2?x0+72:x1-72,Y(1750),i%2?x0+72:x1-72,Y(1450),"hw");
+    if(v.handle==="profile")R(g,hx-6,Y(H-30),hx+6,Y(PL+30),"carc");
+    /* петли на внешней стороне створки, ручка — к центру пары */
+    [150,620,1090,1560,2030,2500].forEach(h=>{
+      const px=i%2?x1-24:x0+24;C(g,px,Y(h+100),9,"hg")});
+    if(hot&&f.k!=="open"){node.style.cursor="pointer";node.addEventListener("click",()=>{node.style.display=node.style.display==="none"?"":"none"})}
+    T(g,(x0+x1)/2,Y(2630),v.code+(v.fac.length>1?"·"+(i+1):""),"mk");
+    T(g,(x0+x1)/2,Y(2500),f.k==="flute"?"шпон, рейка 20":f.k==="paint"?"эмаль":f.k==="glass"?"рифлёное стекло":f.k==="arch"?"шпон, R150":"открытая ниша","tl");
+  });
+}
+
+function drawFacade(v,id,dims){
+  const s=document.getElementById(id);if(!s)return;
+  s.innerHTML="";defs(s);
+  const g=E("g",{},s);
+  R(g,-140,Y(2960),W+140,Y(CEIL),"innerback");
+  L(g,-140,Y(CEIL),W+140,Y(CEIL),"ln");
+  L(g,-140,Y(0),W+140,Y(0),"ln");
+  R(g,0,Y(CEIL),W,Y(H),"carc");
+  paintFillBody(g,v);
+  paintDoors(g,v,true);
+  if(dims){
+    const xs=[0];v.fac.forEach((f,i)=>xs.push(i*W/v.fac.length,(i+1)*W/v.fac.length));xs.push(W);
+    const lab=[];for(let i=0;i<v.fac.length;i++){lab.push(Math.round(W/v.fac.length));lab.push("")}
+    L(g,0,Y(H)-2,W,Y(H)-2,"led");
+    T(g,-190,150,"шов 30 + LED","tl","start");
+    T(g,W/2,3010,v.door,"sm");
+    if(v.fac.length){
+      E("line",{x1:0,y1:-120,x2:W,y2:-120,class:"dl"},g);
+      const step=W/v.fac.length;
+      v.fac.forEach((f,i)=>{const c=(i+.5)*step;T(g,c,-138,String(Math.floor(step-3)),"dt")});
+      T(g,W/2,-40,"ширина створок по свету, зазор между створками 3","tl");
+      chainTicksH(g,Array.from({length:v.fac.length+1},(_,i)=>i*step));
+    }
+  }
+}
+
+function chainTicksH(g,xs){
+  xs.forEach(x=>L(g,x-14,-134,x+14,-106,"dl"));
+}
+
+function drawFill(v,id){
+  const s=document.getElementById(id);if(!s)return;
+  s.innerHTML="";defs(s);
+  const g=E("g",{},s);
+  const s0=v.sec[0],sN=v.sec[v.sec.length-1];
+  R(g,s0.x0-PN,Y(H),sN.x1+PN,Y(0),"innerback");
+  paintFillBody(g,v);
+  v.sec.forEach((s,j)=>{T(g,(s.x0+s.x1)/2,Y(2740),String.fromCharCode(65+j),"mk");
+    T(g,(s.x0+s.x1)/2,Y(2660),Math.round(s.x1-s.x0)+" × 564","tl")});
+  R(g,s0.x0-PN,Y(H),s0.x0,Y(PL),"carc");R(g,sN.x1,Y(H),sN.x1+PN,Y(PL),"carc");
+  R(g,s0.x0-PN,Y(PL+PN),sN.x1+PN,Y(PL),"carc");
+  R(g,s0.x0-PN,Y(PL),sN.x1+PN,Y(0),"plinth");
+  sN.x1;
+  T(g,W/2,3000,"наполнение: "+v.fill,"sm");
+}
+
+/* ===== Мини-фасад для таблицы ===== */
+function drawMini(v,box){
+  const s=E("svg",{viewBox:"-20 -20 3170 2840",role:"img","aria-label":v.code+" "+v.name},box);
+  defs(s);
+  const g=E("g",{},s);
+  R(g,0,Y(H),W,Y(PL),"carc");
+  paintFillBody(g,v);
+  paintDoors(g,v);
+  return s;
+}
+
+/* ===== Сборка листов ===== */
+function buildSheets(){
+  const host=document.getElementById("sheets");
+  host.innerHTML=VAR.map(v=>`
+<section class="sheet vsheet" data-v="${v.i}" aria-label="${v.code} ${v.name}">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист ${v.code} · ${v.trend}</span><h2>${v.name}: фасад и наполнение</h2></div>
+  <span class="muted mono" style="font-size:12px">смета ≈ ${v.price.toLocaleString("ru-RU")} BYN · глубина ${DEP} · высота ${H}</span></div>
+  <div class="legend"><span><i style="background:var(--facade)"></i>шпон дуба</span><span><i style="background:var(--facade2)"></i>эмаль</span><span><i style="background:var(--oak)"></i>полки</span><span><i style="background:var(--led);border-color:var(--led)"></i>LED 2700 K</span><span>клик по створке — открыть</span></div>
+  <div class="draw"><svg id="fac${v.i}" viewBox="-260 -330 3650 3390" role="img" aria-label="${v.code}: фасад"></svg></div>
+  <div class="draw"><svg id="fil${v.i}" viewBox="-260 -330 3650 3390" role="img" aria-label="${v.code}: наполнение"></svg></div>
+  <div class="cols">
+    <ul class="check plus">${v.pro.map(x=>"<li>"+x+"</li>").join("")}</ul>
+    <ul class="check minus">${v.con.map(x=>"<li>"+x+"</li>").join("")}</ul>
+  </div>
+  <div class="cols">
+    <div class="cap"><div class="row"><b>Фасад</b><span>${v.mat}</span></div><div class="row"><b>Кромка</b><span>${v.door}</span></div></div>
+    <div class="cap"><div class="row"><b>Фурнитура и свет</b><span>${v.hw}</span></div><div class="row"><b>Наполнение</b><span>${v.fill}</span></div></div>
+  </div>
+  <p class="note">Кому: ${v.who}.</p>
+</section>`).join("");
+  VAR.forEach(v=>{drawFacade(v,"fac"+v.i,true);drawFill(v,"fil"+v.i)});
+}
+
+function buildCmp(){
+  const tb=document.querySelector("#tCmp tbody");
+  tb.innerHTML=VAR.map(v=>{
+    const cell="<td class='mini' id='mini"+v.i+"'></td>";
+    return "<tr><td class='m'>"+v.code+"<br><b>"+v.name+"</b><br><span class='tiny muted'>"+v.trend+"</span></td>"+cell+
+      "<td>"+v.fill+"</td><td>"+v.hw+"</td><td class='n'>≈ "+v.price.toLocaleString("ru-RU")+"</td><td>"+v.who+"</td></tr>";
+  }).join("");
+  VAR.forEach(v=>{const c=document.getElementById("mini"+v.i);if(c)drawMini(v,c)});
+}
+
+function buildChips(){
+  const box=document.getElementById("chips");
+  box.innerHTML=VAR.map(v=>"<button type='button' data-chip='"+v.i+"' aria-pressed='false'>"+v.code+" · "+v.name+"</button>").join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>sel(+b.getAttribute("data-chip")));
+}
+
+function sel(i){
+  document.querySelectorAll(".vsheet").forEach(s=>s.classList.toggle("on",+s.getAttribute("data-v")===i));
+  document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",String(+b.getAttribute("data-chip")===i)));
+  const v=VAR[i];
+  document.getElementById("stampV").textContent=v.code+" · "+v.name;
+  document.getElementById("stampSum").textContent="≈ "+v.price.toLocaleString("ru-RU")+" BYN";
+}
+
+/* ===== CSV ===== */
+function csv(){
+  const rows=[["Вариант","Название","Тренд","Фасад","Наполнение","Фурнитура и свет","Смета, BYN","Кому"]];
+  VAR.forEach(v=>rows.push([v.code,v.name,v.trend,v.mat,v.fill,v.hw,v.price,v.who]));
+  const txt="\ufeff"+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"}));
+  a.download="shkaf-varianty-2026.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+
+buildChips();buildSheets();buildCmp();sel(0);
+document.getElementById("printBtn").onclick=()=>window.print();
+document.getElementById("csvBtn").onclick=csv;
+})();
+</script>
+</body>
+</html>
