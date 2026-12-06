@@ -1,0 +1,4312 @@
+{
+ "project": {
+  "name": "cardscan",
+  "description": "Локальное приложение для распознавания покерных карт на скриншотах",
+  "main": "server.js",
+  "scripts": [
+   "start",
+   "dev",
+   "check",
+   "test",
+   "test:ui",
+   "test:offline",
+   "test:cloud",
+   "test:all"
+  ]
+ },
+ "generated": "2026-12-06T07:17:49.442Z",
+ "root": "",
+ "counts": {
+  "nodes": 247,
+  "edges": 371,
+  "textFiles": 181,
+  "mediaFiles": 1032,
+  "skippedDirs": [
+   ".claude/",
+   ".freebuff/",
+   ".git/",
+   ".kilo/",
+   ".vscode/",
+   "llama-bin/",
+   "llama.cpp/",
+   "relay16-modbus/firmware/tests/__pycache__/",
+   "relay4-modbus/firmware/tests/__pycache__/",
+   "tg-archivist/.venv/",
+   "tg-archivist/archivist/__pycache__/"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "AGENTS.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 2,
+   "lines": 18,
+   "purpose": "Инструкции проекта",
+   "h": "dd604042cf0d"
+  },
+  {
+   "id": "dom-11x9-offline/dom-11x9-3d.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 2260,
+   "lines": 3646,
+   "purpose": "Дом 11×9 в 3D",
+   "h": "0b89cea2d4fa",
+   "in": 8,
+   "out": 7
+  },
+  {
+   "id": "dom-11x9-offline/dom-11x9.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 725,
+   "lines": 1412,
+   "purpose": "Дизайн-проект дома 11×9",
+   "h": "29c74a609bb4",
+   "in": 8,
+   "out": 6
+  },
+  {
+   "id": "dom-11x9-offline/dush-vyvody.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 69,
+   "lines": 546,
+   "purpose": "Душ: от водорозеток до лейки — дом 11×9",
+   "h": "9037bae98f48",
+   "in": 1,
+   "out": 7
+  },
+  {
+   "id": "dom-11x9-offline/kuhnya-chertezh.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 126,
+   "lines": 494,
+   "purpose": "Чертёж кухни дома 11×9",
+   "h": "c1d35fb7c89d",
+   "in": 7,
+   "out": 6
+  },
+  {
+   "id": "dom-11x9-offline/potolki-shtukaturka.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 742,
+   "lines": 1928,
+   "purpose": "Потолки и штукатурка — дом 11×9",
+   "h": "1f2c5cd79088",
+   "in": 7,
+   "out": 11
+  },
+  {
+   "id": "dom-11x9-offline/sanuzel.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 33,
+   "lines": 275,
+   "purpose": "Санузел из газоблока — дом 11×9",
+   "h": "b0c2b4d27c44",
+   "in": 6,
+   "out": 7
+  },
+  {
+   "id": "dom-11x9-offline/shkaf-spalnya.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 66,
+   "lines": 959,
+   "purpose": "Шкаф в спальне на всю стену — дом 11×9",
+   "h": "136f2ff86bb4",
+   "in": 2,
+   "out": 4
+  },
+  {
+   "id": "dom-11x9-offline/shkaf-varianty.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 30,
+   "lines": 438,
+   "purpose": "Шесть шкафов в трендах 2026 — дом 11×9",
+   "h": "3e7d69fbfaf8",
+   "in": 0,
+   "out": 3
+  },
+  {
+   "id": "dom-11x9-offline/tools/embed-mat.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 2,
+   "lines": 40,
+   "purpose": "Вшивает текстуры камня в dom-11x9-3d.html как const MATTEX={...} (data URL, base64). Запуск: node tools/embed-mat.cjs dom-11x9-offline/dom-…",
+   "h": "7877277be74b"
+  },
+  {
+   "id": "dom-11x9-offline/ventilyaciya.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 833,
+   "lines": 2300,
+   "purpose": "Вентиляция с рекуператором — дом 11×9",
+   "h": "a4cc6117b0dc",
+   "in": 6,
+   "out": 6
+  },
+  {
+   "id": "fps-server.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 1,
+   "lines": 23,
+   "purpose": "Статический сервер для локального просмотра HTML-сцен",
+   "h": "dead4e98c068"
+  },
+  {
+   "id": "gen-glyphs.ps1",
+   "type": "file",
+   "ext": "ps1",
+   "kb": 4,
+   "lines": 92,
+   "purpose": "// Генерирует эталоны глифов из настоящего системного шрифта.",
+   "h": "19c063a6f246"
+  },
+  {
+   "id": "glyphs-generated.json",
+   "type": "file",
+   "ext": "json",
+   "kb": 10,
+   "lines": 309,
+   "purpose": "JSON",
+   "h": "b8f57f920351"
+  },
+  {
+   "id": "glyphs.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 11,
+   "lines": 246,
+   "purpose": "Быстрое распознавание карт без нейросети: поиск светлых прямоугольников, затем сопоставление глифов ранга и масти с эталонными шаблонами.",
+   "h": "71ca53ddaff4",
+   "in": 5,
+   "out": 0
+  },
+  {
+   "id": "gto.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 10,
+   "lines": 273,
+   "purpose": "Детерминированный разбор ranges_GTO.txt и поиск диапазона без LLM. Задача — табличная: (позиция, рука) -> действие + частота. Модель не нуж…",
+   "h": "413b13d9df25",
+   "in": 1,
+   "out": 0
+  },
+  {
+   "id": "kvartira-offline/dl/f2d.css",
+   "type": "file",
+   "ext": "css",
+   "kb": 17,
+   "lines": 415,
+   "purpose": "cyrillic-ext",
+   "h": "c7f10c3d1bc9"
+  },
+  {
+   "id": "kvartira-offline/dl/f3d.css",
+   "type": "file",
+   "ext": "css",
+   "kb": 10,
+   "lines": 262,
+   "purpose": "cyrillic-ext",
+   "h": "c94ff3833c90"
+  },
+  {
+   "id": "kvartira-offline/dl/GLTFLoader.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 94,
+   "lines": 3630,
+   "purpose": "three.js GLTFLoader — вендорный аддон, не править",
+   "h": "34a424e0ed7d"
+  },
+  {
+   "id": "kvartira-offline/dl/OrbitControls.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 26,
+   "lines": 1046,
+   "purpose": "three.js OrbitControls — вендорный аддон, не править",
+   "h": "98d0f30d2f37"
+  },
+  {
+   "id": "kvartira-offline/dl/three.min.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 589,
+   "lines": 7,
+   "purpose": "@license Copyright 2010-2021 Three.js Authors SPDX-License-Identifier: MIT /",
+   "h": "da8fda49d88d"
+  },
+  {
+   "id": "kvartira-offline/fps-full.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 31,
+   "lines": 350,
+   "purpose": "Квартира 53,76 м² — FPS-тур с полным наполнением",
+   "h": "d67d0966ee43",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/fps.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 9,
+   "lines": 206,
+   "purpose": "Квартира 53,76 м² — FPS-тур",
+   "h": "3fa31a562032",
+   "in": 0,
+   "out": 2
+  },
+  {
+   "id": "kvartira-offline/kvartira-3d.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 4416,
+   "lines": 6246,
+   "purpose": "Квартира 53,76 м² в 3D",
+   "h": "29dbe51f078d",
+   "in": 1,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/kvartira.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 948,
+   "lines": 1266,
+   "purpose": "Квартира 53,76 м²",
+   "h": "e5504dd7abd0",
+   "in": 2,
+   "out": 2
+  },
+  {
+   "id": "kvartira-offline/rozetki.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 791,
+   "lines": 1065,
+   "purpose": "Розетки квартиры",
+   "h": "f3921acaf060",
+   "in": 1,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/three.min.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 589,
+   "lines": 7,
+   "purpose": "@license Copyright 2010-2021 Three.js Authors SPDX-License-Identifier: MIT /",
+   "h": "da8fda49d88d",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "kvartira-offline/исходники/art/kvartira-3d.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 645,
+   "lines": 1480,
+   "purpose": "Квартира 53,76 м² в 3D",
+   "h": "1fe6adfa5f70"
+  },
+  {
+   "id": "kvartira-offline/исходники/art/kvartira.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 421,
+   "lines": 1134,
+   "purpose": "Квартира 53,76 м²",
+   "h": "c3941afe1781"
+  },
+  {
+   "id": "kvartira-offline/исходники/build.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 4,
+   "lines": 41,
+   "purpose": "node build.js — собирает артефакты (art/), сайт (site/) и офлайн-копии (off/)",
+   "h": "3e216c1052d9",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/исходники/chase.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 11,
+   "lines": 108,
+   "purpose": "земля: страус убегает, Дед Мороз на оленях догоняет с ружьём",
+   "h": "56df4b43acda"
+  },
+  {
+   "id": "kvartira-offline/исходники/check.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 3,
+   "lines": 37,
+   "purpose": "Проверка пересечений мебели по всем вариантам: node check.js",
+   "h": "52e9cdd896bb"
+  },
+  {
+   "id": "kvartira-offline/исходники/data.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 242,
+   "lines": 716,
+   "purpose": "Квартира 53,76 м², серия 500/С. Геометрия снята с «Проект проба хаты.dwg», мм. Оси плана: x вправо, y вверх (как в DWG). Высота потолка 255…",
+   "h": "c02d26188662",
+   "in": 5,
+   "out": 9
+  },
+  {
+   "id": "kvartira-offline/исходники/dl/GLTFLoader.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 94,
+   "lines": 3630,
+   "purpose": "three.js GLTFLoader — вендорный аддон, не править",
+   "h": "34a424e0ed7d"
+  },
+  {
+   "id": "kvartira-offline/исходники/off/kvartira-3d.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 4416,
+   "lines": 6246,
+   "purpose": "Квартира 53,76 м² в 3D",
+   "h": "29dbe51f078d",
+   "in": 1,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/исходники/off/kvartira.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 948,
+   "lines": 1266,
+   "purpose": "Квартира 53,76 м²",
+   "h": "e5504dd7abd0",
+   "in": 2,
+   "out": 2
+  },
+  {
+   "id": "kvartira-offline/исходники/off/rozetki.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 791,
+   "lines": 1065,
+   "purpose": "Розетки квартиры",
+   "h": "f3921acaf060",
+   "in": 1,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/исходники/page2d.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 180,
+   "lines": 419,
+   "purpose": "Квартира 53,76 м²",
+   "h": "5ac1953372e7",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/исходники/page3d.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 403,
+   "lines": 765,
+   "purpose": "Квартира 53,76 м² в 3D",
+   "h": "5f69602581e3",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/исходники/reach.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 4,
+   "lines": 39,
+   "purpose": "Проходы: от дверей комнаты до каждого предмета есть путь шириной >= 2*CL мм. node reach.js [CL=300]",
+   "h": "0a3ab6421b0e"
+  },
+  {
+   "id": "kvartira-offline/исходники/rozetki.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 23,
+   "lines": 218,
+   "purpose": "Розетки квартиры",
+   "h": "2f5d27b32126",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/исходники/site/index.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 1603,
+   "lines": 6245,
+   "purpose": "Квартира 53,76 м² в 3D",
+   "h": "3c2e30c1dc6a",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/исходники/site/kvartira.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 948,
+   "lines": 1266,
+   "purpose": "Квартира 53,76 м²",
+   "h": "6a5f82d8f9e0",
+   "in": 2,
+   "out": 2
+  },
+  {
+   "id": "kvartira-offline/исходники/site/rozetki.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 791,
+   "lines": 1065,
+   "purpose": "Розетки квартиры",
+   "h": "f3921acaf060",
+   "in": 1,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/исходники/vars-block.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 40,
+   "lines": 315,
+   "purpose": "===== Варианты дизайна (только 3D): палитра, отделка, мебель гостиной, спальни и обеденной зоны, свет. Кухонный фронт, сантехника и двери о…",
+   "h": "e0e43013616a"
+  },
+  {
+   "id": "kvartira-offline/исходники/walk.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 12,
+   "lines": 109,
+   "purpose": "прогулка от 3-го лица с топором",
+   "h": "53aed9686aaa"
+  },
+  {
+   "id": "kvartira-offline/исходники/walk2.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 17,
+   "lines": 157,
+   "purpose": "реалистичный герой: Soldier.glb (three.js, MIT)",
+   "h": "711bcf370c37"
+  },
+  {
+   "id": "kvartira-offline/исходники/вариант-сканди/data.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 16,
+   "lines": 158,
+   "purpose": "Квартира 53,76 м², серия 500/С. Геометрия снята с «Проект проба хаты.dwg», мм. Оси плана: x вправо, y вверх (как в DWG). Высота потолка 255…",
+   "h": "9e65e786afaa",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "kvartira-offline/исходники/вариант-сканди/page2d.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 27,
+   "lines": 288,
+   "purpose": "Квартира 53,76 м²",
+   "h": "0098f2a71cd4",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "kvartira-offline/исходники/вариант-сканди/page3d.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 21,
+   "lines": 241,
+   "purpose": "Квартира 53,76 м² в 3D",
+   "h": "0228da5ea982",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "package.json",
+   "type": "file",
+   "ext": "json",
+   "kb": 1,
+   "lines": 21,
+   "purpose": "JSON: Локальное приложение для распознавания покерных карт на скриншотах",
+   "h": "28d362f3a3d0"
+  },
+  {
+   "id": "png.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 7,
+   "lines": 185,
+   "purpose": "Минимальный декодер PNG на встроенном zlib. Без внешних зависимостей. Поддерживает цветовые типы 0/2/3/4/6 с битовой глубиной 8 (и 16 с пон…",
+   "h": "242649c70015",
+   "in": 8,
+   "out": 0
+  },
+  {
+   "id": "PROJECT-GRAPH.json",
+   "type": "file",
+   "ext": "json",
+   "kb": 108,
+   "lines": 4312,
+   "purpose": "JSON: project, generated, root, counts, nodes, edges, domain",
+   "h": "fe79bd6c9229"
+  },
+  {
+   "id": "PROJECT-GRAPH.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 15,
+   "lines": 165,
+   "purpose": "Граф проекта — покер",
+   "h": "3722c996c7eb"
+  },
+  {
+   "id": "public/app.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 33,
+   "lines": 891,
+   "purpose": "Клиент: загрузка скриншота, вызов API, показ распознанных карт",
+   "h": "bc8dc22a7df7",
+   "in": 1,
+   "out": 0
+  },
+  {
+   "id": "public/index.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 14,
+   "lines": 240,
+   "purpose": "CardScan — распознавание карт",
+   "h": "73ca855f2d9a",
+   "in": 0,
+   "out": 3
+  },
+  {
+   "id": "public/styles.css",
+   "type": "file",
+   "ext": "css",
+   "kb": 22,
+   "lines": 1239,
+   "purpose": "Стили интерфейса: сетка, панель загрузки, карточки результата",
+   "h": "7401fdb7e770",
+   "in": 1,
+   "out": 0
+  },
+  {
+   "id": "ranges_GTO.txt",
+   "type": "file",
+   "ext": "txt",
+   "kb": 17,
+   "lines": 183,
+   "purpose": "GTO PREFLOP RANGES - SHORT DECK (6-MAX, 50a ANTE-ONLY)",
+   "h": "1d4009aef1fe"
+  },
+  {
+   "id": "rank-templates.json",
+   "type": "file",
+   "ext": "json",
+   "kb": 1,
+   "lines": 74,
+   "purpose": "JSON: 6, 8, 9, K",
+   "h": "a8d2063a03d1",
+   "in": 1,
+   "out": 0
+  },
+  {
+   "id": "rankfeatures.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 14,
+   "lines": 335,
+   "purpose": "Структурное распознавание ранга по замкнутым контурам (петлям). На реальных скриншотах глиф ранга мелкий (~9x19 пикселей), и сопоставление",
+   "h": "37247a9d80e0",
+   "in": 4,
+   "out": 0
+  },
+  {
+   "id": "relay16-modbus/firmware/main.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 11,
+   "lines": 307,
+   "purpose": "RELAY16-MB firmware — Modbus RTU slave, 16 реле (2 × ULN2803, реле Omron G5NB 24 В). МК: STM32G030C8T6 (LQFP-48), HSI16 (16 МГц), без HAL, …",
+   "h": "f8720866b703",
+   "in": 0,
+   "out": 2
+  },
+  {
+   "id": "relay16-modbus/firmware/modbus.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 7,
+   "lines": 177,
+   "purpose": "Modbus RTU: CRC16 и приём/передача кадров",
+   "h": "88a4b7d2b90a",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "relay16-modbus/firmware/modbus.h",
+   "type": "file",
+   "ext": "h",
+   "kb": 2,
+   "lines": 51,
+   "purpose": "Логика Modbus RTU без привязки к железу: собирается и для STM32, и на ПК для тестов.",
+   "h": "0d3e1d85228f",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "relay16-modbus/firmware/persist.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 5,
+   "lines": 131,
+   "purpose": "Сохранение настроек реле во флеш/EEPROM",
+   "h": "dd92c4b8a9bc",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "relay16-modbus/firmware/persist.h",
+   "type": "file",
+   "ext": "h",
+   "kb": 3,
+   "lines": 50,
+   "purpose": "Энергонезависимая память состояния (реле, таймаут, режим включения) во flash МК. Журнал 128-битных записей (два 64-битных слова: данные и C…",
+   "h": "d544b28a0712",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "relay16-modbus/firmware/startup_stm32g030.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 2,
+   "lines": 52,
+   "purpose": "Стартовый код STM32G030 — вендорный (CMSIS), не править",
+   "h": "7387df462cff"
+  },
+  {
+   "id": "relay16-modbus/firmware/tests/bench_modbus.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 12,
+   "lines": 215,
+   "purpose": "Стендовый тест реального модуля RELAY16-MB через USB-RS485 адаптер. Установка: pip install pyserial Запуск: python bench_modbus.py COM5 --addr 1 --ba…",
+   "h": "ea39b7fa0312"
+  },
+  {
+   "id": "relay16-modbus/firmware/tests/test_device.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 7,
+   "lines": 130,
+   "purpose": "Сквозной тест устройства: Modbus + память состояния + загрузка, как в main.c, на модели flash из test_persist.c. Месяцы работы с командами …",
+   "h": "954d52d698a1",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "relay16-modbus/firmware/tests/test_modbus.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 19,
+   "lines": 380,
+   "purpose": "Стресс-тесты логики Modbus RTU на ПК. Сборка: clang -O1 -g -fsanitize=address,undefined -I.. test_modbus.c ../modbus.c -o test_modbus Прове…",
+   "h": "292c3fe7a3e1"
+  },
+  {
+   "id": "relay16-modbus/firmware/tests/test_persist.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 15,
+   "lines": 288,
+   "purpose": "Стресс-тест памяти состояния (persist.c) на модели flash STM32G0. Сборка: clang -O1 -g -fsanitize=address,undefined -I.. test_persist.c ../…",
+   "h": "0598aa8da28f",
+   "in": 1,
+   "out": 0
+  },
+  {
+   "id": "relay16-modbus/hardware/analysis.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 10,
+   "lines": 134,
+   "purpose": "Расчётная проверка RELAY16-MB в предельных режимах (стресс-анализ по документации компонентов). Запуск: python analysis.py -> печатает таблицу и пише…",
+   "h": "919456d0f330"
+  },
+  {
+   "id": "relay16-modbus/hardware/design.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 18,
+   "lines": 322,
+   "purpose": "-*- coding: utf-8 -*-",
+   "h": "e580a69e9511"
+  },
+  {
+   "id": "relay16-modbus/hardware/export_fab.sh",
+   "type": "file",
+   "ext": "sh",
+   "kb": 2,
+   "lines": 29,
+   "purpose": "!/bin/sh",
+   "h": "f6fa61cdeab8"
+  },
+  {
+   "id": "relay16-modbus/hardware/gen_sch.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 13,
+   "lines": 248,
+   "purpose": "Схема электрическая принципиальная (Э3) в KiCad из design.py. Каждый вывод подписан меткой цепи — схема однозначно соответствует netlist.csv и плате.…",
+   "h": "4edc36c1dcea"
+  },
+  {
+   "id": "relay16-modbus/hardware/make_docs.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 3,
+   "lines": 69,
+   "purpose": "Перечень элементов (ПЭ3) по образцу ГОСТ 2.701/2.702 из design.py -> pcb/fab/relay16_PE3.xlsx",
+   "h": "c77619ea680e"
+  },
+  {
+   "id": "relay16-modbus/hardware/make_jlc.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 2,
+   "lines": 39,
+   "purpose": "BOM и CPL в формате JLCPCB/любого завода из design.py, pcb/fab/relay16-pos.csv (SMD) и relay16-tht-pos.csv (THT). CPL содержит все детали — плата соб…",
+   "h": "574823825d38"
+  },
+  {
+   "id": "relay16-modbus/hardware/make_pcb.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 16,
+   "lines": 379,
+   "purpose": "-*- coding: utf-8 -*-",
+   "h": "a817f5b1ce08"
+  },
+  {
+   "id": "relay16-modbus/hardware/pcb/drc.json",
+   "type": "file",
+   "ext": "json",
+   "kb": 1,
+   "lines": 45,
+   "purpose": "JSON: $schema, coordinate_units, date, ignored_checks, included_severities, kicad_version, schematic_parity, source",
+   "h": "4076e9b5cf4e"
+  },
+  {
+   "id": "relay16-modbus/hardware/pcb/erc.json",
+   "type": "file",
+   "ext": "json",
+   "kb": 4,
+   "lines": 113,
+   "purpose": "JSON: $schema, coordinate_units, date, ignored_checks, included_severities, kicad_version, sheets, source",
+   "h": "08fbd09f22bc"
+  },
+  {
+   "id": "relay16-modbus/hardware/run_pcb.sh",
+   "type": "file",
+   "ext": "sh",
+   "kb": 1,
+   "lines": 13,
+   "purpose": "!/bin/sh",
+   "h": "be10de6d844f"
+  },
+  {
+   "id": "relay16-modbus/hardware/tht_pos.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 1,
+   "lines": 23,
+   "purpose": "Координаты выводных (THT) деталей для CPL монтажника: центр по контактным площадкам. KiCad ставит начало THT-футпринта на вывод 1, а JLC и другие зав…",
+   "h": "80d325df0efc"
+  },
+  {
+   "id": "relay16-modbus/README.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 10,
+   "lines": 118,
+   "purpose": "RELAY16-MB — модуль 16 реле по 4 А, Modbus RTU (RS-485) для умного дома",
+   "h": "5cec58f10dda"
+  },
+  {
+   "id": "relay16-modbus/STRESS_TEST_calc.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 5,
+   "lines": 34,
+   "purpose": "Расчётная проверка в предельных режимах",
+   "h": "709cbe995e06"
+  },
+  {
+   "id": "relay16-modbus/ЗАКАЗ_НА_ПРОИЗВОДСТВО.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 4,
+   "lines": 50,
+   "purpose": "RELAY16-MB. Техническое задание на изготовление",
+   "h": "d4941b81e477"
+  },
+  {
+   "id": "relay16-modbus/ПРОГРАММА_ИСПЫТАНИЙ.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 6,
+   "lines": 59,
+   "purpose": "RELAY16-MB. Программа и методика испытаний опытных образцов (ПМИ)",
+   "h": "00daabe4038a"
+  },
+  {
+   "id": "relay4-modbus/firmware/main.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 11,
+   "lines": 306,
+   "purpose": "RELAY4-MB firmware — Modbus RTU slave, 4 реле. МК: STM32G030F6P6, HSI16 (16 МГц), без HAL, только регистры. Карта Modbus (адреса с 0): Coil…",
+   "h": "2e178b622fc1",
+   "in": 0,
+   "out": 2
+  },
+  {
+   "id": "relay4-modbus/firmware/modbus.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 6,
+   "lines": 175,
+   "purpose": "Modbus RTU: CRC16 и приём/передача кадров",
+   "h": "f53c5a72eb3e",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "relay4-modbus/firmware/modbus.h",
+   "type": "file",
+   "ext": "h",
+   "kb": 2,
+   "lines": 51,
+   "purpose": "Логика Modbus RTU без привязки к железу: собирается и для STM32, и на ПК для тестов.",
+   "h": "ff1d2698f08b",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "relay4-modbus/firmware/persist.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 4,
+   "lines": 125,
+   "purpose": "Сохранение настроек реле во флеш/EEPROM",
+   "h": "02b4cb39d573",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "relay4-modbus/firmware/persist.h",
+   "type": "file",
+   "ext": "h",
+   "kb": 3,
+   "lines": 49,
+   "purpose": "Энергонезависимая память состояния (реле, таймаут, режим включения) во flash МК. Журнал 64-битных записей в PST_PAGES страницах по 2 КБ: ка…",
+   "h": "caa0e9540749",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "relay4-modbus/firmware/startup_stm32g030.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 2,
+   "lines": 52,
+   "purpose": "Стартовый код STM32G030 — вендорный (CMSIS), не править",
+   "h": "7387df462cff"
+  },
+  {
+   "id": "relay4-modbus/firmware/tests/bench_modbus.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 12,
+   "lines": 209,
+   "purpose": "Стендовый тест реального модуля RELAY4-MB через USB-RS485 адаптер. Установка: pip install pyserial Запуск: python bench_modbus.py COM5 --addr 1 --bau…",
+   "h": "a00cd1784063"
+  },
+  {
+   "id": "relay4-modbus/firmware/tests/test_device.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 7,
+   "lines": 130,
+   "purpose": "Сквозной тест устройства: Modbus + память состояния + загрузка, как в main.c, на модели flash из test_persist.c. Месяцы работы с командами …",
+   "h": "7f164d1f5635",
+   "in": 0,
+   "out": 1
+  },
+  {
+   "id": "relay4-modbus/firmware/tests/test_modbus.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 19,
+   "lines": 358,
+   "purpose": "Стресс-тесты логики Modbus RTU на ПК. Сборка: clang -O1 -g -fsanitize=address,undefined -I.. test_modbus.c ../modbus.c -o test_modbus Прове…",
+   "h": "981a15a26e74"
+  },
+  {
+   "id": "relay4-modbus/firmware/tests/test_persist.c",
+   "type": "file",
+   "ext": "c",
+   "kb": 14,
+   "lines": 277,
+   "purpose": "Стресс-тест памяти состояния (persist.c) на модели flash STM32G0. Сборка: clang -O1 -g -fsanitize=address,undefined -I.. test_persist.c ../…",
+   "h": "81356b7c535a",
+   "in": 1,
+   "out": 0
+  },
+  {
+   "id": "relay4-modbus/hardware/analysis.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 9,
+   "lines": 125,
+   "purpose": "Расчётная проверка RELAY4-MB в предельных режимах (стресс-анализ по документации компонентов). Запуск: python analysis.py -> печатает таблицу и пишет…",
+   "h": "52e4da82bcc3"
+  },
+  {
+   "id": "relay4-modbus/hardware/design.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 17,
+   "lines": 314,
+   "purpose": "-*- coding: utf-8 -*-",
+   "h": "4b0a64f44692"
+  },
+  {
+   "id": "relay4-modbus/hardware/export_fab.sh",
+   "type": "file",
+   "ext": "sh",
+   "kb": 2,
+   "lines": 29,
+   "purpose": "!/bin/sh",
+   "h": "d407d5b99df4"
+  },
+  {
+   "id": "relay4-modbus/hardware/gen_sch.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 13,
+   "lines": 246,
+   "purpose": "Схема электрическая принципиальная (Э3) в KiCad из design.py. Каждый вывод подписан меткой цепи — схема однозначно соответствует netlist.csv и плате.…",
+   "h": "e733bc050612"
+  },
+  {
+   "id": "relay4-modbus/hardware/make_docs.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 3,
+   "lines": 69,
+   "purpose": "Перечень элементов (ПЭ3) по образцу ГОСТ 2.701/2.702 из design.py -> pcb/fab/relay4_PE3.xlsx",
+   "h": "cde2cf6a9d9e"
+  },
+  {
+   "id": "relay4-modbus/hardware/make_jlc.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 2,
+   "lines": 39,
+   "purpose": "BOM и CPL в формате JLCPCB/любого завода из design.py, pcb/fab/relay4-pos.csv (SMD) и relay4-tht-pos.csv (THT). CPL содержит все детали — плата собир…",
+   "h": "d875c12a8009"
+  },
+  {
+   "id": "relay4-modbus/hardware/make_pcb.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 16,
+   "lines": 373,
+   "purpose": "-*- coding: utf-8 -*-",
+   "h": "89ea6c3d37fd"
+  },
+  {
+   "id": "relay4-modbus/hardware/pcb/backup_2oz/drc.json",
+   "type": "file",
+   "ext": "json",
+   "kb": 45,
+   "lines": 1311,
+   "purpose": "JSON: $schema, coordinate_units, date, ignored_checks, included_severities, kicad_version, schematic_parity, source",
+   "h": "74cb87ef18a5"
+  },
+  {
+   "id": "relay4-modbus/hardware/pcb/drc.json",
+   "type": "file",
+   "ext": "json",
+   "kb": 45,
+   "lines": 1311,
+   "purpose": "JSON: $schema, coordinate_units, date, ignored_checks, included_severities, kicad_version, schematic_parity, source",
+   "h": "d6cf1100cc8e"
+  },
+  {
+   "id": "relay4-modbus/hardware/pcb/erc.json",
+   "type": "file",
+   "ext": "json",
+   "kb": 4,
+   "lines": 113,
+   "purpose": "JSON: $schema, coordinate_units, date, ignored_checks, included_severities, kicad_version, sheets, source",
+   "h": "e340d5620e34"
+  },
+  {
+   "id": "relay4-modbus/hardware/run_pcb.sh",
+   "type": "file",
+   "ext": "sh",
+   "kb": 1,
+   "lines": 13,
+   "purpose": "!/bin/sh",
+   "h": "69aea2d85b9f"
+  },
+  {
+   "id": "relay4-modbus/hardware/tht_pos.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 1,
+   "lines": 23,
+   "purpose": "Координаты выводных (THT) деталей для CPL монтажника: центр по контактным площадкам. KiCad ставит начало THT-футпринта на вывод 1, а JLC и другие зав…",
+   "h": "33a29a32c023"
+  },
+  {
+   "id": "relay4-modbus/README.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 14,
+   "lines": 121,
+   "purpose": "RELAY4-MB — 4-канальный релейный модуль Modbus RTU",
+   "h": "8506b737f89c"
+  },
+  {
+   "id": "relay4-modbus/STRESS_TEST_calc.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 4,
+   "lines": 29,
+   "purpose": "Расчётная проверка в предельных режимах",
+   "h": "a1f8e20e6fa9"
+  },
+  {
+   "id": "relay4-modbus/ЗАКАЗ_НА_ПРОИЗВОДСТВО.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 12,
+   "lines": 94,
+   "purpose": "RELAY4-MB. Техническое задание на изготовление (для завода в Минске)",
+   "h": "1ae8289c86d9"
+  },
+  {
+   "id": "relay4-modbus/ПРОГРАММА_ИСПЫТАНИЙ.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 8,
+   "lines": 61,
+   "purpose": "RELAY4-MB. Программа и методика испытаний опытных образцов (ПМИ)",
+   "h": "70d12f6ad9ac"
+  },
+  {
+   "id": "reports/Идеи пассивного дохода - детальный разбор.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 26,
+   "lines": 270,
+   "purpose": "Идеи пассивного дохода в Беларуси — детальный разбор",
+   "h": "a03af34e49fd"
+  },
+  {
+   "id": "reports/Пассивный доход в Беларуси.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 47,
+   "lines": 115,
+   "purpose": "Вклад под 12% обгоняет медианный сайт",
+   "h": "3b57122585a3"
+  },
+  {
+   "id": "research_notes/Пассивный доход в Беларуси/cifrovye_idei.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 40,
+   "lines": 147,
+   "purpose": "Цифровые проекты с минимальным участием владельца (Беларусь / русскоязычный рынок, 2026)",
+   "h": "6e3d36ddc845"
+  },
+  {
+   "id": "research_notes/Пассивный доход в Беларуси/finansovye_instrumenty.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 54,
+   "lines": 240,
+   "purpose": "Традиционные (не цифровые) инструменты пассивного дохода для физлица-резидента Беларуси, конец 2026 г.",
+   "h": "e20e03300868"
+  },
+  {
+   "id": "research_notes/Пассивный доход в Беларуси/nalogi_i_status.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 47,
+   "lines": 158,
+   "purpose": "Налоги и правовой статус для пассивного/онлайн-дохода в Беларуси (состояние на ноябрь 2026, прогноз на 2027)",
+   "h": "35f3ee26e5de"
+  },
+  {
+   "id": "research_notes/Пассивный доход в Беларуси/platezhi_i_platformy.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 47,
+   "lines": 204,
+   "purpose": "Приём платежей и доступность платформ монетизации для физлица — резидента Беларуси (состояние на ноябрь 2026)",
+   "h": "2045064636a1"
+  },
+  {
+   "id": "selftest.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 3,
+   "lines": 82,
+   "purpose": "Регрессионный тест на реальном скриншоте клиента. Это единственный источник истины: под него настраивались эталоны,",
+   "h": "7e65fac61e87",
+   "in": 0,
+   "out": 2
+  },
+  {
+   "id": "server.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 83,
+   "lines": 2047,
+   "purpose": "HTTP-сервер: API распознавания, раздача public/, запуск детектора карт",
+   "h": "8c6f66bd5a1f",
+   "in": 0,
+   "out": 3
+  },
+  {
+   "id": "start-all.bat",
+   "type": "file",
+   "ext": "bat",
+   "kb": 1,
+   "lines": 15,
+   "purpose": "@echo off",
+   "h": "9679d9a6cf89"
+  },
+  {
+   "id": "tests/audit-ranks.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 2,
+   "lines": 46,
+   "purpose": "Аудит: покрытие рангов. Проверяем, какие ранги распознаются по реальным эталонам шрифта клиента, а какие — только по структурным признакам.",
+   "h": "625a438a46fc",
+   "in": 0,
+   "out": 3
+  },
+  {
+   "id": "tests/check-ui.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 2,
+   "lines": 43,
+   "purpose": "Проверки UI-контракта страницы (селекторы, размеры, доступность)",
+   "h": "f2cb1fefbd36"
+  },
+  {
+   "id": "tests/cloudtest.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 3,
+   "lines": 87,
+   "purpose": "Проверяет облачный путь: он не должен падать там, где раньше стоял сторож ключа. Без реального запроса к Unorouter проверяем, что",
+   "h": "59486a65f8de"
+  },
+  {
+   "id": "tests/corner.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 2,
+   "lines": 45,
+   "purpose": "Печатает содержимое угла карты в натуральном разрешении — то, что реально попадает в признаки.",
+   "h": "9db9eeb4223a",
+   "in": 0,
+   "out": 2
+  },
+  {
+   "id": "tests/features.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 2,
+   "lines": 55,
+   "purpose": "Печатает числовые признаки глифа и сравнивает их с эталонными. Главное — увидеть, какой именно признак не срабатывает.",
+   "h": "9a8a60bb233e",
+   "in": 0,
+   "out": 4
+  },
+  {
+   "id": "tests/full.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 3,
+   "lines": 74,
+   "purpose": "Полный цикл на конкретном скриншоте: анализ -> выбор руки -> GTO.",
+   "h": "d1eacbaa465d"
+  },
+  {
+   "id": "tests/inspect-card.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 2,
+   "lines": 57,
+   "purpose": "Диагностика конкретной карты: показывает кроп угла и сетку ранга.",
+   "h": "1f284cb47b5e",
+   "in": 0,
+   "out": 3
+  },
+  {
+   "id": "tests/make-templates.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 3,
+   "lines": 65,
+   "purpose": "Извлекает эталоны рангов из реальных скриншотов клиента. Arial-эталоны не совпадают с игровым шрифтом — это и была причина",
+   "h": "88b4973b1d05",
+   "in": 0,
+   "out": 2
+  },
+  {
+   "id": "tests/offlinetest.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 6,
+   "lines": 157,
+   "purpose": "Проверяет работу полностью без API-ключа и без llama-server: это и есть требование «быстро и бесплатно».",
+   "h": "6c0d613eea51"
+  },
+  {
+   "id": "tests/ranking.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 2,
+   "lines": 36,
+   "purpose": "Печатает полный рейтинг кандидатов для конкретной карты.",
+   "h": "e41367441461",
+   "in": 0,
+   "out": 4
+  },
+  {
+   "id": "tests/split.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 2,
+   "lines": 60,
+   "purpose": "Диагностика нарезки угла: профиль строк и результат сегментации.",
+   "h": "3c475aede6c2",
+   "in": 0,
+   "out": 2
+  },
+  {
+   "id": "tests/uitest.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 8,
+   "lines": 149,
+   "purpose": "Проверяет полный пользовательский сценарий так, как его выполнит браузер: загрузка конфига, сценариев, анализ скриншота, выбор руки и позиц…",
+   "h": "03b46e8dfe0c"
+  },
+  {
+   "id": "tg-archivist/archivist/agent.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 21,
+   "lines": 343,
+   "purpose": "Агент, отвечающий на вопросы по архиву чатов. Изоляция контекста: у инструментов НЕТ параметра chat_id. Область поиска (scope) задаёт сервер до вызов…",
+   "h": "08d095af230a"
+  },
+  {
+   "id": "tg-archivist/archivist/bot.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 25,
+   "lines": 494,
+   "purpose": "Telegram-бот — интерфейс для вопросов. В личке: /projects — выбрать проект кнопкой, дальше просто пишете вопросы. /project — выбрать проект текстом. …",
+   "h": "540ac7423cce"
+  },
+  {
+   "id": "tg-archivist/archivist/config.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 5,
+   "lines": 103,
+   "purpose": "Настройки из файла .env (лежит в корне проекта).",
+   "h": "4ce9d1f195f4"
+  },
+  {
+   "id": "tg-archivist/archivist/db.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 23,
+   "lines": 449,
+   "purpose": "Хранилище: SQLite + полнотекстовый индекс FTS5. Главное правило изоляции: у каждой строки сообщений, файлов и фрагментов есть chat_id, и КАЖДЫЙ метод…",
+   "h": "e793d8e569c4"
+  },
+  {
+   "id": "tg-archivist/archivist/extract.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 9,
+   "lines": 216,
+   "purpose": "Извлечение содержимого из файлов любого типа. extract() возвращает (pages, summary): pages — список (номер страницы/листа или None, текст) для индекс…",
+   "h": "048e8644b3c4"
+  },
+  {
+   "id": "tg-archivist/archivist/ingest.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 18,
+   "lines": 394,
+   "purpose": "Сбор сообщений из Telegram от имени вашего аккаунта (только чтение). - выбирает чаты по папке Telegram (CHAT_FOLDERS) и/или списку (CHATS); - группа …",
+   "h": "b76d90fa5944"
+  },
+  {
+   "id": "tg-archivist/archivist/llm.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 1,
+   "lines": 31,
+   "purpose": "Единая точка вызова Claude API.",
+   "h": "d8a2a1951015"
+  },
+  {
+   "id": "tg-archivist/archivist/login.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 2,
+   "lines": 51,
+   "purpose": "Первый вход в ваш аккаунт Telegram (один раз). Телефон, код и пароль 2FA вводите сами в этом окне. После входа покажет ваши папки и группы — чтобы вп…",
+   "h": "23e85cf9ed28"
+  },
+  {
+   "id": "tg-archivist/archivist/main.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 3,
+   "lines": 104,
+   "purpose": "Запуск: сбор сообщений + распознавание файлов + бот для вопросов.",
+   "h": "ad4310fd4e93"
+  },
+  {
+   "id": "tg-archivist/archivist/textutil.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 6,
+   "lines": 159,
+   "purpose": "Работа с текстом: стемминг для поиска по-русски, версии файлов, даты, ссылки.",
+   "h": "31b037ffc17f"
+  },
+  {
+   "id": "tg-archivist/archivist/transcribe.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 2,
+   "lines": 49,
+   "purpose": "Расшифровка речи (голосовые, кружки, видео, аудио) локально через faster-whisper.",
+   "h": "2be03df685d6"
+  },
+  {
+   "id": "tg-archivist/archivist/vision.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 4,
+   "lines": 81,
+   "purpose": "Распознавание изображений: Claude (по умолчанию) или локальная модель через llama.cpp server.",
+   "h": "6e21bdc05ce1"
+  },
+  {
+   "id": "tg-archivist/archivist/worker.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 5,
+   "lines": 98,
+   "purpose": "Очередь обработки файлов: скачивание из Telegram → распознавание → индекс. Файлы обрабатываются в порядке поступления в чат.",
+   "h": "a7d571dc6f25"
+  },
+  {
+   "id": "tg-archivist/archivist/__init__.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 1,
+   "lines": 2,
+   "purpose": "Архивариус Telegram-чатов.",
+   "h": "e1531fe498d8"
+  },
+  {
+   "id": "tg-archivist/login.bat",
+   "type": "file",
+   "ext": "bat",
+   "kb": 1,
+   "lines": 7,
+   "purpose": "@echo off",
+   "h": "d7fa784e7466"
+  },
+  {
+   "id": "tg-archivist/README.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 7,
+   "lines": 89,
+   "purpose": "Архивариус Telegram-чатов",
+   "h": "24c36244195b"
+  },
+  {
+   "id": "tg-archivist/requirements.txt",
+   "type": "file",
+   "ext": "txt",
+   "kb": 1,
+   "lines": 14,
+   "purpose": "telethon>=1.36",
+   "h": "69b6e29509dc"
+  },
+  {
+   "id": "tg-archivist/selftest.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 14,
+   "lines": 231,
+   "purpose": "Самопроверка без Telegram: база, поиск по-русски, изоляция чатов, распознавание файлов, инструменты агента. .venv\\\\Scripts\\\\python selftest.py — офла…",
+   "h": "1883243893b5"
+  },
+  {
+   "id": "tg-archivist/setup.bat",
+   "type": "file",
+   "ext": "bat",
+   "kb": 1,
+   "lines": 17,
+   "purpose": "@echo off",
+   "h": "416bec31de30"
+  },
+  {
+   "id": "tg-archivist/start.bat",
+   "type": "file",
+   "ext": "bat",
+   "kb": 1,
+   "lines": 18,
+   "purpose": "@echo off",
+   "h": "399ae743e558"
+  },
+  {
+   "id": "tg-archivist/watchdog.vbs",
+   "type": "file",
+   "ext": "vbs",
+   "kb": 1,
+   "lines": 14,
+   "purpose": "' Watchdog: starts the archivist bot hidden if it is not running.",
+   "h": "b78d2b611f25"
+  },
+  {
+   "id": "tools/embed-tex.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 1,
+   "lines": 15,
+   "purpose": "Вшивает фототекстуру плитки в dom-11x9-3d.html как data URL, чтобы 3D работал без сети и без file://-ограничений.",
+   "h": "49078e1d9d2c"
+  },
+  {
+   "id": "tools/graph.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 27,
+   "lines": 537,
+   "purpose": "Граф проекта: файлы, каталоги, ссылки между ними + подграфы дома (помещения и проёмы). node tools/graph.cjs — пересобрать PROJECT-GRAPH.md …",
+   "h": "ade49faf12ab"
+  },
+  {
+   "id": "tools/_syntax.cjs",
+   "type": "file",
+   "ext": "cjs",
+   "kb": 1,
+   "lines": 15,
+   "purpose": "",
+   "h": "5f6eeff4da62"
+  },
+  {
+   "id": "uchastok-sloboda/landshaft.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 169,
+   "lines": 1064,
+   "purpose": "Сад на Авиации, 22",
+   "h": "4a605878a0e7",
+   "in": 7,
+   "out": 0
+  },
+  {
+   "id": "vision.js",
+   "type": "file",
+   "ext": "js",
+   "kb": 41,
+   "lines": 961,
+   "purpose": "Поиск карт на скриншоте: яркие прямоугольные блоки на тёмном столе. Работает на даунскейле, поэтому держит время в десятки миллисекунд.",
+   "h": "6bd2311bbb72",
+   "in": 8,
+   "out": 2
+  },
+  {
+   "id": "Схемы_AutoCAD/make_schemes.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 19,
+   "lines": 434,
+   "purpose": "-*- coding: utf-8 -*-",
+   "h": "133caf875892"
+  },
+  {
+   "id": "Тиристор/Новая папка/v2 — 220 В до 30 А/firmware/ThyristorRegulator/README.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 5,
+   "lines": 50,
+   "purpose": "Прошивка ThyristorRegulator",
+   "h": "5bec70d43d18"
+  },
+  {
+   "id": "Тиристор/Новая папка/v2 — 220 В до 30 А/Описание схемы v2.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 25,
+   "lines": 277,
+   "purpose": "Тиристорный регулятор трансформаторной нагрузки 220 В — ред. 2",
+   "h": "d241f71a802b"
+  },
+  {
+   "id": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/firmware/ThyristorRegulator21/README.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 7,
+   "lines": 71,
+   "purpose": "Прошивка ThyristorRegulator21 (схема ред. 2.1, безопасность)",
+   "h": "670338ecb5f3"
+  },
+  {
+   "id": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/Описание схемы v2.1.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 31,
+   "lines": 325,
+   "purpose": "Тиристорный регулятор трансформаторной нагрузки 220 В — ред. 2.1 (безопасность)",
+   "h": "2e9ef9145706"
+  },
+  {
+   "id": "Тиристор/Новая папка/v3 — 30 кА/firmware/ThyristorRegulator30kA/README.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 5,
+   "lines": 64,
+   "purpose": "Прошивка ThyristorRegulator30kA (схема ред. 3, выход до 30 кА)",
+   "h": "878946f97718"
+  },
+  {
+   "id": "Тиристор/Новая папка/v3 — 30 кА/Описание схемы v3.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 21,
+   "lines": 258,
+   "purpose": "Тиристорный регулятор нагрузочного трансформатора до 30 кА — описание схемы ред. 3",
+   "h": "0d14156a811d"
+  },
+  {
+   "id": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/firmware/ThyristorRegulator31/README.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 7,
+   "lines": 85,
+   "purpose": "Прошивка ThyristorRegulator31 (схема ред. 3.1 — 30 кА, безопасность)",
+   "h": "9b32d3d18dee"
+  },
+  {
+   "id": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/Описание схемы v3.1.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 27,
+   "lines": 308,
+   "purpose": "Тиристорный регулятор нагрузочного трансформатора до 30 кА — описание схемы ред. 3.1 (безопасность)",
+   "h": "83fd380a8fb0"
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/firmware/ThyristorRegulator4/README.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 9,
+   "lines": 98,
+   "purpose": "Прошивка ThyristorRegulator4 (схема ред. 4 — модульная, тиристоры Т161-160)",
+   "h": "1e91502daf36"
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/README.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 4,
+   "lines": 31,
+   "purpose": "Плата блока управления v4 (Т161-160) — односторонняя, под ЛУТ",
+   "h": "7af04c382949"
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/build.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 4,
+   "lines": 133,
+   "purpose": "-*- coding: utf-8 -*-",
+   "h": "094d21c92d53"
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/dsnpatch.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 4,
+   "lines": 99,
+   "purpose": "-*- coding: utf-8 -*-",
+   "h": "f550d8eb0755"
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/export.sh",
+   "type": "file",
+   "ext": "sh",
+   "kb": 2,
+   "lines": 28,
+   "purpose": "!/bin/bash",
+   "h": "daadfc47f62e"
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/fix_missing.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 3,
+   "lines": 89,
+   "purpose": "-*- coding: utf-8 -*-",
+   "h": "d0f418adb56a"
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/parts.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 12,
+   "lines": 190,
+   "purpose": "-*- coding: utf-8 -*-",
+   "h": "c75646e893be"
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/post.py",
+   "type": "file",
+   "ext": "py",
+   "kb": 12,
+   "lines": 211,
+   "purpose": "-*- coding: utf-8 -*-",
+   "h": "93da69889807"
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/Описание схемы v4.md",
+   "type": "file",
+   "ext": "md",
+   "kb": 28,
+   "lines": 346,
+   "purpose": "Тиристорный регулятор, ред. 4 (модульная) — блок управления на Т161-160 + сменные нагрузочные блоки",
+   "h": "3fe323349f62"
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/Регулятор v4 — модульная схема (Т161-160).html",
+   "type": "file",
+   "ext": "html",
+   "kb": 217,
+   "lines": 1916,
+   "purpose": "Регулятор v4 — модульная",
+   "h": "69b31fcf6a1f"
+  },
+  {
+   "id": "Тиристор/Новая папка/v4С — на симисторах ТС-160/Ключ на двух ТС-160 — симистор + диод.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 39,
+   "lines": 276,
+   "purpose": "Ключ на ТС-160",
+   "h": "1cdcfb676a74"
+  },
+  {
+   "id": "Тиристор/Новая папка/Оптосимисторы вместо импульсных трансформаторов.html",
+   "type": "file",
+   "ext": "html",
+   "kb": 25,
+   "lines": 254,
+   "purpose": "Оптосимисторы в регуляторе",
+   "h": "b58bd5303d79"
+  },
+  {
+   "id": "Тиристор/Новая папка/текст подкл.txt",
+   "type": "file",
+   "ext": "txt",
+   "kb": 3,
+   "lines": 89,
+   "purpose": "TFT VCC -> +5V или +3.3V, зависит от модуля",
+   "h": "3035c706edfb"
+  },
+  {
+   "id": "Тиристор/Новая папка/что спросить.txt",
+   "type": "file",
+   "ext": "txt",
+   "kb": 1,
+   "lines": 1,
+   "purpose": "Управление мощной индуктивной нагрузкой при помощи 2 тиристоров, напримет ТС-160 и ардуино. экран 1,44 SPI 128*128. измерение тока на входе…",
+   "h": "6e09d76f92f5"
+  },
+  {
+   "id": "dom-11x9-offline/",
+   "type": "dir",
+   "files": 9
+  },
+  {
+   "id": "dom-11x9-offline/tools/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "kvartira-offline/dl/",
+   "type": "dir",
+   "files": 5
+  },
+  {
+   "id": "kvartira-offline/",
+   "type": "dir",
+   "files": 6
+  },
+  {
+   "id": "kvartira-offline/исходники/art/",
+   "type": "dir",
+   "files": 2
+  },
+  {
+   "id": "kvartira-offline/исходники/",
+   "type": "dir",
+   "files": 11
+  },
+  {
+   "id": "kvartira-offline/исходники/dl/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "kvartira-offline/исходники/off/",
+   "type": "dir",
+   "files": 3
+  },
+  {
+   "id": "kvartira-offline/исходники/site/",
+   "type": "dir",
+   "files": 3,
+   "in": 1,
+   "out": 0
+  },
+  {
+   "id": "kvartira-offline/исходники/вариант-сканди/",
+   "type": "dir",
+   "files": 3
+  },
+  {
+   "id": "public/",
+   "type": "dir",
+   "files": 3,
+   "in": 1,
+   "out": 0
+  },
+  {
+   "id": "relay16-modbus/firmware/",
+   "type": "dir",
+   "files": 6
+  },
+  {
+   "id": "relay16-modbus/",
+   "type": "dir",
+   "files": 4
+  },
+  {
+   "id": "relay16-modbus/firmware/tests/",
+   "type": "dir",
+   "files": 4
+  },
+  {
+   "id": "relay16-modbus/hardware/",
+   "type": "dir",
+   "files": 9
+  },
+  {
+   "id": "relay16-modbus/hardware/pcb/",
+   "type": "dir",
+   "files": 2
+  },
+  {
+   "id": "relay4-modbus/firmware/",
+   "type": "dir",
+   "files": 6
+  },
+  {
+   "id": "relay4-modbus/",
+   "type": "dir",
+   "files": 4
+  },
+  {
+   "id": "relay4-modbus/firmware/tests/",
+   "type": "dir",
+   "files": 4
+  },
+  {
+   "id": "relay4-modbus/hardware/",
+   "type": "dir",
+   "files": 9
+  },
+  {
+   "id": "relay4-modbus/hardware/pcb/backup_2oz/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "relay4-modbus/hardware/pcb/",
+   "type": "dir",
+   "files": 2
+  },
+  {
+   "id": "reports/",
+   "type": "dir",
+   "files": 2
+  },
+  {
+   "id": "research_notes/Пассивный доход в Беларуси/",
+   "type": "dir",
+   "files": 4
+  },
+  {
+   "id": "research_notes/",
+   "type": "dir",
+   "files": 4
+  },
+  {
+   "id": "tests/",
+   "type": "dir",
+   "files": 12
+  },
+  {
+   "id": "tg-archivist/archivist/",
+   "type": "dir",
+   "files": 14
+  },
+  {
+   "id": "tg-archivist/",
+   "type": "dir",
+   "files": 7
+  },
+  {
+   "id": "tools/",
+   "type": "dir",
+   "files": 3
+  },
+  {
+   "id": "uchastok-sloboda/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Схемы_AutoCAD/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v2 — 220 В до 30 А/firmware/ThyristorRegulator/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v2 — 220 В до 30 А/firmware/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v2 — 220 В до 30 А/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/",
+   "type": "dir",
+   "files": 3
+  },
+  {
+   "id": "Тиристор/",
+   "type": "dir",
+   "files": 22
+  },
+  {
+   "id": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/firmware/ThyristorRegulator21/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/firmware/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v3 — 30 кА/firmware/ThyristorRegulator30kA/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v3 — 30 кА/firmware/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v3 — 30 кА/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/firmware/ThyristorRegulator31/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/firmware/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/firmware/ThyristorRegulator4/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/firmware/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/",
+   "type": "dir",
+   "files": 2
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/",
+   "type": "dir",
+   "files": 6
+  },
+  {
+   "id": "Тиристор/Новая папка/v4С — на симисторах ТС-160/",
+   "type": "dir",
+   "files": 1
+  },
+  {
+   "id": "./",
+   "type": "dir",
+   "files": 181
+  },
+  {
+   "id": "kv:liv",
+   "type": "room",
+   "purpose": "Гостиная, 18.04 м²",
+   "graph": "kvartira",
+   "in": 1,
+   "out": 2
+  },
+  {
+   "id": "kv:bed",
+   "type": "room",
+   "purpose": "Спальня, 13.91 м²",
+   "graph": "kvartira",
+   "in": 1,
+   "out": 2
+  },
+  {
+   "id": "kv:kit",
+   "type": "room",
+   "purpose": "Кухня, 9.45 м²",
+   "graph": "kvartira",
+   "in": 1,
+   "out": 1
+  },
+  {
+   "id": "kv:hall",
+   "type": "room",
+   "purpose": "Прихожая, 5.29 м²",
+   "graph": "kvartira",
+   "in": 3,
+   "out": 1
+  },
+  {
+   "id": "kv:cor",
+   "type": "room",
+   "purpose": "Коридор, 3.14 м²",
+   "graph": "kvartira",
+   "in": 3,
+   "out": 2
+  },
+  {
+   "id": "kv:bath",
+   "type": "room",
+   "purpose": "Ванная, 2.68 м²",
+   "graph": "kvartira",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "kv:wc",
+   "type": "room",
+   "purpose": "Туалет, 0.95 м²",
+   "graph": "kvartira",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "kv:b1",
+   "type": "room",
+   "purpose": "Балкон гостиной, 4 м²",
+   "graph": "kvartira",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "kv:b2",
+   "type": "room",
+   "purpose": "Балкон спальни, 6.2 м²",
+   "graph": "kvartira",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "dom:kid",
+   "type": "room",
+   "purpose": "Детская",
+   "graph": "dom",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "dom:bath",
+   "type": "room",
+   "purpose": "Санузел",
+   "graph": "dom",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "dom:bed",
+   "type": "room",
+   "purpose": "Спальня",
+   "graph": "dom",
+   "in": 2,
+   "out": 0
+  },
+  {
+   "id": "dom:liv",
+   "type": "room",
+   "purpose": "Кухня-гостиная",
+   "graph": "dom",
+   "in": 1,
+   "out": 4
+  },
+  {
+   "id": "dom:hall",
+   "type": "room",
+   "purpose": "Прихожая",
+   "graph": "dom",
+   "in": 2,
+   "out": 0
+  }
+ ],
+ "edges": [
+  {
+   "from": "dom-11x9-offline/dom-11x9-3d.html",
+   "to": "dom-11x9-offline/shkaf-spalnya.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9-3d.html",
+   "to": "dom-11x9-offline/dom-11x9.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9-3d.html",
+   "to": "dom-11x9-offline/potolki-shtukaturka.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9-3d.html",
+   "to": "dom-11x9-offline/sanuzel.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9-3d.html",
+   "to": "dom-11x9-offline/ventilyaciya.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9-3d.html",
+   "to": "dom-11x9-offline/kuhnya-chertezh.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9-3d.html",
+   "to": "uchastok-sloboda/landshaft.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9.html",
+   "to": "dom-11x9-offline/dom-11x9-3d.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9.html",
+   "to": "dom-11x9-offline/potolki-shtukaturka.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9.html",
+   "to": "dom-11x9-offline/sanuzel.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9.html",
+   "to": "dom-11x9-offline/kuhnya-chertezh.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9.html",
+   "to": "dom-11x9-offline/ventilyaciya.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dom-11x9.html",
+   "to": "uchastok-sloboda/landshaft.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dush-vyvody.html",
+   "to": "dom-11x9-offline/sanuzel.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dush-vyvody.html",
+   "to": "dom-11x9-offline/dom-11x9.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dush-vyvody.html",
+   "to": "dom-11x9-offline/dom-11x9-3d.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dush-vyvody.html",
+   "to": "dom-11x9-offline/potolki-shtukaturka.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dush-vyvody.html",
+   "to": "dom-11x9-offline/ventilyaciya.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dush-vyvody.html",
+   "to": "dom-11x9-offline/kuhnya-chertezh.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/dush-vyvody.html",
+   "to": "uchastok-sloboda/landshaft.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/kuhnya-chertezh.html",
+   "to": "dom-11x9-offline/dom-11x9.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/kuhnya-chertezh.html",
+   "to": "dom-11x9-offline/dom-11x9-3d.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/kuhnya-chertezh.html",
+   "to": "dom-11x9-offline/potolki-shtukaturka.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/kuhnya-chertezh.html",
+   "to": "dom-11x9-offline/sanuzel.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/kuhnya-chertezh.html",
+   "to": "dom-11x9-offline/ventilyaciya.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/kuhnya-chertezh.html",
+   "to": "uchastok-sloboda/landshaft.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/potolki-shtukaturka.html",
+   "to": "dom-11x9-offline/dom-11x9-3d.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/potolki-shtukaturka.html",
+   "to": "dom-11x9-offline/dom-11x9.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/potolki-shtukaturka.html",
+   "to": "dom-11x9-offline/sanuzel.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/potolki-shtukaturka.html",
+   "to": "dom-11x9-offline/ventilyaciya.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/potolki-shtukaturka.html",
+   "to": "dom-11x9-offline/kuhnya-chertezh.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/potolki-shtukaturka.html",
+   "to": "uchastok-sloboda/landshaft.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/sanuzel.html",
+   "to": "dom-11x9-offline/dom-11x9.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/sanuzel.html",
+   "to": "dom-11x9-offline/dom-11x9-3d.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/sanuzel.html",
+   "to": "dom-11x9-offline/dush-vyvody.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/sanuzel.html",
+   "to": "dom-11x9-offline/potolki-shtukaturka.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/sanuzel.html",
+   "to": "dom-11x9-offline/ventilyaciya.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/sanuzel.html",
+   "to": "dom-11x9-offline/kuhnya-chertezh.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/sanuzel.html",
+   "to": "uchastok-sloboda/landshaft.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/shkaf-spalnya.html",
+   "to": "dom-11x9-offline/dom-11x9-3d.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/shkaf-spalnya.html",
+   "to": "dom-11x9-offline/dom-11x9.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/shkaf-spalnya.html",
+   "to": "dom-11x9-offline/kuhnya-chertezh.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/shkaf-spalnya.html",
+   "to": "dom-11x9-offline/potolki-shtukaturka.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/shkaf-varianty.html",
+   "to": "dom-11x9-offline/shkaf-spalnya.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/shkaf-varianty.html",
+   "to": "dom-11x9-offline/dom-11x9-3d.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/shkaf-varianty.html",
+   "to": "dom-11x9-offline/dom-11x9.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/ventilyaciya.html",
+   "to": "dom-11x9-offline/dom-11x9-3d.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/ventilyaciya.html",
+   "to": "dom-11x9-offline/dom-11x9.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/ventilyaciya.html",
+   "to": "dom-11x9-offline/potolki-shtukaturka.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/ventilyaciya.html",
+   "to": "dom-11x9-offline/sanuzel.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/ventilyaciya.html",
+   "to": "dom-11x9-offline/kuhnya-chertezh.html",
+   "kind": "ref"
+  },
+  {
+   "from": "dom-11x9-offline/ventilyaciya.html",
+   "to": "uchastok-sloboda/landshaft.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/fps-full.html",
+   "to": "kvartira-offline/three.min.js",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/fps.html",
+   "to": "kvartira-offline/three.min.js",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/fps.html",
+   "to": "kvartira-offline/исходники/data.js",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/kvartira-3d.html",
+   "to": "kvartira-offline/kvartira.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/kvartira.html",
+   "to": "kvartira-offline/kvartira-3d.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/kvartira.html",
+   "to": "kvartira-offline/rozetki.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/rozetki.html",
+   "to": "kvartira-offline/kvartira.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/build.js",
+   "to": "kvartira-offline/исходники/data.js",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/off/kvartira-3d.html",
+   "to": "kvartira-offline/исходники/off/kvartira.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/off/kvartira.html",
+   "to": "kvartira-offline/исходники/off/kvartira-3d.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/off/kvartira.html",
+   "to": "kvartira-offline/исходники/off/rozetki.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/off/rozetki.html",
+   "to": "kvartira-offline/исходники/off/kvartira.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/page2d.html",
+   "to": "kvartira-offline/исходники/data.js",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/page3d.html",
+   "to": "kvartira-offline/исходники/data.js",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/rozetki.html",
+   "to": "kvartira-offline/исходники/data.js",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/site/index.html",
+   "to": "kvartira-offline/исходники/site/kvartira.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/site/kvartira.html",
+   "to": "kvartira-offline/исходники/site/",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/site/kvartira.html",
+   "to": "kvartira-offline/исходники/site/rozetki.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/site/rozetki.html",
+   "to": "kvartira-offline/исходники/site/kvartira.html",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/вариант-сканди/page2d.html",
+   "to": "kvartira-offline/исходники/вариант-сканди/data.js",
+   "kind": "ref"
+  },
+  {
+   "from": "kvartira-offline/исходники/вариант-сканди/page3d.html",
+   "to": "kvartira-offline/исходники/вариант-сканди/data.js",
+   "kind": "ref"
+  },
+  {
+   "from": "public/index.html",
+   "to": "public/styles.css",
+   "kind": "ref"
+  },
+  {
+   "from": "public/index.html",
+   "to": "public/",
+   "kind": "ref"
+  },
+  {
+   "from": "public/index.html",
+   "to": "public/app.js",
+   "kind": "ref"
+  },
+  {
+   "from": "relay16-modbus/firmware/main.c",
+   "to": "relay16-modbus/firmware/modbus.h",
+   "kind": "ref"
+  },
+  {
+   "from": "relay16-modbus/firmware/main.c",
+   "to": "relay16-modbus/firmware/persist.h",
+   "kind": "ref"
+  },
+  {
+   "from": "relay16-modbus/firmware/modbus.c",
+   "to": "relay16-modbus/firmware/modbus.h",
+   "kind": "ref"
+  },
+  {
+   "from": "relay16-modbus/firmware/persist.c",
+   "to": "relay16-modbus/firmware/persist.h",
+   "kind": "ref"
+  },
+  {
+   "from": "relay16-modbus/firmware/tests/test_device.c",
+   "to": "relay16-modbus/firmware/tests/test_persist.c",
+   "kind": "ref"
+  },
+  {
+   "from": "relay4-modbus/firmware/main.c",
+   "to": "relay4-modbus/firmware/modbus.h",
+   "kind": "ref"
+  },
+  {
+   "from": "relay4-modbus/firmware/main.c",
+   "to": "relay4-modbus/firmware/persist.h",
+   "kind": "ref"
+  },
+  {
+   "from": "relay4-modbus/firmware/modbus.c",
+   "to": "relay4-modbus/firmware/modbus.h",
+   "kind": "ref"
+  },
+  {
+   "from": "relay4-modbus/firmware/persist.c",
+   "to": "relay4-modbus/firmware/persist.h",
+   "kind": "ref"
+  },
+  {
+   "from": "relay4-modbus/firmware/tests/test_device.c",
+   "to": "relay4-modbus/firmware/tests/test_persist.c",
+   "kind": "ref"
+  },
+  {
+   "from": "selftest.js",
+   "to": "png.js",
+   "kind": "ref"
+  },
+  {
+   "from": "selftest.js",
+   "to": "vision.js",
+   "kind": "ref"
+  },
+  {
+   "from": "server.js",
+   "to": "png.js",
+   "kind": "ref"
+  },
+  {
+   "from": "server.js",
+   "to": "vision.js",
+   "kind": "ref"
+  },
+  {
+   "from": "server.js",
+   "to": "gto.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/audit-ranks.cjs",
+   "to": "glyphs.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/audit-ranks.cjs",
+   "to": "rankfeatures.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/audit-ranks.cjs",
+   "to": "rank-templates.json",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/corner.cjs",
+   "to": "png.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/corner.cjs",
+   "to": "vision.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/features.cjs",
+   "to": "png.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/features.cjs",
+   "to": "vision.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/features.cjs",
+   "to": "rankfeatures.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/features.cjs",
+   "to": "glyphs.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/inspect-card.cjs",
+   "to": "png.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/inspect-card.cjs",
+   "to": "vision.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/inspect-card.cjs",
+   "to": "glyphs.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/make-templates.cjs",
+   "to": "png.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/make-templates.cjs",
+   "to": "vision.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/ranking.cjs",
+   "to": "png.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/ranking.cjs",
+   "to": "vision.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/ranking.cjs",
+   "to": "glyphs.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/ranking.cjs",
+   "to": "rankfeatures.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/split.cjs",
+   "to": "png.js",
+   "kind": "ref"
+  },
+  {
+   "from": "tests/split.cjs",
+   "to": "vision.js",
+   "kind": "ref"
+  },
+  {
+   "from": "vision.js",
+   "to": "glyphs.js",
+   "kind": "ref"
+  },
+  {
+   "from": "vision.js",
+   "to": "rankfeatures.js",
+   "kind": "ref"
+  },
+  {
+   "from": "./",
+   "to": "AGENTS.md",
+   "kind": "contains"
+  },
+  {
+   "from": "dom-11x9-offline/",
+   "to": "dom-11x9-offline/dom-11x9-3d.html",
+   "kind": "contains"
+  },
+  {
+   "from": "dom-11x9-offline/",
+   "to": "dom-11x9-offline/dom-11x9.html",
+   "kind": "contains"
+  },
+  {
+   "from": "dom-11x9-offline/",
+   "to": "dom-11x9-offline/dush-vyvody.html",
+   "kind": "contains"
+  },
+  {
+   "from": "dom-11x9-offline/",
+   "to": "dom-11x9-offline/kuhnya-chertezh.html",
+   "kind": "contains"
+  },
+  {
+   "from": "dom-11x9-offline/",
+   "to": "dom-11x9-offline/potolki-shtukaturka.html",
+   "kind": "contains"
+  },
+  {
+   "from": "dom-11x9-offline/",
+   "to": "dom-11x9-offline/sanuzel.html",
+   "kind": "contains"
+  },
+  {
+   "from": "dom-11x9-offline/",
+   "to": "dom-11x9-offline/shkaf-spalnya.html",
+   "kind": "contains"
+  },
+  {
+   "from": "dom-11x9-offline/",
+   "to": "dom-11x9-offline/shkaf-varianty.html",
+   "kind": "contains"
+  },
+  {
+   "from": "dom-11x9-offline/tools/",
+   "to": "dom-11x9-offline/tools/embed-mat.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "dom-11x9-offline/",
+   "to": "dom-11x9-offline/ventilyaciya.html",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "fps-server.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "gen-glyphs.ps1",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "glyphs-generated.json",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "glyphs.js",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "gto.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/dl/",
+   "to": "kvartira-offline/dl/f2d.css",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/dl/",
+   "to": "kvartira-offline/dl/f3d.css",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/dl/",
+   "to": "kvartira-offline/dl/GLTFLoader.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/dl/",
+   "to": "kvartira-offline/dl/OrbitControls.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/dl/",
+   "to": "kvartira-offline/dl/three.min.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/",
+   "to": "kvartira-offline/fps-full.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/",
+   "to": "kvartira-offline/fps.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/",
+   "to": "kvartira-offline/kvartira-3d.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/",
+   "to": "kvartira-offline/kvartira.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/",
+   "to": "kvartira-offline/rozetki.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/",
+   "to": "kvartira-offline/three.min.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/art/",
+   "to": "kvartira-offline/исходники/art/kvartira-3d.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/art/",
+   "to": "kvartira-offline/исходники/art/kvartira.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/build.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/chase.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/check.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/data.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/dl/",
+   "to": "kvartira-offline/исходники/dl/GLTFLoader.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/off/",
+   "to": "kvartira-offline/исходники/off/kvartira-3d.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/off/",
+   "to": "kvartira-offline/исходники/off/kvartira.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/off/",
+   "to": "kvartira-offline/исходники/off/rozetki.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/page2d.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/page3d.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/reach.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/rozetki.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/site/",
+   "to": "kvartira-offline/исходники/site/index.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/site/",
+   "to": "kvartira-offline/исходники/site/kvartira.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/site/",
+   "to": "kvartira-offline/исходники/site/rozetki.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/vars-block.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/walk.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/walk2.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/вариант-сканди/",
+   "to": "kvartira-offline/исходники/вариант-сканди/data.js",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/вариант-сканди/",
+   "to": "kvartira-offline/исходники/вариант-сканди/page2d.html",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/вариант-сканди/",
+   "to": "kvartira-offline/исходники/вариант-сканди/page3d.html",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "package.json",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "png.js",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "PROJECT-GRAPH.json",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "PROJECT-GRAPH.md",
+   "kind": "contains"
+  },
+  {
+   "from": "public/",
+   "to": "public/app.js",
+   "kind": "contains"
+  },
+  {
+   "from": "public/",
+   "to": "public/index.html",
+   "kind": "contains"
+  },
+  {
+   "from": "public/",
+   "to": "public/styles.css",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "ranges_GTO.txt",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "rank-templates.json",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "rankfeatures.js",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/firmware/",
+   "to": "relay16-modbus/firmware/main.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/firmware/",
+   "to": "relay16-modbus/firmware/modbus.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/firmware/",
+   "to": "relay16-modbus/firmware/modbus.h",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/firmware/",
+   "to": "relay16-modbus/firmware/persist.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/firmware/",
+   "to": "relay16-modbus/firmware/persist.h",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/firmware/",
+   "to": "relay16-modbus/firmware/startup_stm32g030.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/firmware/tests/",
+   "to": "relay16-modbus/firmware/tests/bench_modbus.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/firmware/tests/",
+   "to": "relay16-modbus/firmware/tests/test_device.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/firmware/tests/",
+   "to": "relay16-modbus/firmware/tests/test_modbus.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/firmware/tests/",
+   "to": "relay16-modbus/firmware/tests/test_persist.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/",
+   "to": "relay16-modbus/hardware/analysis.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/",
+   "to": "relay16-modbus/hardware/design.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/",
+   "to": "relay16-modbus/hardware/export_fab.sh",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/",
+   "to": "relay16-modbus/hardware/gen_sch.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/",
+   "to": "relay16-modbus/hardware/make_docs.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/",
+   "to": "relay16-modbus/hardware/make_jlc.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/",
+   "to": "relay16-modbus/hardware/make_pcb.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/pcb/",
+   "to": "relay16-modbus/hardware/pcb/drc.json",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/pcb/",
+   "to": "relay16-modbus/hardware/pcb/erc.json",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/",
+   "to": "relay16-modbus/hardware/run_pcb.sh",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/",
+   "to": "relay16-modbus/hardware/tht_pos.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/",
+   "to": "relay16-modbus/README.md",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/",
+   "to": "relay16-modbus/STRESS_TEST_calc.md",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/",
+   "to": "relay16-modbus/ЗАКАЗ_НА_ПРОИЗВОДСТВО.md",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/",
+   "to": "relay16-modbus/ПРОГРАММА_ИСПЫТАНИЙ.md",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/firmware/",
+   "to": "relay4-modbus/firmware/main.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/firmware/",
+   "to": "relay4-modbus/firmware/modbus.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/firmware/",
+   "to": "relay4-modbus/firmware/modbus.h",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/firmware/",
+   "to": "relay4-modbus/firmware/persist.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/firmware/",
+   "to": "relay4-modbus/firmware/persist.h",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/firmware/",
+   "to": "relay4-modbus/firmware/startup_stm32g030.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/firmware/tests/",
+   "to": "relay4-modbus/firmware/tests/bench_modbus.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/firmware/tests/",
+   "to": "relay4-modbus/firmware/tests/test_device.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/firmware/tests/",
+   "to": "relay4-modbus/firmware/tests/test_modbus.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/firmware/tests/",
+   "to": "relay4-modbus/firmware/tests/test_persist.c",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/",
+   "to": "relay4-modbus/hardware/analysis.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/",
+   "to": "relay4-modbus/hardware/design.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/",
+   "to": "relay4-modbus/hardware/export_fab.sh",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/",
+   "to": "relay4-modbus/hardware/gen_sch.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/",
+   "to": "relay4-modbus/hardware/make_docs.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/",
+   "to": "relay4-modbus/hardware/make_jlc.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/",
+   "to": "relay4-modbus/hardware/make_pcb.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/pcb/backup_2oz/",
+   "to": "relay4-modbus/hardware/pcb/backup_2oz/drc.json",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/pcb/",
+   "to": "relay4-modbus/hardware/pcb/drc.json",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/pcb/",
+   "to": "relay4-modbus/hardware/pcb/erc.json",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/",
+   "to": "relay4-modbus/hardware/run_pcb.sh",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/",
+   "to": "relay4-modbus/hardware/tht_pos.py",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/",
+   "to": "relay4-modbus/README.md",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/",
+   "to": "relay4-modbus/STRESS_TEST_calc.md",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/",
+   "to": "relay4-modbus/ЗАКАЗ_НА_ПРОИЗВОДСТВО.md",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/",
+   "to": "relay4-modbus/ПРОГРАММА_ИСПЫТАНИЙ.md",
+   "kind": "contains"
+  },
+  {
+   "from": "reports/",
+   "to": "reports/Идеи пассивного дохода - детальный разбор.md",
+   "kind": "contains"
+  },
+  {
+   "from": "reports/",
+   "to": "reports/Пассивный доход в Беларуси.md",
+   "kind": "contains"
+  },
+  {
+   "from": "research_notes/Пассивный доход в Беларуси/",
+   "to": "research_notes/Пассивный доход в Беларуси/cifrovye_idei.md",
+   "kind": "contains"
+  },
+  {
+   "from": "research_notes/Пассивный доход в Беларуси/",
+   "to": "research_notes/Пассивный доход в Беларуси/finansovye_instrumenty.md",
+   "kind": "contains"
+  },
+  {
+   "from": "research_notes/Пассивный доход в Беларуси/",
+   "to": "research_notes/Пассивный доход в Беларуси/nalogi_i_status.md",
+   "kind": "contains"
+  },
+  {
+   "from": "research_notes/Пассивный доход в Беларуси/",
+   "to": "research_notes/Пассивный доход в Беларуси/platezhi_i_platformy.md",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "selftest.js",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "server.js",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "start-all.bat",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/audit-ranks.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/check-ui.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/cloudtest.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/corner.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/features.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/full.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/inspect-card.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/make-templates.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/offlinetest.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/ranking.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/split.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tests/",
+   "to": "tests/uitest.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/agent.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/bot.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/config.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/db.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/extract.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/ingest.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/llm.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/login.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/main.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/textutil.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/transcribe.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/vision.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/worker.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/archivist/",
+   "to": "tg-archivist/archivist/__init__.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/",
+   "to": "tg-archivist/login.bat",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/",
+   "to": "tg-archivist/README.md",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/",
+   "to": "tg-archivist/requirements.txt",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/",
+   "to": "tg-archivist/selftest.py",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/",
+   "to": "tg-archivist/setup.bat",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/",
+   "to": "tg-archivist/start.bat",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/",
+   "to": "tg-archivist/watchdog.vbs",
+   "kind": "contains"
+  },
+  {
+   "from": "tools/",
+   "to": "tools/embed-tex.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tools/",
+   "to": "tools/graph.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "tools/",
+   "to": "tools/_syntax.cjs",
+   "kind": "contains"
+  },
+  {
+   "from": "uchastok-sloboda/",
+   "to": "uchastok-sloboda/landshaft.html",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "vision.js",
+   "kind": "contains"
+  },
+  {
+   "from": "Схемы_AutoCAD/",
+   "to": "Схемы_AutoCAD/make_schemes.py",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v2 — 220 В до 30 А/firmware/ThyristorRegulator/",
+   "to": "Тиристор/Новая папка/v2 — 220 В до 30 А/firmware/ThyristorRegulator/README.md",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v2 — 220 В до 30 А/",
+   "to": "Тиристор/Новая папка/v2 — 220 В до 30 А/Описание схемы v2.md",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/firmware/ThyristorRegulator21/",
+   "to": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/firmware/ThyristorRegulator21/README.md",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/",
+   "to": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/Описание схемы v2.1.md",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v3 — 30 кА/firmware/ThyristorRegulator30kA/",
+   "to": "Тиристор/Новая папка/v3 — 30 кА/firmware/ThyristorRegulator30kA/README.md",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v3 — 30 кА/",
+   "to": "Тиристор/Новая папка/v3 — 30 кА/Описание схемы v3.md",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/firmware/ThyristorRegulator31/",
+   "to": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/firmware/ThyristorRegulator31/README.md",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/",
+   "to": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/Описание схемы v3.1.md",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/firmware/ThyristorRegulator4/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/firmware/ThyristorRegulator4/README.md",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/README.md",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/build.py",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/dsnpatch.py",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/export.sh",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/fix_missing.py",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/parts.py",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/post.py",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/Описание схемы v4.md",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/Регулятор v4 — модульная схема (Т161-160).html",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4С — на симисторах ТС-160/",
+   "to": "Тиристор/Новая папка/v4С — на симисторах ТС-160/Ключ на двух ТС-160 — симистор + диод.html",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/",
+   "to": "Тиристор/Новая папка/Оптосимисторы вместо импульсных трансформаторов.html",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/",
+   "to": "Тиристор/Новая папка/текст подкл.txt",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/",
+   "to": "Тиристор/Новая папка/что спросить.txt",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "dom-11x9-offline/",
+   "kind": "contains"
+  },
+  {
+   "from": "dom-11x9-offline/",
+   "to": "dom-11x9-offline/tools/",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/",
+   "to": "kvartira-offline/dl/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "kvartira-offline/",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/art/",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/",
+   "to": "kvartira-offline/исходники/",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/dl/",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/off/",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/site/",
+   "kind": "contains"
+  },
+  {
+   "from": "kvartira-offline/исходники/",
+   "to": "kvartira-offline/исходники/вариант-сканди/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "public/",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/",
+   "to": "relay16-modbus/firmware/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "relay16-modbus/",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/firmware/",
+   "to": "relay16-modbus/firmware/tests/",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/",
+   "to": "relay16-modbus/hardware/",
+   "kind": "contains"
+  },
+  {
+   "from": "relay16-modbus/hardware/",
+   "to": "relay16-modbus/hardware/pcb/",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/",
+   "to": "relay4-modbus/firmware/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "relay4-modbus/",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/firmware/",
+   "to": "relay4-modbus/firmware/tests/",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/",
+   "to": "relay4-modbus/hardware/",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/pcb/",
+   "to": "relay4-modbus/hardware/pcb/backup_2oz/",
+   "kind": "contains"
+  },
+  {
+   "from": "relay4-modbus/hardware/",
+   "to": "relay4-modbus/hardware/pcb/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "reports/",
+   "kind": "contains"
+  },
+  {
+   "from": "research_notes/",
+   "to": "research_notes/Пассивный доход в Беларуси/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "research_notes/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "tests/",
+   "kind": "contains"
+  },
+  {
+   "from": "tg-archivist/",
+   "to": "tg-archivist/archivist/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "tg-archivist/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "tools/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "uchastok-sloboda/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "Схемы_AutoCAD/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v2 — 220 В до 30 А/firmware/",
+   "to": "Тиристор/Новая папка/v2 — 220 В до 30 А/firmware/ThyristorRegulator/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v2 — 220 В до 30 А/",
+   "to": "Тиристор/Новая папка/v2 — 220 В до 30 А/firmware/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/",
+   "to": "Тиристор/Новая папка/v2 — 220 В до 30 А/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/",
+   "to": "Тиристор/Новая папка/",
+   "kind": "contains"
+  },
+  {
+   "from": "./",
+   "to": "Тиристор/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/firmware/",
+   "to": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/firmware/ThyristorRegulator21/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/",
+   "to": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/firmware/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/",
+   "to": "Тиристор/Новая папка/v2.1 — 220 В до 30 А (безопасность)/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v3 — 30 кА/firmware/",
+   "to": "Тиристор/Новая папка/v3 — 30 кА/firmware/ThyristorRegulator30kA/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v3 — 30 кА/",
+   "to": "Тиристор/Новая папка/v3 — 30 кА/firmware/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/",
+   "to": "Тиристор/Новая папка/v3 — 30 кА/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/firmware/",
+   "to": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/firmware/ThyristorRegulator31/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/",
+   "to": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/firmware/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/",
+   "to": "Тиристор/Новая папка/v3.1 — 30 кА (безопасность)/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/firmware/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/firmware/ThyristorRegulator4/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/firmware/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/",
+   "to": "Тиристор/Новая папка/v4 — модульная (Т160)/pcb/scripts/",
+   "kind": "contains"
+  },
+  {
+   "from": "Тиристор/Новая папка/",
+   "to": "Тиристор/Новая папка/v4С — на симисторах ТС-160/",
+   "kind": "contains"
+  },
+  {
+   "from": "kv:liv",
+   "to": "kv:b1",
+   "kind": "окно + дверь"
+  },
+  {
+   "from": "kv:bed",
+   "to": "kv:b2",
+   "kind": "окно + дверь"
+  },
+  {
+   "from": "kv:liv",
+   "to": "kv:hall",
+   "kind": "дверь"
+  },
+  {
+   "from": "kv:bed",
+   "to": "kv:hall",
+   "kind": "дверь"
+  },
+  {
+   "from": "kv:hall",
+   "to": "kv:cor",
+   "kind": "проём"
+  },
+  {
+   "from": "kv:kit",
+   "to": "kv:cor",
+   "kind": "дверь"
+  },
+  {
+   "from": "kv:cor",
+   "to": "kv:bath",
+   "kind": "дверь"
+  },
+  {
+   "from": "kv:cor",
+   "to": "kv:wc",
+   "kind": "дверь"
+  },
+  {
+   "from": "kvartira-offline/исходники/data.js",
+   "to": "kv:liv",
+   "kind": "defines"
+  },
+  {
+   "from": "kvartira-offline/исходники/data.js",
+   "to": "kv:bed",
+   "kind": "defines"
+  },
+  {
+   "from": "kvartira-offline/исходники/data.js",
+   "to": "kv:kit",
+   "kind": "defines"
+  },
+  {
+   "from": "kvartira-offline/исходники/data.js",
+   "to": "kv:hall",
+   "kind": "defines"
+  },
+  {
+   "from": "kvartira-offline/исходники/data.js",
+   "to": "kv:cor",
+   "kind": "defines"
+  },
+  {
+   "from": "kvartira-offline/исходники/data.js",
+   "to": "kv:bath",
+   "kind": "defines"
+  },
+  {
+   "from": "kvartira-offline/исходники/data.js",
+   "to": "kv:wc",
+   "kind": "defines"
+  },
+  {
+   "from": "kvartira-offline/исходники/data.js",
+   "to": "kv:b1",
+   "kind": "defines"
+  },
+  {
+   "from": "kvartira-offline/исходники/data.js",
+   "to": "kv:b2",
+   "kind": "defines"
+  },
+  {
+   "from": "dom:liv",
+   "to": "dom:kid",
+   "kind": "дверь"
+  },
+  {
+   "from": "dom:liv",
+   "to": "dom:bath",
+   "kind": "дверь"
+  },
+  {
+   "from": "dom:liv",
+   "to": "dom:bed",
+   "kind": "дверь"
+  },
+  {
+   "from": "dom:liv",
+   "to": "dom:hall",
+   "kind": "дверь"
+  },
+  {
+   "from": "dom-11x9-offline/potolki-shtukaturka.html",
+   "to": "dom:kid",
+   "kind": "defines"
+  },
+  {
+   "from": "dom-11x9-offline/potolki-shtukaturka.html",
+   "to": "dom:bath",
+   "kind": "defines"
+  },
+  {
+   "from": "dom-11x9-offline/potolki-shtukaturka.html",
+   "to": "dom:bed",
+   "kind": "defines"
+  },
+  {
+   "from": "dom-11x9-offline/potolki-shtukaturka.html",
+   "to": "dom:liv",
+   "kind": "defines"
+  },
+  {
+   "from": "dom-11x9-offline/potolki-shtukaturka.html",
+   "to": "dom:hall",
+   "kind": "defines"
+  }
+ ],
+ "domain": {
+  "kvartira": {
+   "rooms": [
+    {
+     "id": "kv:liv",
+     "key": "liv",
+     "n": "Гостиная",
+     "r": [
+      1350,
+      3760,
+      6750,
+      7080
+     ],
+     "m2": 18.04,
+     "balc": false
+    },
+    {
+     "id": "kv:bed",
+     "key": "bed",
+     "n": "Спальня",
+     "r": [
+      4170,
+      200,
+      8370,
+      3520
+     ],
+     "m2": 13.91,
+     "balc": false
+    },
+    {
+     "id": "kv:kit",
+     "key": "kit",
+     "n": "Кухня",
+     "r": [
+      8570,
+      200,
+      11820,
+      3130
+     ],
+     "m2": 9.45,
+     "balc": false
+    },
+    {
+     "id": "kv:hall",
+     "key": "hall",
+     "n": "Прихожая",
+     "r": [
+      6830,
+      3760,
+      8470,
+      7080
+     ],
+     "m2": 5.29,
+     "balc": false
+    },
+    {
+     "id": "kv:cor",
+     "key": "cor",
+     "n": "Коридор",
+     "r": [
+      8570,
+      3200,
+      10070,
+      5440
+     ],
+     "m2": 3.14,
+     "balc": false
+    },
+    {
+     "id": "kv:bath",
+     "key": "bath",
+     "n": "Ванная",
+     "r": [
+      10120,
+      3200,
+      11820,
+      4680
+     ],
+     "m2": 2.68,
+     "balc": false
+    },
+    {
+     "id": "kv:wc",
+     "key": "wc",
+     "n": "Туалет",
+     "r": [
+      10120,
+      4730,
+      11820,
+      5440
+     ],
+     "m2": 0.95,
+     "balc": false
+    },
+    {
+     "id": "kv:b1",
+     "key": "b1",
+     "n": "Балкон гостиной",
+     "r": [
+      30,
+      3720,
+      1000,
+      7080
+     ],
+     "m2": 4,
+     "balc": true
+    },
+    {
+     "id": "kv:b2",
+     "key": "b2",
+     "n": "Балкон спальни",
+     "r": [
+      2850,
+      100,
+      3820,
+      3520
+     ],
+     "m2": 6.2,
+     "balc": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "kv:liv",
+     "to": "kv:b1",
+     "kind": "окно + дверь",
+     "mm": 1400
+    },
+    {
+     "from": "kv:bed",
+     "to": "kv:b2",
+     "kind": "окно + дверь",
+     "mm": 1400
+    },
+    {
+     "from": "kv:liv",
+     "to": "kv:hall",
+     "kind": "дверь",
+     "mm": 1200
+    },
+    {
+     "from": "kv:bed",
+     "to": "kv:hall",
+     "kind": "дверь",
+     "mm": 840
+    },
+    {
+     "from": "kv:hall",
+     "to": "kv:cor",
+     "kind": "проём",
+     "mm": 830
+    },
+    {
+     "from": "kv:kit",
+     "to": "kv:cor",
+     "kind": "дверь",
+     "mm": 750
+    },
+    {
+     "from": "kv:cor",
+     "to": "kv:bath",
+     "kind": "дверь",
+     "mm": 600
+    },
+    {
+     "from": "kv:cor",
+     "to": "kv:wc",
+     "kind": "дверь",
+     "mm": 600
+    }
+   ],
+   "merged": 2,
+   "ext": [
+    {
+     "room": "kv:kit",
+     "kind": "окно наружу",
+     "mm": 2100
+    },
+    {
+     "room": "kv:hall",
+     "kind": "входная дверь",
+     "mm": 890
+    }
+   ],
+   "source": "kvartira-offline/исходники/data.js"
+  },
+  "dom": {
+   "rooms": [
+    {
+     "id": "dom:kid",
+     "key": "kid",
+     "n": "Детская"
+    },
+    {
+     "id": "dom:bath",
+     "key": "bath",
+     "n": "Санузел"
+    },
+    {
+     "id": "dom:bed",
+     "key": "bed",
+     "n": "Спальня"
+    },
+    {
+     "id": "dom:liv",
+     "key": "liv",
+     "n": "Кухня-гостиная"
+    },
+    {
+     "id": "dom:hall",
+     "key": "hall",
+     "n": "Прихожая"
+    }
+   ],
+   "edges": [
+    {
+     "from": "dom:liv",
+     "to": "dom:kid",
+     "kind": "дверь",
+     "mm": 800
+    },
+    {
+     "from": "dom:liv",
+     "to": "dom:bath",
+     "kind": "дверь",
+     "mm": 800
+    },
+    {
+     "from": "dom:liv",
+     "to": "dom:bed",
+     "kind": "дверь",
+     "mm": 800
+    },
+    {
+     "from": "dom:liv",
+     "to": "dom:hall",
+     "kind": "дверь",
+     "mm": 800
+    }
+   ],
+   "ext": [
+    {
+     "room": "dom:kid",
+     "kind": "окно",
+     "mm": 2150
+    },
+    {
+     "room": "dom:kid",
+     "kind": "окно",
+     "mm": 2120
+    },
+    {
+     "room": "dom:bath",
+     "kind": "окно",
+     "mm": 600
+    },
+    {
+     "room": "dom:bed",
+     "kind": "окно",
+     "mm": 2150
+    },
+    {
+     "room": "dom:liv",
+     "kind": "окно",
+     "mm": 3200
+    },
+    {
+     "room": "dom:liv",
+     "kind": "окно",
+     "mm": 1700
+    },
+    {
+     "room": "dom:hall",
+     "kind": "входная дверь",
+     "mm": 900
+    },
+    {
+     "room": "dom:hall",
+     "kind": "окно",
+     "mm": 700
+    }
+   ],
+   "walls": 5,
+   "source": "dom-11x9-offline/potolki-shtukaturka.html"
+  }
+ }
+}
