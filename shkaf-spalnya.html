@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шкаф в спальне на всю стену — дом 11×9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F6F5F1; --sheet:#FFFFFF; --ink:#22262A; --muted:#6B7177; --rule:#D9D9D3; --grid:#ECEBE6;
+  --olive:#C9CDB5; --oak:#E7D3B4; --stone:#E9E2D4; --hatch:#A9ADB1;
+  --dim:#3D5A80; --warn:#B4532A; --ok:#2F7D57;
+  --facade:#C9A87A; --facade2:#DCD0BE; --facadeLine:#A9855C; --inner:#F0E7D7; --brass:#B08D57; --led:#E8B76B;
+  --f-display:"Manrope",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#15181A; --sheet:#1C2023; --ink:#E4E6E3; --muted:#9BA1A6; --rule:#343A3F; --grid:#262B2F;
+  --olive:#4E5640; --oak:#6B5A43; --stone:#4A463F; --hatch:#5D6368;
+  --dim:#8FB2DC; --warn:#E8915F; --ok:#6FCE9B;
+  --facade:#8A6B48; --facade2:#5B564B; --facadeLine:#6B5236; --inner:#3A3630; --brass:#C7A272; --led:#F0C078;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#15181A; --sheet:#1C2023; --ink:#E4E6E3; --muted:#9BA1A6; --rule:#343A3F; --grid:#262B2F;
+  --olive:#4E5640; --oak:#6B5A43; --stone:#4A463F; --hatch:#5D6368;
+  --dim:#8FB2DC; --warn:#E8915F; --ok:#6FCE9B;
+  --facade:#8A6B48; --facade2:#5B564B; --facadeLine:#6B5236; --inner:#3A3630; --brass:#C7A272; --led:#F0C078;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:24px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(24px,4vw,38px);line-height:1.12}
+h2{font-size:20px}
+h3{font-size:15px}
+p{margin:0;max-width:76ch}
+.eyebrow{font:500 11px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+header{display:grid;gap:12px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.crumbs a{color:var(--dim);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--dim) 35%,transparent)}
+.crumbs a:hover{border-bottom-color:var(--dim)}
+.stamp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.stamp div{background:var(--sheet);padding:8px 12px;display:grid;gap:2px;min-width:0}
+.stamp span{font:500 10px/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stamp b{font-weight:600;font-size:13.5px;line-height:1.3}
+.tools{position:sticky;top:0;z-index:8;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 6px 16px -14px #000}
+.tools button,.tools select{font:500 13px var(--f-body);color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:7px 11px;cursor:pointer}
+.tools button:hover,.tools select:hover{border-color:var(--dim)}
+.tools button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.tools label{display:flex;gap:6px;align-items:center;font:500 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tools .grow{flex:1}
+.sheet{background:var(--sheet);border:1px solid var(--rule);display:grid;gap:14px;padding:20px max(16px,2vw)}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px}
+.draw{overflow-x:auto;border-top:1px solid var(--grid);padding-top:8px}
+.draw svg{display:block;min-width:900px;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px;border:1px solid var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 28px}
+.cols>*{min-width:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{font:500 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.m{font-family:var(--f-mono);font-weight:500;white-space:nowrap}
+tfoot td{font-weight:600;border-bottom:0}
+ul.check{margin:0;padding-left:22px;display:grid;gap:6px;max-width:82ch}
+ul.check li::marker{color:var(--dim)}
+.note{border-left:3px solid var(--warn);padding:6px 12px;background:var(--paper);font-size:14px}
+.note.ok{border-left-color:var(--ok)}
+a{color:var(--dim)}
+footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
+
+/* чертёж */
+svg text{font-family:var(--f-mono);fill:var(--ink)}
+svg .ttl{font-family:var(--f-display);font-weight:700;font-size:46px}
+svg *{vector-effect:non-scaling-stroke}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.4}
+.lnb{fill:none;stroke:var(--ink);stroke-width:2.6}
+.thin{fill:none;stroke:var(--ink);stroke-width:.8}
+.hid{fill:none;stroke:var(--ink);stroke-width:.9;stroke-dasharray:8 5}
+.dd{fill:none;stroke:var(--ink);stroke-width:.9;stroke-dasharray:14 4 3 4}
+.wall{fill:url(#hatch);stroke:var(--ink);stroke-width:1.5}
+.void{fill:url(#hatch2);stroke:var(--ink);stroke-width:.8}
+.win{fill:var(--sheet);stroke:var(--ink);stroke-width:1.2}
+.dl{fill:none;stroke:var(--dim);stroke-width:.8}
+.dt{fill:var(--dim);font-size:38px}
+.lbl{font-size:42px}
+.mk{font-size:46px;font-weight:600}
+.sm{font-size:33px;fill:var(--muted)}
+.tiny{font-size:28px;fill:var(--muted)}
+.hinge{fill:none;stroke:var(--muted);stroke-width:.9;stroke-dasharray:10 6}
+.hg{fill:var(--ink)}
+.carc{fill:var(--stone);stroke:var(--ink);stroke-width:1.2}
+.innerback{fill:var(--inner);stroke:none}
+.shelf{fill:var(--oak);stroke:var(--ink);stroke-width:1.1}
+.drawer{fill:var(--facade2);stroke:var(--ink);stroke-width:1.1}
+.rod{stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.rodh{fill:var(--ink);stroke:none}
+.box{fill:var(--stone);stroke:var(--ink);stroke-width:1}
+.plinth{fill:var(--hatch);fill-opacity:.35;stroke:var(--ink);stroke-width:.8}
+.door{fill:url(#flute);stroke:var(--ink);stroke-width:1.4;cursor:pointer}
+.door.plain{fill:var(--facade2)}
+.door:hover{filter:brightness(1.04)}
+.led{stroke:var(--led);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--led))}
+.hot{fill:transparent;cursor:pointer}
+.hot:hover{fill:var(--dim);fill-opacity:.07}
+.selbox{fill:none;stroke:var(--dim);stroke-width:3;stroke-dasharray:2 0;pointer-events:none}
+.gap{fill:var(--ink);fill-opacity:.55}
+.mirror{fill:url(#mirror);stroke:var(--ink);stroke-width:1}
+.furn{fill:var(--stone);fill-opacity:.4;stroke:var(--ink);stroke-width:.9}
+.hw{fill:none;stroke:var(--brass);stroke-width:3}
+.shoe{fill:var(--stone);stroke:var(--ink);stroke-width:1}
+.basket{fill:url(#weave);stroke:var(--ink);stroke-width:1}
+.bar{height:8px;background:var(--grid);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.bar i.over{background:var(--warn)}
+.cap{display:grid;gap:8px}
+.cutmap{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.cutmap figure{margin:0;display:grid;gap:6px;border:1px solid var(--rule);padding:10px;background:var(--paper)}
+.cutmap figcaption{display:flex;justify-content:space-between;gap:10px;font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cutmap svg{width:100%;height:auto;display:block}
+.part{fill:var(--oak);stroke:var(--ink);stroke-width:1.2}
+.partb{fill:var(--stone);stroke:var(--ink);stroke-width:1.2}
+.sheetline{fill:none;stroke:var(--ink);stroke-width:2.4}
+.partt{font-size:36px;font-weight:600}
+.partn{font-size:26px;fill:var(--muted)}
+.cap .row{display:grid;gap:3px;font-size:13.5px}
+.cap .row b{font-weight:600}
+.cap .r{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.calc label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.calc input{font:500 14px var(--f-mono);padding:6px 8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:6px;width:100%}
+.card{display:grid;gap:10px;border:1px solid var(--rule);padding:14px;background:var(--paper)}
+.card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13.5px}
+.card .tag{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pill{display:inline-block;border:1px solid var(--rule);border-radius:999px;padding:2px 9px;font:500 11px var(--f-mono);color:var(--muted);margin-right:4px}
+@media print{body{background:#fff}.tools{display:none}.sheet{break-inside:avoid;border:0}.draw svg{min-width:0}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Дом 11 090 × 9 100 · спальня 3130 × 5200 · стена прихожей, рабочая стадия</span>
+  <h1>Шкаф на всю стену спальни</h1>
+  <p class="muted">Четыре секции по 760 мм, глубина 600, высота 2780 до натяжного потолка 2810 с теневым швом 30 мм. Корпус — ЛДСП «дуб», фасады — шпон дуба с рифлением и льняная эмаль, фурнитура Blum и латунь. Ниже — план, развёртки фасада и наполнения, раскрой, фурнитура, смета и калькулятор: поместится ли ваш гардероб.</p>
+  <div class="crumbs"><a href="dom-11x9-3d.html">← 3D-модель и прогулка</a><a href="dom-11x9.html">План и проект дома</a><a href="kuhnya-chertezh.html">Чертёж кухни</a><a href="potolki-shtukaturka.html">Потолки</a></div>
+  <div class="stamp">
+    <div><span>Стена</span><b class="mono">3130 × 2800</b></div>
+    <div><span>Секции</span><b class="mono">4 × 760 · глубина 600</b></div>
+    <div><span>Фасады</span><b>шпон дуба, рифление 20/40</b></div>
+    <div><span>Корпус</span><b>ЛДСП 18, дуб светлый</b></div>
+    <div><span>Потолок</span><b class="mono">натяжной 2810, шов 30</b></div>
+    <div><span>Смета</span><b class="mono" id="stampSum">≈ 9 000 BYN</b></div>
+  </div>
+</header>
+
+<div class="tools" role="group" aria-label="Управление листом">
+  <button type="button" id="doorsBtn" aria-pressed="false">Открыть двери</button>
+  <button type="button" id="ledBtn" aria-pressed="true">Подсветка: вкл.</button>
+  <label>Фасад <select id="finish">
+    <option value="oak">дуб + лён</option>
+    <option value="walnut">орех + графит</option>
+    <option value="olive">олива + сливочный</option>
+  </select></label>
+  <span class="grow"></span>
+  <button type="button" id="printBtn">Печать / PDF</button>
+  <button type="button" id="cutCsvBtn">Раскрой в CSV</button>
+  <button type="button" id="csvBtn">Смета в CSV</button>
+</div>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист Ш1</span><h2>План спальни, масштаб ≈ 1:35</h2></div>
+  <div class="legend"><span><i style="background:var(--facade)"></i>корпус шкафа</span><span><i style="background:var(--sheet)"></i>кровать, мебель</span><span><i style="border-style:dashed;background:transparent"></i>проход и открывание</span><span><i style="border-color:var(--warn);background:transparent;border-radius:50%"></i>споты C2</span></div></div>
+  <div class="draw"><svg id="plan" viewBox="-500 -380 4300 6280" role="img" aria-label="План спальни со шкафом на всю стену"></svg></div>
+  <p class="small muted">Шкаф стоит на южной стене — той, что отделяет спальню от прихожей. Занимает всю стену от наружной стены до стены с дверью: 3130 мм. Окно на северной стене (2150 мм) остаётся открытым, свет не перекрывается. От фасада до края кровати 1910 мм — створка 779 мм открывается свободно.</p>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист Ш2</span><h2>Фасад, развёртка стены из комнаты</h2></div>
+  <div class="legend"><span><i style="background:var(--facade)"></i>шпон дуба, рифление</span><span><i style="background:var(--facade2)"></i>эмаль «льняной грейж»</span><span><i style="background:var(--led);border-color:var(--led)"></i>лента 2700 K</span><span>клик по створке — открыть</span></div></div>
+  <div class="draw"><svg id="facade" viewBox="-620 -430 4380 3830" role="img" aria-label="Фасад шкафа с размерами"></svg></div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист Ш3</span><h2>Развёртка наполнения, двери сняты</h2></div>
+  <span class="muted mono" style="font-size:12px">все размеры в мм, от чистого пола</span></div>
+  <div class="draw"><svg id="fill" viewBox="-700 -430 4460 3830" role="img" aria-label="Наполнение шкафа с размерами секций"></svg></div>
+  <div class="cols">
+    <div class="card" id="bayCard">
+      <h3><span id="bayName">Секция A</span><span class="tag mono" id="bayDim">760 × 600</span></h3>
+      <ul id="bayList"></ul>
+      <div class="cap" id="bayCap"></div>
+    </div>
+    <div class="note">Секции A и D — высокие: штанга A на 1750 держит платья и пальто, в D обувь на наклонных полках. Средние B и C — повседневное: рубашки на двух уровнях и полки для трикотажа. Верхняя антресоль 2400 идёт через все четыре секции, в ней четыре короба.</div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист Ш4</span><h2>Развёртка фасадов, раскладка на щите</h2></div>
+  <span class="muted mono" style="font-size:12px">4 створки 779 × 2660, зазор 3, петли Blum Clip Top 110° с доводчиком</span></div>
+  <div class="draw"><svg id="doors" viewBox="-320 -360 4140 3160" role="img" aria-label="Развёртка четырёх фасадов с петлями"></svg></div>
+  <div class="cols">
+    <ul class="check">
+      <li>Д1 и Д4 — гладкая эмаль по NCS S 1010-Y30R, кромка 2 мм в цвет. Д2 и Д3 — шпон дуба, фрезерованные рейки 20 мм с шагом 40, фаска 2 мм.</li>
+      <li>Ручки — скрытая Gola-профиль 16 мм в цвет латуни, врезана в кромку со стороны петель соседней створки. Отверстий под ручки нет.</li>
+      <li>Петли: 6 на створку, оси на 100 / 620 / 1140 / 1660 / 2180 / 2560 мм от низа створки; чашка Ø35 на 22,5 мм от кромки.</li>
+      <li>Шпон и эмаль — на одной высоте, стык створок по центру секций B/C. Все створки регулируются по высоте и прижиму.</li>
+    </ul>
+    <div class="note">Высота створки 2660 при ширине 779 — это верхняя граница для петли с доводчиком. Если фабрика делает створку тяжелее 32 кг, ставьте 7 петель или делите фасад по высоте на 2 части (нижняя 900, верхняя 1760).</div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист Ш5</span><h2>Разрез по секции B и узел цоколя</h2></div>
+  <div class="legend"><span><i style="background:var(--oak)"></i>ЛДСП 18</span><span><i style="background:var(--facade)"></i>фасад 18</span><span><i style="background:var(--led);border-color:var(--led)"></i>LED-профиль</span></div></div>
+  <div class="draw"><svg id="sec" viewBox="-600 -420 1980 3560" role="img" aria-label="Разрез шкафа и узел цоколя" style="min-width:640px;max-width:900px"></svg></div>
+  <p class="small muted">Глубина 600: 582 корпус + 18 фасад. Задняя стенка — ХДФ 8 в паз, не накладная: так корпус не поведёт от сухого воздуха спальни. Цоколь 80 утоплен на 50 — под ним видно тёмную тень и работает нижняя лента. Сверху корпус заканчивается на 2780, до натяжного полотна 2810 остаётся шов 30 мм: он закрывает неровность потолка и даёт выход воздуху.</p>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист Ш6</span><h2>Секции и наполнение</h2></div>
+  <span class="muted mono" style="font-size:12px">Ш × В × Г — свет внутри, без фасада</span></div>
+  <div class="tbl"><table id="tBay"><thead><tr><th>Секция</th><th>Назначение</th><th class="n">Ширина</th><th>Наполнение</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист Ш7</span><h2>Раскрой корпуса и фасадов</h2></div>
+  <span class="muted mono" style="font-size:12px">кромка: 2 мм на фасадах и полках, 1 мм на корпусе</span></div>
+  <div class="tbl"><table id="tCut"><thead><tr><th>Марка</th><th>Деталь</th><th>Материал</th><th class="n">Ш</th><th class="n">В</th><th class="n">Шт</th><th>Кромка</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+  <p class="small muted">Раскрой считать от чистовых стен после штукатурки и пола. Задняя стенка — два листа ХДФ 8 по 1570 × 2700, стык на перегородке B/C, в паз 4 мм. Полки съёмные на полкодержателях Ø5, штанги — труба Ø25 в двух держателях. Крыша, дно и цоколь — двумя половинами по 1565 и 1515: цельные 3094 и 3030 мм в лист 2800 не влезают, шов ложится на перегородку между секциями B и C. Полки — 758: просвет секции 760 минус 2 мм на свободную посадку. Размеры в таблице чистовые, кромка в них не входит.</p>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист Ш7а</span><h2>Карта раскроя: как ложатся детали</h2></div>
+  <span class="muted mono" style="font-size:12px">лист 2800 × 2070 · пропил 4 мм · размеры чистовые, припуска нет</span></div>
+  <div class="cutmap" id="cutmap"></div>
+  <p class="small muted">Режьте по карте, но перед резом промерьте рулеткой каждый лист: допуск по длине ±2 мм на 2800, диагонали полок — не больше 1 мм. Первым делом отпилите боковины и перегородки — они задают высоту 2700 / 2664, остальное пойдёт в обрезки этих полос. Присадка: чашки петель — по листу Ш4 (Ø35, 22,5 от кромки, оси 100 / 620 / 1140 / 1660 / 2180 / 2560), полкодержатели Ø5 — по системе 32 (37 мм от переднего торца стойки, шаг 32 мм по высоте, в полке 2 отверстия на 50 мм от торцов).</p>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист Ш7б</span><h2>Материалы, кромка, крепёж</h2></div>
+  <span class="muted mono" style="font-size:12px">расход на 3130 × 2780 · кромка с запасом 10 %</span></div>
+  <div class="tbl"><table id="tMat"><thead><tr><th>Позиция</th><th>Что именно</th><th class="n">Кол-во</th><th>Комментарий</th></tr></thead><tbody></tbody></table></div>
+  <div class="tbl"><table id="tFix"><thead><tr><th>Узел</th><th>Что купить</th><th class="n">Кол-во</th><th>Примечание</th></tr></thead><tbody></tbody></table></div>
+  <p class="small muted">Кромку клейте после раскроя и до сборки: сначала лицевые 2 мм, потом 1 мм по остальным торцам. Листы ЛДСП берите из одной партии — «дуб» разных партий отличается тоном, и на фасаде это видно. Фасады (4 створки) отдаются на облицовку шпоном и эмалью после раскроя корпуса: сначала сухой сборка корпуса и замер, только потом створки в размер.</p>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист Ш8</span><h2>Фурнитура и смета</h2></div>
+  <span class="muted mono" style="font-size:12px">оценка по ценам Минска, ноябрь 2026; ±15 %</span></div>
+  <div class="cols">
+    <div class="tbl"><table id="tHw"><thead><tr><th>Позиция</th><th class="n">Кол-во</th><th class="n">Цена, BYN</th><th class="n">Сумма</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <div class="cap" id="sumBox"></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Лист Ш9</span><h2>Поместится ли гардероб</h2></div>
+  <span class="muted mono" style="font-size:12px">считает по нормам: 45 мм на рубашку, 90 мм на длинное, 35 мм на брюки</span></div>
+  <div class="calc">
+    <label>Рубашки и блузы, шт<input type="number" id="qShirt" min="0" max="200" value="24"></label>
+    <label>Брюки, юбки, шт<input type="number" id="qPants" min="0" max="200" value="10"></label>
+    <label>Платья, пальто, шт<input type="number" id="qLong" min="0" max="60" value="8"></label>
+    <label>Свитера, шт<input type="number" id="qKnit" min="0" max="200" value="18"></label>
+    <label>Обувь, пар<input type="number" id="qShoe" min="0" max="120" value="14"></label>
+    <label>Коробки, шт<input type="number" id="qBox" min="0" max="40" value="6"></label>
+  </div>
+  <div class="cap" id="calcOut"></div>
+  <p class="note" id="calcNote">Проверка идёт по фактическим размерам этого шкафа: 724 мм длинной штанги, 1448 мм коротких, 11 полок 758 × 560, 6 обувных полок, 9 ящиков и антресоль 2400.</p>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><div style="display:grid;gap:4px"><span class="eyebrow">Монтаж</span><h2>Что учесть в проекте и порядок работ</h2></div></div>
+  <div class="cols">
+    <ul class="check">
+      <li><b>Споты C2.</b> Три спота у шкафа стоят примерно в 470 мм от нового фасада — теперь они светят на шкаф, а не на пол. Либо оставьте их как подсветку фасада (низ дверей будет ярче), либо перенесите на 900–1200 мм к центру комнаты к кровати.</li>
+      <li><b>Розетка внутри.</b> В секции D на 1200 мм от пола выведите розетку 220 В с УЗО 10 мА для отпаривателя; провод в гофре за задней стенкой, вывод в боковине.</li>
+      <li><b>Вентиляция.</b> В задней стенке каждой секции — два ряда отверстий Ø30 сверху и снизу, иначе затхлый запах в закрытом корпусе.</li>
+      <li><b>Пол и стены.</b> Шкаф ставится после штукатурки, стяжки и тёплого пола. Зазор от стены 10 мм по бокам закрывается компенсационной планкой, крепление к стене — через регулируемые подвесы, не наглухо к полу.</li>
+      <li><b>Потолок.</b> Натяжное полотно 2810 монтируют до или после шкафа, но шов 30 мм должен остаться открытым: корпус не должен упираться в полотно.</li>
+      <li><b>Замер.</b> Контрольный замер фабрики после чистовой отделки. Стена 3130 может дать ±10 мм по штукатурке — в размер секций заложен запас 0, фасады режутся по факту.</li>
+    </ul>
+    <ol class="check" style="list-style:decimal">
+      <li>Разметка стены, проверка диагоналей и уровня пола (перепад не больше 3 мм на 3 м).</li>
+      <li>Сборка корпусов на полу: боковины, дно, крыша, перегородки; задняя стенка в паз.</li>
+      <li>Установка цоколя и регулируемых опор, выставление корпуса по уровню.</li>
+      <li>Крепление к стене в трёх точках, монтаж полок, штанг и ящиков.</li>
+      <li>LED-профиль, лента, датчик открытия, блок питания в антресоли с доступом.</li>
+      <li>Навеска фасадов, регулировка прижима и зазоров 3 мм, установка зеркала на Д4.</li>
+      <li>Проверка: все створки открываются на 95°, ящики выходят на 500 мм, свет включается от датчика, шов над корпусом ровный.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <span>Шкаф спроектирован под спальню дома 11 × 9: стена 3130 мм, потолок 2810 мм. В 3D-модели пока стоит прежний открытый шкаф 2200 × 600 × 2400 — этот лист заменяет его, когда вторая сессия обновит сцену.</span>
+  <span class="mono">Ш1–Ш9 · размеры в мм · дом 11 090 × 9 100</span>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const E=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const T=(p,x,y,s,cls,anc,rot)=>{const t=E("text",{x,y,class:cls||"lbl","text-anchor":anc||"middle"},p);if(rot)t.setAttribute("transform","rotate("+rot+" "+x+" "+y+")");t.textContent=s;return t};
+const R=(p,x1,y1,x2,y2,cls,rx)=>E("rect",{x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.abs(x2-x1),height:Math.abs(y2-y1),class:cls||"thin",rx:rx||0},p);
+const L=(p,x1,y1,x2,y2,cls)=>E("line",{x1,y1,x2,y2,class:cls||"thin"},p);
+const P=(p,pts,cls)=>E("polygon",{points:pts,class:cls||"thin"},p);
+const C=(p,cx,cy,r,cls)=>E("circle",{cx,cy,r,class:cls||"thin"},p);
+
+/* ===== Геометрия ===== */
+const W=3130, HT=2800, CEIL=2810, PN=18, PL=80, DEP=600, BW=760, DOORH=2660;
+const Y=h=>HT-h;
+const dx=(i)=>PN+i*(BW+PN);
+const BAYS=[
+ {id:"A",t:"Платья и пальто",rod:[1750],shelves:[2100,2400],drawers:[],dh:0,shoes:[],box:true,
+  fill:"штанга Ø25 · полка 2100 · антресоль 2400 с коробом",
+  cap:"длинная штанга 724 мм: 8 платьев или 6 пальто; полка под сумки 2100"},
+ {id:"B",t:"Рубашки и блузы",rod:[1080,1930],shelves:[2050,2400],drawers:[98,313,528,743],dh:215,shoes:[],box:true,
+  fill:"2 штанги · 4 ящика 215 · полка 2050 · антресоль",
+  cap:"две штанги по 724 мм: 32 рубашки; 4 ящика по 215 мм для мелочи"},
+ {id:"C",t:"Свитера и трикотаж",rod:[],shelves:[500,950,1400,1850,2400],drawers:[98,284],dh:186,shoes:[],box:true,
+  fill:"5 полок 758 × 560 · 2 ящика 186 · антресоль",
+  cap:"пять полок 758 × 560: 50–60 свитеров стопками; два нижних ящика"},
+ {id:"D",t:"Обувь и аксессуары",rod:[1900],shelves:[2100,2400],drawers:[1120,1330,1540],dh:210,shoes:[98,263,428,593,758,923],box:true,
+  fill:"6 обувных полок · 3 ящика 210 · штанга 1900 · антресоль",
+  cap:"шесть наклонных полок: 18 пар; штанга 1900 для галстуков; зеркало 500 × 1700 на двери"}
+];
+BAYS.forEach((b,i)=>{b.x0=dx(i);b.x1=b.x0+BW;b.i=i});
+const DOORS=[0,1,2,3].map(i=>({i,x0:2.5+i*(779+3),x1:2.5+i*(779+3)+779,hinge:i%2?"R":"L",cls:(i===1||i===2)?"door":"door plain"}));
+
+/* ===== Дефсы ===== */
+function defs(svg){
+  let d=null;
+  Array.prototype.forEach.call(svg.childNodes,n=>{if(n.nodeName==="defs")d=n});
+  if(!d)d=E("defs",{},svg);
+  d.innerHTML="";
+  const h=E("pattern",{id:"hatch",width:60,height:60,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},d);
+  E("rect",{width:60,height:60,fill:"var(--sheet)"},h);E("line",{x1:0,y1:0,x2:0,y2:60,stroke:"var(--hatch)","stroke-width":1.2},h);
+  const h2=E("pattern",{id:"hatch2",width:40,height:40,patternUnits:"userSpaceOnUse",patternTransform:"rotate(-45)"},d);
+  E("rect",{width:40,height:40,fill:"var(--sheet)"},h2);E("line",{x1:0,y1:0,x2:0,y2:40,stroke:"var(--hatch)","stroke-width":.8},h2);
+  const fl=E("pattern",{id:"flute",width:40,height:120,patternUnits:"userSpaceOnUse"},d);
+  E("rect",{width:40,height:120,fill:"var(--facade)"},fl);
+  E("line",{x1:20,y1:0,x2:20,y2:120,stroke:"var(--facadeLine)","stroke-width":2,opacity:.7},fl);
+  E("line",{x1:0,y1:0,x2:0,y2:120,stroke:"var(--facadeLine)","stroke-width":3,opacity:.35},fl);
+  const mi=E("linearGradient",{id:"mirror",x1:0,y1:0,x2:1,y2:1},d);
+  E("stop",{offset:"0","stop-color":"#DCE7EA"},mi);E("stop",{offset:".5","stop-color":"#F4F7F6"},mi);E("stop",{offset:"1","stop-color":"#B9C9CD"},mi);
+  const wv=E("pattern",{id:"weave",width:26,height:26,patternUnits:"userSpaceOnUse"},d);
+  E("rect",{width:26,height:26,fill:"var(--stone)"},wv);
+  E("line",{x1:0,y1:0,x2:26,y2:26,stroke:"var(--hatch)","stroke-width":1.6},wv);
+  E("line",{x1:26,y1:0,x2:0,y2:26,stroke:"var(--hatch)","stroke-width":1.6},wv);
+}
+
+/* ===== Размеры ===== */
+function chainH(p,xs,y,lab,yo){
+  xs.forEach(x=>{if(yo!=null)L(p,x,yo,x,y+(y>yo?26:-26),"dl")});
+  L(p,xs[0],y,xs[xs.length-1],y,"dl");
+  xs.forEach(x=>L(p,x-14,y+14,x+14,y-14,"dl"));
+  for(let i=0;i<xs.length-1;i++){const a=xs[i],b=xs[i+1],w=Math.round(Math.abs(b-a));
+    if(w<18)continue;
+    const s=lab&&lab[i]!=null?lab[i]:String(w),m=(a+b)/2;
+    if(w<120)T(p,m,y+(y>=(yo==null?y:yo)?54:-50),s,"dt");
+    else T(p,m,y-12,s,"dt");
+  }
+}
+function chainV(p,ys,x,lab,xo){
+  ys.forEach(y=>{if(xo!=null)L(p,xo,y,x+(x>xo?26:-26),y,"dl")});
+  L(p,x,ys[0],x,ys[ys.length-1],"dl");
+  ys.forEach(y=>L(p,x-14,y+14,x+14,y-14,"dl"));
+  for(let i=0;i<ys.length-1;i++){const a=ys[i],b=ys[i+1],w=Math.round(Math.abs(b-a));
+    if(w<18)continue;
+    const s=lab&&lab[i]!=null?lab[i]:String(w),m=(a+b)/2;
+    if(w<140)T(p,x+(x>=(xo==null?x:xo)?20:-20)+(x>=(xo==null?x:xo)?40:-40),m+12,s,"dt",x>=(xo==null?x:xo)?"start":"end");
+    else T(p,x-12,m,s,"dt","middle",-90);
+  }
+}
+
+/* ===== Наполнение (общая функция) ===== */
+function inside(g,detail){
+  R(g,0,Y(2780),W,Y(PL),"innerback");
+  BAYS.forEach(b=>{
+    b.shelves.forEach(h=>{R(g,b.x0,Y(h+PN),b.x1,Y(h),"shelf")});
+    b.shoes.forEach(h=>{R(g,b.x0+2,Y(h+14),b.x1-2,Y(h),"shelf");R(g,b.x0+8,Y(h+14),b.x1-8,Y(h+3),"shoe")});
+    b.drawers.forEach(h=>{
+      R(g,b.x0+3,Y(h+b.dh-3),b.x1-3,Y(h+3),"drawer");
+      L(g,(b.x0+b.x1)/2-90,Y(h+b.dh-3)+90,(b.x0+b.x1)/2+90,Y(h+b.dh-3)+90,"hw");
+    });
+    b.rod.forEach((h,j)=>{
+      L(g,b.x0+16,Y(h),b.x1-16,Y(h),"rod");
+      C(g,b.x0+16,Y(h),10,"rodh");C(g,b.x1-16,Y(h),10,"rodh");
+      for(let k=1;k<=5;k++){const x=b.x0+60+k*(BW-120)/6;L(g,x,Y(h),x,Y(h)-26,"thin")}
+      if(detail)T(g,b.x1-6,Y(h)-120,j? "нижняя штанга 724":"штанга 724","tiny","end",-90);
+    });
+    if(b.box){R(g,b.x0+16,Y(2698),b.x1-16,Y(2424),"box");L(g,b.x0+16,Y(2570),b.x1-16,Y(2570),"thin");
+      L(g,(b.x0+b.x1)/2-55,Y(2570),(b.x0+b.x1)/2+55,Y(2570),"thin")}
+    if(detail)T(g,(b.x0+b.x1)/2,2930,b.t,"sm");
+  });
+  /* каркас */
+  R(g,0,Y(2780),PN,Y(PL),"carc");R(g,W-PN,Y(2780),W,Y(PL),"carc");
+  BAYS.slice(1).forEach(b=>R(g,b.x0-PN,Y(2762),b.x0,Y(98),"carc"));
+  R(g,PN,Y(PL+PN),W-PN,Y(PL),"carc");
+  R(g,PN,Y(2780),W-PN,Y(2762),"carc");
+  R(g,0,Y(PL),W,Y(0),"plinth");
+  /* нижняя подсветка */
+  L(g,40,Y(PL-4),W-40,Y(PL-4),"led");
+  /* подсветка по стойкам */
+  BAYS.forEach(b=>L(g,b.x0+5,Y(2740),b.x0+5,Y(120),"led"));
+}
+
+function drawFacade(){
+  const s=document.getElementById("facade");s.innerHTML="";defs(s);
+  const g=E("g",{},s);
+  /* стены и потолок */
+  R(g,-260,Y(2960),W+260,Y(CEIL),"wall");
+  L(g,-260,Y(CEIL),W+260,Y(CEIL),"ln");
+  L(g,-260,Y(0),W+260,Y(0),"lnb");
+  R(g,-260,Y(-80),W+260,Y(0),"wall");
+  /* шов 30 */
+  R(g,0,Y(CEIL),W,Y(HT),"void");
+  L(g,0,Y(HT)-2,W,Y(HT)-2,"led");
+  T(g,W,-46,"шов 30 · LED 2700 K","tiny","end");
+  inside(g,false);
+  /* двери */
+  DOORS.forEach(d=>{
+    const gr=E("g",{"data-door":d.i},g);
+    R(gr,d.x0,Y(2760),d.x1,Y(100),d.cls);
+    /* ручка-профиль со стороны, противоположной петлям */
+    const hx=d.hinge==="L"?d.x1-22:d.x0+6;
+    R(gr,hx,Y(2100),hx+16,Y(700),"hw");
+    /* петли */
+    [150,620,1090,1560,2030,2500].forEach(h=>{
+      const px=d.hinge==="L"?d.x0+22:d.x1-22;
+      C(gr,px,Y(h+100),9,"hg");
+    });
+    /* номер */
+    T(gr,(d.x0+d.x1)/2,Y(2620),"Д"+(d.i+1),"mk");
+    if(d.cls==="door")T(gr,(d.x0+d.x1)/2,Y(2520),"рифление","tiny");
+    else T(gr,(d.x0+d.x1)/2,Y(2520),"эмаль","tiny");
+    R(gr,d.x0,Y(2760),d.x1,Y(100),"hot").setAttribute("data-bay",d.i);
+  });
+  /* размеры */
+  chainH(g,[0,W],-300,null,-330);
+  chainH(g,DOORS.map(d=>d.x0).concat([W]),-200,["779","779","779","779",""]);
+  chainV(g,[0,100,2760,CEIL].map(Y),-330,null,-390);
+  chainV(g,[100,2760].map(Y),W+160,["2660"],W+240);
+  T(g,W+250,Y(1430),"фасад","sm","middle",-90);
+  T(g,W/2,3050,"3130 от стены до стены · 4 створки · зазор 3","sm");
+  T(g,0,3130,"левый торец: стена с дверью","tiny","start");
+  T(g,W,3130,"правый торец: наружная стена","tiny","end");
+  paintDoors();
+}
+
+function paintDoors(){
+  const openAll=doorOpen.every(Boolean);
+  const btn=document.getElementById("doorsBtn");
+  btn.setAttribute("aria-pressed",String(openAll));
+  btn.textContent=openAll?"Закрыть двери":"Открыть двери";
+  document.querySelectorAll("#facade [data-door]").forEach(gr=>{
+    const i=+gr.getAttribute("data-door");
+    gr.style.display=doorOpen[i]?"none":"";
+  });
+}
+
+function drawFill(){
+  const s=document.getElementById("fill");s.innerHTML="";defs(s);
+  const g=E("g",{},s);
+  R(g,-260,Y(2960),W+260,Y(CEIL),"wall");
+  L(g,-260,Y(CEIL),W+260,Y(CEIL),"ln");
+  L(g,-260,Y(0),W+260,Y(0),"lnb");
+  inside(g,true);
+  BAYS.forEach(b=>{R(g,b.x0,Y(2762),b.x1,Y(98),"hot").setAttribute("data-bay",b.i)});
+  /* выноски */
+  const note=(x,y,tx,ty,txt,cls)=>{
+    L(g,x,y,tx,ty,"dl");L(g,tx,ty,tx+(tx>x?70:-70),ty,"dl");
+    T(g,tx+(tx>x?76:-76),ty+10,txt,cls||"tiny",tx>x?"start":"end");
+  };
+  const A=BAYS[0],B=BAYS[1],Cb=BAYS[2],D=BAYS[3];
+  note(A.x0+16,Y(1750),A.x0-90,Y(1880),"штанга 1750 Ø25");
+  note(A.x0+((A.x0+A.x1)/2),Y(2100),A.x0+30,Y(2210),"полка 2100");
+  note(B.x0+60,Y(1930),B.x0-70,Y(2020),"штанга 1930");
+  note(B.x0+60,Y(1080),B.x0-70,Y(980),"штанга 1080");
+  note(B.x1-40,Y(850),B.x1+80,Y(760),"4 ящика 215");
+  note(Cb.x0+40,Y(1400),Cb.x0-60,Y(1330),"полки 758 × 560");
+  note(D.x0+40,Y(500),D.x1+70,Y(430),"обувь, 6 полок");
+  note(D.x0+40,Y(1400),D.x1+70,Y(1450),"3 ящика 210");
+  note(D.x0+60,Y(1900),D.x1+70,Y(1990),"штанга 1900");
+  T(g,W/2,3040,"наполнение: 4 секции 760 · стойки и перегородки 18","sm");
+  /* размеры секций */
+  const xs=[0];BAYS.forEach(b=>{xs.push(b.x0,b.x1)});xs.push(W);
+  chainH(g,xs,-190,["18","760","18","760","18","760","18","760","18"]);
+  chainV(g,[0,98,1750,2100,2400,2762,2780].map(Y),-250,null,-300);
+  chainV(g,[0,PL].map(Y),-130,["80"],-190);
+  T(g,34,Y(1200),"зеркало 500 × 1700 на двери Д4","tiny","middle",-90);
+}
+
+/* ===== План ===== */
+function drawPlan(){
+  const s=document.getElementById("plan");s.innerHTML="";defs(s);
+  const g=E("g",{},s);
+  const V=v=>5200-v;               /* v — от стены шкафа в комнату */
+  /* стены */
+  R(g,-180,-180,3310,0,"wall");
+  R(g,-180,5200,3310,5380,"wall");
+  R(g,-180,0,0,5200,"wall");
+  R(g,3130,0,3310,5200,"wall");
+  /* окно на северной стене */
+  R(g,720,-170,2870,-10,"win");
+  L(g,720,-90,2870,-90,"ln");
+  /* дверной проём на западной стене */
+  R(g,-180,V(1660),0,V(860),"win");
+  L(g,-180,V(1660),-180,V(860),"ln");
+  /* дверное полотно и дуга: петля у южного откоса, створка открыта в комнату */
+  L(g,0,V(860),784,V(860),"ln");
+  E("path",{d:"M 0 "+V(1660)+" A 784 784 0 0 1 784 "+V(860),class:"hinge"},g);
+  T(g,120,V(860)+48,"дверь 784, открыта","sm","start");
+  /* кровать */
+  R(g,0,V(4490),2180,V(2510),"furn");
+  R(g,30,V(4460),140,V(2540),"thin");
+  T(g,(2180)/2,V(3500),"кровать 1800 × 2000","sm");
+  T(g,2180/2,V(3400),"изголовье к западной стене","tiny");
+  /* шкаф */
+  R(g,0,V(600),W,V(0),"innerback");
+  R(g,0,V(600),W,V(582),"innerback");
+  BAYS.forEach(b=>{
+    R(g,b.x0,V(600),b.x1,V(0),"shelf");
+    T(g,(b.x0+b.x1)/2,V(280),b.id,"mk");
+  });
+  R(g,0,V(600),PN,V(0),"carc");R(g,W-PN,V(600),W,V(0),"carc");
+  BAYS.slice(1).forEach(b=>R(g,b.x0-PN,V(600),b.x0,V(0),"carc"));
+  /* фасад */
+  DOORS.forEach(d=>R(g,d.x0,V(600),d.x1,V(582),"thin"));
+  /* споты C2 */
+  [544,1560,2559].forEach(u=>{C(g,u,V(1068),70,"");C(g,u,V(1068),52,"thin");
+    L(g,u,V(1068)-52,u,V(600),"dd")});
+  T(g,544,V(1068)-100,"C2","sm");
+  /* размеры */
+  chainH(g,[0,W],V(0)+220,null,V(0)+180);
+  chainH(g,[0,W/2,W],V(0)+340,["1565","1565"],V(0)+220);
+  chainV(g,[V(600),V(0)],-120,null,-180);
+  chainV(g,[V(600),V(2510)],-120,["1910 — проход"],-180);
+  chainH(g,[0,2180],V(2510)+120,null,V(2510));
+  chainH(g,[720,2870],-120,null,-180);
+  chainV(g,[0,5200],W+220,null,W+160);
+  /* подписи */
+  T(g,W/2,V(600)-110,"ФАСАД 3130 · 4 створки 779","sm");
+  T(g,W/2,V(0)+470,"стена прихожей","tiny");
+  T(g,W/2,-230,"окно 2150","sm");
+  T(g,-120,V(2600),"стена с дверью","sm","middle",-90);
+  T(g,W+120,V(2600),"наружная стена","sm","middle",-90);
+  T(g,0,5700,"размеры от чистовых стен · шкаф 600 глубиной · проход до кровати 1910","tiny","start");
+  T(g,0,5800,"створка 779 открывается в комнату: 1910 > 779, запас 1131 мм","tiny","start");
+}
+
+/* ===== Разрез ===== */
+function drawSec(){
+  const s=document.getElementById("sec");s.innerHTML="";defs(s);
+  const g=E("g",{},s);
+  /* стена, пол, потолок */
+  R(g,-180,Y(2960),0,Y(0),"wall");
+  L(g,-200,Y(0),700,Y(0),"lnb");
+  L(g,-180,Y(CEIL),700,Y(CEIL),"hid");
+  T(g,610,Y(CEIL)-14,"натяжной 2810","sm","start");
+  /* корпус в разрезе */
+  R(g,0,Y(2780),8,Y(80),"innerback");              /* задняя стенка ХДФ */
+  R(g,0,Y(80),582,Y(0),"plinth");                    /* тень под дном */
+  R(g,0,Y(2780),582,Y(2762),"carc");                /* крыша */
+  R(g,0,Y(98),582,Y(80),"carc");                    /* дно */
+  R(g,564,Y(2760),582,Y(100),"carc");               /* стойка у фасада */
+  R(g,582,Y(2760),600,Y(100),"door");               /* фасад */
+  /* полки и штанга */
+  R(g,8,Y(2050+PN),564,Y(2050),"shelf");
+  R(g,8,Y(2400+PN),564,Y(2400),"shelf");
+  L(g,14,Y(1930),556,Y(1930),"rod");C(g,30,Y(1930),10,"rodh");
+  E("path",{d:"M 330 "+Y(1918)+" l 16 34 l -14 70 l 26 70",class:"thin",fill:"none"},g);
+  /* ящики */
+  [98,313,528,743].forEach(h=>R(g,22,Y(h+215-3),556,Y(h+3),"drawer"));
+  /* LED */
+  L(g,566,Y(2740),566,Y(120),"led");
+  L(g,20,Y(PL-4),560,Y(PL-4),"led");
+  /* шов 30 */
+  R(g,0,Y(CEIL),600,Y(HT),"void");
+  /* подписи */
+  T(g,300,Y(850),"ящики Blum Legrabox","tiny");
+  T(g,300,Y(1985),"штанга Ø25","tiny");
+  T(g,300,Y(2310),"полки 758 × 560","tiny");
+  T(g,646,Y(1350),"фасад 18, шпон","tiny","middle",-90);
+  T(g,130,Y(1200),"ХДФ 8 в паз","tiny","middle",-90);
+  /* размеры */
+  chainH(g,[0,8,564,582,600],Y(0)+220,null,Y(0)+170);
+  chainH(g,[0,600],Y(0)+360,["600 глубина"],Y(0)+220);
+  chainV(g,[0,98,743,1750,2050,2400,2762,2780].map(Y),-260,null,-330);
+  chainV(g,[100,2760].map(Y),-430,["фасад 2660"],-340);
+  T(g,0,Y(0)+470,"разрез по секции B · вид сбоку · все размеры в мм","sm","start");
+  /* узел 1 */
+  const gx=740, gy=Y(0);
+  T(g,gx,gy-470,"Узел 1: цоколь, 1:2","ttl","start");
+  R(g,gx-70,gy-6,gx+680,gy+44,"wall");        /* пол */
+  R(g,gx,gy-96,gx+18,gy-6,"carc");            /* боковина */
+  R(g,gx,gy-96,gx+582,gy-78,"carc");          /* дно */
+  R(g,gx+550,gy-80,gx+568,gy,"carc");         /* цоколь, утоплен 50 */
+  R(g,gx+582,gy-300,gx+600,gy-100,"door");     /* фасад до низа 100 */
+  L(g,gx+568,gy-84,gx+600,gy-84,"led");
+  L(g,gx+18,gy-98,gx+560,gy-98,"led");
+  T(g,gx+640,gy-90,"лента 2700 K","tiny","start");
+  T(g,gx+520,gy+80,"пол","sm","end");
+  T(g,gx+240,gy-150,"цоколь 80, утоплен 50","sm");
+  T(g,gx+330,gy-30,"зазор 20 до фасада","tiny","start");
+}
+
+/* ===== Фасады в раскладке ===== */
+function drawDoorSheet(){
+  const s=document.getElementById("doors");s.innerHTML="";defs(s);
+  const g=E("g",{},s);
+  const gapx=120, ox=0, oy=Y(0);
+  DOORS.forEach((d,i)=>{
+    const x=ox+i*(779+gapx);
+    R(g,x,Y(2660),x+779,Y(0),d.cls);
+    /* рейки: подпись */
+    T(g,x+779/2,Y(2400),"Д"+(i+1),"mk");
+    T(g,x+779/2,Y(2300),d.cls==="door"?"шпон, рейки 20/40":"эмаль, гладкая","tiny");
+    /* петли */
+    [150,620,1090,1560,2030,2500].forEach(h=>{const px=d.hinge==="L"?x+24:x+755;C(g,px,Y(h),10,"hg")});
+    /* Gola */
+    const hx=d.hinge==="L"?x+740:x+8;
+    R(g,hx,Y(2100),hx+30,Y(700),"hw");
+    /* размеры */
+    chainH(g,[x,x+779],Y(0)+120,null,Y(0)+80);
+    if(i===0){chainV(g,[0,2660].map(Y),x-120,null,x-180);
+      chainV(g,[0,150,620,1090,1560,2030,2500,2660].map(Y),x-260,null,x-180);}
+  });
+  T(g,ox+2*(779+gapx)-gapx/2,Y(0)+300,"раскладка 4 створок 1:10 · чашки петель Ø35 / 22,5 от кромки","sm");
+  /* зеркало */
+  const xm=3*(779+gapx);
+  T(g,xm+389,Y(2660)-80,"на Д4 изнутри: зеркало 500 × 1700","tiny");
+  T(g,xm+389,Y(2660)-130,"лента по периметру, клей MS-полимер","tiny");
+}
+
+/* ===== Данные для таблиц ===== */
+const state={led:true,finish:"oak",doorOpen:[false,false,false,false]};
+const doorOpen=state.doorOpen;
+const pf=()=>state.finish==="walnut"?1.16:state.finish==="olive"?.94:1;
+
+/* ===== Раскрой: детали, листы, кромка ===== */
+const SHEET_W=2800,SHEET_H=2070,KERF=4;
+const MATS={ldsp:"ЛДСП 18 дуб",mdfe:"МДФ 18 эмаль",mdfv:"МДФ 18 шпон дуба",hdf:"ХДФ 8"};
+const EDGE={"2f":"2 мм по фасаду","2p":"2 мм по периметру","1":"1 мм",paz:"паз 4 мм"};
+const CUTP=[
+ {mk:"С1",n:"Боковина",m:"ldsp",w:582,h:2700,q:2,e:"2f"},
+ {mk:"С2",n:"Перегородка",m:"ldsp",w:582,h:2664,q:3,e:"1"},
+ {mk:"С3",n:"Крыша / дно, половина",m:"ldsp",w:1565,h:582,q:4,e:"1"},
+ {mk:"С4",n:"Полка",m:"ldsp",w:758,h:560,q:11,e:"2f"},
+ {mk:"С5",n:"Обувная полка",m:"ldsp",w:758,h:520,q:6,e:"2f"},
+ {mk:"С6",n:"Цоколь, половина",m:"ldsp",w:1515,h:530,q:2,e:"1"},
+ {mk:"С7",n:"Короб антресоли",m:"ldsp",w:700,h:330,q:4,e:"1"},
+ {mk:"Ф1",n:"Фасад Д1, Д4",m:"mdfe",w:779,h:2660,q:2,e:"2p"},
+ {mk:"Ф2",n:"Фасад Д2, Д3",m:"mdfv",w:779,h:2660,q:2,e:"2p"},
+ {mk:"Ф3",n:"Фасад ящика 215",m:"ldsp",w:724,h:211,q:drawerCount(215),e:"2p"},
+ {mk:"Ф4",n:"Фасад ящика 186",m:"ldsp",w:724,h:182,q:drawerCount(186),e:"2p"},
+ {mk:"Ф5",n:"Фасад ящика 210",m:"ldsp",w:724,h:206,q:drawerCount(210),e:"2p"},
+ {mk:"З1",n:"Задняя стенка",m:"hdf",w:1570,h:2700,q:2,e:"paz"},
+ {mk:"П1",n:"Компенсационная планка",m:"ldsp",w:40,h:2700,q:2,e:"1"}
+];
+function pack(kind){
+  const pieces=[];
+  CUTP.filter(kind).forEach(p=>{for(let i=0;i<p.q;i++)pieces.push({mk:p.mk,n:p.n,m:p.m,w:p.w,h:p.h,e:p.e})});
+  pieces.sort((a,b)=>b.h-a.h||b.w-a.w);
+  const bins=[];
+  pieces.forEach(pc=>{
+    const it={mk:pc.mk,n:pc.n,m:pc.m,w:pc.w,h:pc.h};
+    if(it.h>SHEET_H&&it.w<=SHEET_H){const t=it.w;it.w=it.h;it.h=t}
+    if(it.w>SHEET_W||it.h>SHEET_H)return;
+    let done=false;
+    for(const b of bins){
+      for(const row of b.rows){
+        if(it.h<=row.h&&row.used+it.w<=SHEET_W){row.i.push({mk:it.mk,n:it.n,m:it.m,x:row.used,y:row.y,w:it.w,h:it.h});row.used+=it.w+KERF;done=true;break}
+      }
+      if(done)break;
+      const last=b.rows[b.rows.length-1],ny=last?last.y+last.h+KERF:0;
+      if(ny+it.h<=SHEET_H){const row={y:ny,h:it.h,used:0,i:[]};b.rows.push(row);row.i.push({mk:it.mk,n:it.n,m:it.m,x:0,y:ny,w:it.w,h:it.h});row.used=it.w+KERF;done=true;break}
+    }
+    if(!done){const row={y:0,h:it.h,used:0,i:[]};row.i.push({mk:it.mk,n:it.n,m:it.m,x:0,y:0,w:it.w,h:it.h});row.used=it.w+KERF;bins.push({rows:[row]})}
+  });
+  return bins;
+}
+function edgeMeters(){
+  let a2=0,a1=0;
+  CUTP.forEach(p=>{
+    const per=2*(p.w+p.h),fr=Math.max(p.w,p.h);
+    if(p.e==="2f"){a2+=fr*p.q;a1+=(per-fr)*p.q}
+    else if(p.e==="2p"){a2+=per*p.q}
+    else if(p.e==="1"){a1+=per*p.q}
+  });
+  return {e2:Math.ceil(a2*1.1/1000),e1:Math.ceil(a1*1.1/1000)};
+}
+function buildMat(){
+  const ld=pack(p=>p.m==="ldsp"),fac=pack(p=>p.m==="mdfe"||p.m==="mdfv"),hd=pack(p=>p.m==="hdf");
+  const em=edgeMeters();
+  const ldArea=Math.round(CUTP.filter(p=>p.m==="ldsp").reduce((s,p)=>s+p.w*p.h*p.q,0)/1e6*10)/10;
+  const rows=[
+    ["ЛДСП 18, «дуб светлый»","лист 2800 × 2070",ld.length+" л.",ldArea+" м² деталей; пятый лист неполный — из него запасные полки"],
+    ["МДФ 18","лист 2800 × 2070",fac.length+" л.","4 створки 779 × 2660, по 2 на лист; облицовка после раскроя"],
+    ["ХДФ 8","лист 2800 × 2070",hd.length+" л.","задняя стенка: 2 листа 1570 × 2700, стык на перегородке B/C"],
+    ["Кромка ПВХ 2 мм","лицевые торцы",em.e2+" м","фасады, полки; клейкая или под клей"],
+    ["Кромка ПВХ 1 мм","корпус",em.e1+" м","все внутренние и задние торцы"],
+    ["Клей для кромки","расплав / контактный","1 кг","если кромка без клеевого слоя"],
+    ["Шпон дуба 0,6 мм","на створки Д2, Д3","4,2 м²","или готовые створки в шпоне от фабрики"],
+    ["Эмаль NCS S 1010-Y30R","на створки Д1, Д4","4,2 м²","2 слоя + грунт, матовая"],
+    ["Зеркало 4 мм","500 × 1700","1 шт","с полировкой кромки и защитной плёнкой"],
+    ["Регулируемые опоры","80 мм","6 шт","под цоколь, 2 на секцию + запас"],
+    ["Заглушки саморезов / конфирматов","в цвет ЛДСП","60 шт","на видимые головки изнутри"],
+    ["Подпятники фетровые","двери и ящики","14 шт","чтобы створки не хлопали"],
+    ["Силикон нейтральный","прозрачный","1 туб","шов с потолком и стеной"],
+    ["Гофра + клеммы","Ø16, 10 м","1 компл.","питание LED и розетка в секции D"]
+  ];
+  document.querySelector("#tMat tbody").innerHTML=rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td class='n'>"+r[2]+"</td><td>"+r[3]+"</td></tr>").join("");
+  const fix=[
+    ["Стойки ↔ дно и крыша","Конфирмат 7 × 50 (или эксцентрик + шкант 8 × 30)","30 шт","10 соединений по 3 в торец"],
+    ["Шов крыши, дна и цоколя","Шкант 8 × 30 + стяжка эксцентриковая","16 + 8 шт","стык половин на перегородке B/C, на клей"],
+    ["Задняя стенка в паз","Клей ПВА D3 + гвозди 20 мм","0,5 кг / 60 шт","по 4–5 гвоздей на лист ХДФ"],
+    ["Съёмные полки","Полкодержатель Ø5, латунь","68 шт","4 на полку, обувные тоже 4"],
+    ["Штанги Ø25","Держатель штанги, латунь","8 шт","2 на штангу, 4 штанги"],
+    ["Фасады","Петля Blum Clip Top 110° с доводчиком","24 шт","6 на створку 2660"],
+    ["Петли","Саморез 4 × 16","96 шт","4 на петлю"],
+    ["Ящики","Направляющие Blum Legrabox 500","9 компл.","B — 4, C — 2, D — 3"],
+    ["Направляющие","Саморез 3,5 × 15","54 шт","6 на пару"],
+    ["Ручки","Профиль Gola 16, латунь","11 м","врезка в торец створки, заглушки 8 шт"],
+    ["Подсветка","LED-профиль 12 × 10 + лента 2700 K","12 м / 13 м","блок 100 Вт, 4 датчика, 6 коннекторов"],
+    ["К стене","Анкер 8 × 80 + регулируемый подвес","6 + 6 шт","три точки, через компенсационную планку"],
+    ["Зеркало на Д4","Зеркалодержатели / лента VHB","1 компл.","4 опоры снизу, 2 сверху"],
+    ["Мелочь","Малярный скотч, уайт-спирит, ветошь","1 компл.","обезжирить перед кромкой и силиконом"]
+  ];
+  document.querySelector("#tFix tbody").innerHTML=fix.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td class='n'>"+r[2]+"</td><td>"+r[3]+"</td></tr>").join("");
+}
+function drawCut(){
+  const host=document.getElementById("cutmap");if(!host)return;host.innerHTML="";
+  const tiles=[
+    ["ldsp",["ldsp"],"ЛДСП 18 «дуб светлый»"],
+    ["mdf",["mdfe","mdfv"],"МДФ 18 под фасады"],
+    ["hdf",["hdf"],"ХДФ 8, задняя стенка"]
+  ];
+  tiles.forEach(([k,ms,ttl])=>{
+    const bins=pack(p=>ms.indexOf(p.m)>=0);
+    bins.forEach((b,bi)=>{
+      const used=b.rows.reduce((s,r)=>s+r.i.reduce((a,i)=>a+i.w*i.h,0),0);
+      const fig=document.createElement("figure");
+      const cap=document.createElement("figcaption");
+      cap.innerHTML="<span>Лист "+(bi+1)+" / "+bins.length+" · "+ttl+"</span><span>занято "+Math.round(used/(SHEET_W*SHEET_H)*100)+" %</span>";
+      fig.appendChild(cap);
+      const svg=E("svg",{viewBox:"-150 -180 3100 2430",role:"img","aria-label":ttl+": карта раскроя, лист "+(bi+1)+" из "+bins.length},fig);
+      R(svg,0,0,SHEET_W,SHEET_H,"sheetline");
+      b.rows.forEach(row=>row.i.forEach(it=>{
+        R(svg,it.x,it.y,it.x+it.w,it.y+it.h,it.m==="hdf"?"partb":"part");
+        const cx=it.x+it.w/2,cy=it.y+it.h/2,thin=it.h<110||it.w<170;
+        if(thin){T(svg,cx,cy+10,it.mk+" "+it.w+"×"+it.h,"partn")}
+        else{
+          T(svg,cx,cy-4,it.mk,"partt");
+          T(svg,cx,cy+36,it.w+"×"+it.h,"partn");
+          if(it.h>500&&it.w>700)T(svg,cx,cy+72,it.n,"tiny");
+        }
+      }));
+      T(svg,SHEET_W/2,SHEET_H+96,"2800 × 2070 · пропил 4 мм между деталями","tiny");
+      fig.appendChild(svg);host.appendChild(fig);
+    });
+  });
+}
+function cutCsv(){
+  const rows=[["Марка","Деталь","Материал","Ширина, мм","Высота, мм","Кол-во","Кромка"]];
+  CUTP.forEach(p=>rows.push([p.mk,p.n,MATS[p.m],p.w,p.h,p.q,EDGE[p.e]]));
+  const ld=pack(p=>p.m==="ldsp"),fac=pack(p=>p.m==="mdfe"||p.m==="mdfv"),hd=pack(p=>p.m==="hdf"),em=edgeMeters();
+  rows.push(["","Листы ЛДСП 2800 × 2070",ld.length,"","","",""]);
+  rows.push(["","Листы МДФ 2800 × 2070",fac.length,"","","",""]);
+  rows.push(["","Листы ХДФ 2800 × 2070",hd.length,"","","",""]);
+  rows.push(["","Кромка 2 мм, м",em.e2,"","","",""]);
+  rows.push(["","Кромка 1 мм, м",em.e1,"","","",""]);
+  const txt="\ufeff"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"}));
+  a.download="shkaf-spalnya-raskroy.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function shelfCount(){return BAYS.reduce((n,b)=>n+b.shelves.length,0)}
+function shoeCount(){return BAYS.reduce((n,b)=>n+b.shoes.length,0)}
+function drawerCount(dh){return BAYS.reduce((n,b)=>n+(dh==null?b.drawers.length:(b.dh===dh?b.drawers.length:0)),0)}
+
+const HW=[
+ ["Петля Blum Clip Top 110° с доводчиком",24,"16"],
+ ["Штанга Ø25, дуб, 724 мм",4,"26"],
+ ["Держатель штанги, латунь",8,"9"],
+ ["Направляющие Blum Legrabox, 500 мм",drawerCount(),"96"],
+ ["Полкодержатель Ø5, латунь",shelfCount()*4+shoeCount()*4,"3"],
+ ["Профиль Gola 16 мм, латунь, м.п.",10.6,"34"],
+ ["LED-профиль 12 × 10, м.п.",12,"22"],
+ ["Лента 2700 K 12 Вт/м + блок 100 Вт",13,"18"],
+ ["Датчик открытия двери, 4 шт",4,"14"],
+ ["Зеркало 500 × 1700, 4 мм, кромка",1,"210"],
+ ["Корзина плетёная 400 × 300 × 200",3,"46"],
+ ["Стяжка эксцентриковая / конфирмат, компл.",1,"120"]
+];
+function hwRows(factor){
+  let total=0;
+  const rows=HW.map(([n,q,p])=>{const sum=Math.round(q*+p*(n.indexOf("Gola")>=0||n.indexOf("Петля")>=0?factor:1));total+=sum;
+    return "<tr><td>"+n+"</td><td class='n'>"+q+"</td><td class='n'>"+p+"</td><td class='n'>"+sum+"</td></tr>"}).join("");
+  const materials=total,work=Math.round(total*.28);total+=work;
+  return {rows:rows+"<tr><td>Сборка, монтаж, регулировка</td><td class='n'>—</td><td class='n'>28 %</td><td class='n'>"+work+"</td></tr>",total,materials,work};
+}
+
+function fmt(n){return n.toLocaleString("ru-RU")}
+
+function buildTables(){
+  /* секции */
+  document.querySelector("#tBay tbody").innerHTML=BAYS.map(b=>
+    "<tr><td class='m'>"+b.id+"</td><td>"+b.t+"</td><td class='n'>760 × 600</td><td>"+b.fill+"</td></tr>").join("");
+
+  /* раскрой */
+  document.querySelector("#tCut tbody").innerHTML=CUTP.map(p=>
+    "<tr><td class='m'>"+p.mk+"</td><td>"+p.n+"</td><td>"+MATS[p.m]+"</td><td class='n'>"+p.w+"</td><td class='n'>"+p.h+"</td><td class='n'>"+p.q+"</td><td>"+EDGE[p.e]+"</td></tr>").join("");
+  const ld=pack(p=>p.m==="ldsp"),fac=pack(p=>p.m==="mdfe"||p.m==="mdfv"),hd=pack(p=>p.m==="hdf");
+  const areaOf=f=>Math.round(CUTP.filter(f).reduce((s,p)=>s+p.w*p.h*p.q,0)/1e6*100)/100;
+  const ldArea=areaOf(p=>p.m==="ldsp"),facArea=areaOf(p=>p.m==="mdfe"||p.m==="mdfv"),hdArea=areaOf(p=>p.m==="hdf");
+  document.querySelector("#tCut tfoot").innerHTML="<tr><td colspan='7'>ЛДСП 18 — "+ldArea+" м² деталей на "+ld.length+" листах 2800 × 2070 с пропилом 4 мм. Фасады — "+facArea+" м² на "+fac.length+" листах МДФ, по 2 створки на лист. ХДФ — "+hdArea+" м² на "+hd.length+" листах.</td></tr>";
+
+  /* фурнитура и смета */
+  const hw=hwRows(pf());
+  document.querySelector("#tHw tbody").innerHTML=hw.rows;
+  document.querySelector("#tHw tfoot").innerHTML="<tr><td>Итого</td><td></td><td></td><td class='n'>"+fmt(hw.total)+" BYN</td></tr>";
+  const corpus=Math.round(ld.length*210+8.29*(state.finish==="olive"?240:330)*pf()+8.5*32);
+  const sumBox=document.getElementById("sumBox");
+  sumBox.innerHTML=    "<div class='row'><b>Корпус и фасады</b><div class='r'><span>ЛДСП "+ld.length+" листов, фасады 8,29 м², ХДФ</span><span class='mono'>"+fmt(corpus)+"</span></div></div>"+
+    "<div class='row'><b>Фурнитура и свет</b><div class='r'><span>петли, ящики, штанги, LED, зеркало</span><span class='mono'>"+fmt(hw.materials)+"</span></div></div>"+
+    "<div class='row'><b>Сборка и монтаж</b><div class='r'><span>28 % от фурнитуры</span><span class='mono'>"+fmt(hw.work)+"</span></div></div>"+
+    "<div class='row'><b>Итого по листу</b><div class='r'><span>ориентир, без доставки</span><span class='mono'>≈ "+fmt(hw.total+corpus)+" BYN</span></div></div>"+
+    "<div class='row'><span class='tiny'>Цены: ЛДСП «дуб» 210 BYN/лист, шпон 330 BYN/м², эмаль 240 BYN/м². Точную смету даёт фабрика после замера.</span></div>";
+  document.getElementById("stampSum").textContent="≈ "+fmt(hw.total+corpus)+" BYN";
+  return {hw:hw.total+corpus};
+}
+
+/* ===== Карточка секции ===== */
+function selectBay(i){
+  const b=BAYS[i];
+  document.getElementById("bayName").textContent="Секция "+b.id+" · "+b.t;
+  document.getElementById("bayDim").textContent="760 × 2664 × 564";
+  const rod=b.rod.length?"<li>Штанга Ø25 на "+(b.rod.length>1?b.rod.join(" и ")+" мм":"высоте "+b.rod[0]+" мм")+"</li>":"";
+  const dr=b.drawers.length?"<li>"+b.drawers.length+" ящика по "+b.dh+" мм, Blum Legrabox 500</li>":"";
+  const sh=b.shelves.length?"<li>Полки: "+b.shelves.join(", ")+" мм</li>":"";
+  const shoe=b.shoes.length?"<li>"+b.shoes.length+" наклонных обувных полок</li>":"";
+  const extra=b.id==="D"?"<li>Зеркало 500 × 1700 на двери Д4, розетка 220 В на 1200</li>":b.id==="A"?"<li>Антресоль 2400 с коробом 700 × 330</li>":"<li>Короб антресоли 700 × 330</li>";
+  document.getElementById("bayList").innerHTML=rod+sh+dr+shoe+extra;
+  document.getElementById("bayCap").innerHTML="<div class='row'><span>"+b.cap+"</span></div>";
+  document.querySelectorAll("#fill [data-bay]").forEach(el=>{
+    const on=+el.getAttribute("data-bay")===i;
+    el.style.strokeWidth=on?"3":"0";
+    el.style.stroke=on?"var(--dim)":"none";
+    el.style.fill=on?"color-mix(in srgb,var(--dim) 9%,transparent)":"";
+  });
+}
+
+/* ===== Калькулятор ===== */
+const CAP={long:724,short:1448,shelf:11*0.758*0.56,shoe:18,box:4,drawers:drawerCount()};
+function calc(){
+  const q=id=>Math.max(0,+document.getElementById(id).value||0);
+  const long=q("qLong"),shirt=q("qShirt"),pants=q("qPants"),knit=q("qKnit"),shoe=q("qShoe"),box=q("qBox");
+  const needLong=long*90, needShort=shirt*45+pants*35, needShelf=knit*.035, needShoe=shoe, needBox=box;
+  const rows=[
+    ["Длинная штанга A","длина, мм",needLong,CAP.long,"8 платьев / 6 пальто"],
+    ["Короткие штанги B","длина, мм",needShort,CAP.short,"32 рубашки или 20 рубашек + 14 брюк"],
+    ["Полки C и антресоль","площадь, м²",needShelf,CAP.shelf,"один свитер ≈ 0,035 м²"],
+    ["Обувные полки D","пар",needShoe,CAP.shoe,"6 полок по 3 пары"],
+    ["Антресоль, короба","коробов",needBox,CAP.box,"4 короба 700 × 330 × 330"]
+  ];
+  let over=0;
+  const html=rows.map(r=>{
+    const [n,u,need,cap,note]=r,pct=cap?Math.min(100,need/cap*100):0,isOver=need>cap;
+    if(isOver)over++;
+    const label=u.indexOf("м²")>=0?need.toFixed(2):Math.round(need);
+    const capLabel=u.indexOf("м²")>=0?cap.toFixed(2):Math.round(cap);
+    return "<div class='row'><div class='r'><b>"+n+"</b><span class='mono"+(isOver?"":" muted")+"' style='"+(isOver?"color:var(--warn)":"")+"'>"+label+" / "+capLabel+" "+u+"</span></div>"+
+      "<div class='bar'><i class='"+(isOver?"over":"")+"' style='width:"+pct+"%'></i></div><span class='tiny'>"+note+"</span></div>";
+  }).join("");
+  document.getElementById("calcOut").innerHTML=html;
+  const note=document.getElementById("calcNote");
+  if(!over){note.className="note ok";note.textContent="Всё помещается: запас есть по всем позициям. Секцию D можно отдать под обувь и сумки целиком, антресоль — под сезонное."}
+  else{
+    note.className="note";
+    const tips=[];
+    if(long*90>CAP.long)tips.push("длинной штанги не хватает — поднимите штангу A или уберите 2 пальто в чехлах в антресоль");
+    if(shirt*45+pants*35>CAP.short)tips.push("рубашек больше, чем две штанги B: часть уйдёт на полки C");
+    if(knit*.035>CAP.shelf)tips.push("полок под трикотаж мало — второй ряд коробов в антресоли или вакуумные пакеты");
+    if(shoe>CAP.shoe)tips.push("обувь не влезает: добавьте 2 полки в секцию D, подняв ящики на 1110");
+    if(box>CAP.box)tips.push("коробки: используйте верхнюю полку 2400 и пространство над штангой A");
+    note.textContent="Не хватает: "+tips.join("; ")+".";
+  }
+}
+
+/* ===== Смета CSV ===== */
+function csv(){
+  const hw=hwRows(pf());
+  const rows=[["Лист","Позиция","Кол-во","Ед.","Цена","Сумма"]];
+  HW.forEach(([n,q,p])=>rows.push(["Фурнитура",n,q,"шт",p,Math.round(q*+p*pf())]));
+  rows.push(["Фурнитура","Сборка и монтаж","1","компл","28 %",hw.work]);
+  rows.push(["Итого","","","","",hw.total]);
+  const csvText="\ufeff"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csvText],{type:"text/csv;charset=utf-8"}));
+  a.download="shkaf-spalnya-smeta.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+
+/* ===== Тема фасадов ===== */
+const FIN={
+  oak:{facade:"#C9A87A",facade2:"#DCD0BE",line:"#A9855C",brass:"#B08D57"},
+  walnut:{facade:"#6B4A2E",facade2:"#3A3B3E",line:"#4A3020",brass:"#C7A272"},
+  olive:{facade:"#8A8F6B",facade2:"#E4DCCB",line:"#6E7355",brass:"#A88B5A"}
+};
+function setFinish(k){
+  const f=FIN[k]||FIN.oak;state.finish=k;
+  document.documentElement.style.setProperty("--facade",f.facade);
+  document.documentElement.style.setProperty("--facade2",f.facade2);
+  document.documentElement.style.setProperty("--facadeLine",f.line);
+  document.documentElement.style.setProperty("--brass",f.brass);
+  buildTables();calc();
+}
+
+/* ===== Запуск ===== */
+drawPlan();drawFacade();drawFill();drawDoorSheet();drawSec();buildTables();buildMat();drawCut();calc();selectBay(0);
+
+document.getElementById("doorsBtn").onclick=()=>{
+  const all=doorOpen.every(Boolean);
+  doorOpen.fill(!all);paintDoors();
+};
+document.getElementById("ledBtn").onclick=()=>{
+  state.led=!state.led;
+  const b=document.getElementById("ledBtn");b.setAttribute("aria-pressed",String(state.led));b.textContent="Подсветка: "+(state.led?"вкл.":"выкл.");
+  document.querySelectorAll(".led").forEach(el=>el.style.display=state.led?"":"none");
+};
+document.getElementById("finish").onchange=e=>setFinish(e.target.value);
+document.getElementById("printBtn").onclick=()=>window.print();
+document.getElementById("csvBtn").onclick=csv;
+document.getElementById("cutCsvBtn").onclick=cutCsv;
+["qShirt","qPants","qLong","qKnit","qShoe","qBox"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
+
+/* клики по створкам и секциям */
+document.querySelectorAll("#facade [data-door]").forEach(gr=>{
+  gr.addEventListener("click",()=>{
+    const d=+gr.getAttribute("data-door");
+    doorOpen[d]=!doorOpen[d];paintDoors();selectBay(d);
+  });
+});
+document.querySelectorAll("[data-bay]").forEach(el=>{
+  el.addEventListener("click",e=>{const i=+el.getAttribute("data-bay");if(el.closest("#fill"))selectBay(i)});
+});
+})();
+</script>
+</body>
+</html>
