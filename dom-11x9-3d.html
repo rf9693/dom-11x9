@@ -264,7 +264,7 @@ h1{font:500 16px/1.25 var(--f-display);margin:0;text-wrap:balance}
   <div class="acts"><button type="button" id="walkAct">Действие</button><button type="button" id="walkLight">Свет</button><button type="button" id="walkMenu">Меню</button></div>
   <div class="acts mats" id="walkMats"><span class="mlbl">Плитка санузла · пресет</span>
     <button type="button" data-p="0">1 · Bari: синяя стена у ванной</button><button type="button" data-p="1">2 · Bari: синий за ванной</button>
-    <button type="button" data-p="2">3 · Bari: все стены белые</button><button type="button" data-p="3">4 · белый мрамор 30 × 60</button>
+    <button type="button" data-p="2">3 · Bari: все стены белые</button><button type="button" data-p="3">4 · белый мрамор 30 × 60</button><button type="button" data-p="4">5 · Bari: синяя стена ↔ горизонтально</button><button type="button" data-p="5">6 · Bari: все стены белые ↔ горизонтально</button>
   </div>
   <button class="exit" type="button" id="walkExit">Выйти</button>
 </div>
@@ -1745,6 +1745,7 @@ function bariWallTex(def){const c=document.createElement("canvas");c.width=1024;
   img.src=BARI_SRC[def];return t}
 const TILEW=new Map(),mBathWhite=M(0xffffff,{roughness:.35,clippingPlanes:[cut],clipShadows:true}),mBathBlue=M(0xffffff,{roughness:.35,clippingPlanes:[cut],clipShadows:true});
 TILEW.set(mBathWhite,bariWallTex("bariwhite"));TILEW.set(mBathBlue,bariWallTex("bariblue"));
+function setBathWallRot(dir){const r=dir==="x"?Math.PI/2:0;[mBathWhite,mBathBlue].forEach(m=>{const b=TILEW.get(m);if(b&&b.__tw)b.__tw.forEach(t=>{t.center.set(.5,.5);t.rotation=r;t.needsUpdate=true})});MOV=true;HOT=performance.now()+1800}
 function tileWallMat(mat,p,q,lo,hi,fwd){const base=TILEW.get(mat),m=mat.clone(),t=base.clone();if(base.__tw)base.__tw.push(t);t.needsUpdate=true;t.repeat.set((q-p)/2400,(hi-lo)/2400);t.offset.set(((fwd?p:-q)/2400)%1,(lo/2400)%1);m.map=t;const n=nmOf(base).clone();n.needsUpdate=true;n.repeat.copy(t.repeat);n.offset.copy(t.offset);m.normalMap=n;m.normalScale=new THREE.Vector2(.8,.8);WALLM.push({m,w:q-p,h:hi-lo,u:fwd?p:-q,v:lo});return m}
 function paint(ax,a1,a2,face,dir,ops,mat,y0,y1){
   y0=y0||0;y1=y1||H;const c1=dir>0?face:face-4,c2=dir>0?face+4:face;
@@ -2886,11 +2887,11 @@ function exitWalk(){if(!WALK)return;WALK=false;if(document.pointerLockElement)do
   controls.target.copy(camera.position.clone().add(lookDir().multiplyScalar(1.5)));controls.update();Object.keys(KEYS).forEach(k=>KEYS[k]=false);Object.keys(PAD).forEach(k=>PAD[k]=false)}
 document.getElementById("walkBtn").onclick=enterWalk;document.getElementById("walkExit").onclick=exitWalk;
 /* те же пресеты, что в панели санузла, — прямо во время прогулки */
-const WBATH=[["bariwhite","all","bariblue",1],["bariwhite","tub","bariblue",1],["bariwhite","","",1],["calacatta","","",0]],
-  WBNAME=["Axima Bari: белые стены, синяя стена у ванной 600 × 1200","Axima Bari: синий только за ванной 600 × 1200","Axima Bari: все стены белые 600 × 1200","белый мрамор 30 × 60"];
+const WBATH=[["bariwhite","all","bariblue",1,"y"],["bariwhite","tub","bariblue",1,"y"],["bariwhite","","",1,"y"],["calacatta","","",0,"y"],["bariwhite","all","bariblue",1,"x"],["bariwhite","","",1,"x"]],
+  WBNAME=["Axima Bari: белые стены, синяя стена у ванной 600 × 1200 ↕ вертикально","Axima Bari: синий только за ванной 600 × 1200 ↕","Axima Bari: все стены белые 600 × 1200 ↕","белый мрамор 30 × 60","Axima Bari: белые стены, синяя стена у ванной 600 × 1200 ↔ горизонтально","Axima Bari: все стены белые 600 × 1200 ↔ горизонтально"];
 document.querySelectorAll("#walkMats button").forEach(b=>{b.onclick=()=>{const q=WBATH[+b.dataset.p],i=+b.dataset.p;
   document.querySelectorAll("#walkMats button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-  b.setAttribute("aria-pressed","true");setBathPreset(q[0],q[1],q[2],q[3]);
+  b.setAttribute("aria-pressed","true");setBathPreset(q[0],q[1],q[2],q[3],q[4]);
   const t=document.getElementById("walkToast");t.textContent="Пресет "+(i+1)+": "+WBNAME[i];t.style.opacity=1;
   clearTimeout(t._t);t._t=setTimeout(()=>{t.style.opacity=0},2400)}});
 const KM={KeyW:"f",ArrowUp:"f",KeyS:"b",ArrowDown:"b",KeyA:"l",ArrowLeft:"l",KeyD:"r",ArrowRight:"r"};
@@ -3095,7 +3096,7 @@ const WZONES={shower:[0,1000],tub:[1000,3100],all:[0,3100]};
    уходит под стекло, 350 мм — под потолок. Стена x = 7320 — 0..1000 мм, стена с окном — 1330..2330 */
 const WSHOWER={y1:2750,walls:[{wi:3,u0:360,u1:1360,dir:1},{wi:0,u0:6320,u1:7320,dir:-1}]};
 /* пресеты санузла: общая точка для панели комнаты и для кнопок в прогулке */
-function setBathPreset(wall,zone,acc,fi){TWALL.bath.mat=wall;WACC.on=!!zone;
+function setBathPreset(wall,zone,acc,fi,dir){TWALL.bath.mat=wall;TWALL.bath.dir=dir==="x"?"x":"y";setBathWallRot(TWALL.bath.dir);WACC.on=!!zone;
   if(zone){WACC.zone=zone;WACC.mat=acc;const z=WZONES[zone];WACC.u0=z[0];WACC.u1=z[1]}
   tSt("bath").on=true;if(fi!=null){TWALL.bath.fi0=fi;TWALL.bath.tw=fi?600:300;TWALL.bath.th=fi?1200:600}
   buildTiles("bath");if(typeof renderInfo==="function"&&SEL==="bath")renderInfo();
@@ -3116,7 +3117,7 @@ function realMarble(def){const key=MATTEX[def]?def:"calacatta";if(matTexCache[ke
   const img=new Image(),t=new THREE.Texture(img);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;
   img.onload=()=>{t.needsUpdate=true;try{t.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy())}catch(e){};MOV=true;HOT=performance.now()+2000};
   img.src=MATTEX[key];return matTexCache[key]=t}
-const TWALL={bath:{H:2750,tw:600,th:1200,fi0:1,mat:"bariwhite",walls:[
+const TWALL={bath:{H:2750,tw:600,th:1200,dir:"y",fi0:1,mat:"bariwhite",walls:[
   {ax:"h",at:360,dir:1,u0:4990,u1:7320,holes:[[5680,6280,0,2500]]},
   {ax:"h",at:3460,dir:-1,u0:4990,u1:7320,holes:[[5600,6400,0,2100]]},
   {ax:"v",at:4990,dir:1,u0:360,u1:3460,holes:[]},
@@ -3161,25 +3162,23 @@ function tileCells(id){const st=tSt(id),f=TFMT[st.fi],r=RR[id],ax=st.dir==="x";
 /* зона душа на стене: [u0,u1,0,H] или null */
 function showerRect(wi){const s=WSHOWER.walls.find(x=>x.wi===wi);return s?[Math.min(s.u0,s.u1),0,Math.max(s.u0,s.u1),WSHOWER.y1]:null}
 /* стены санузла: плитка до 2750, обход окна и двери; шов — по центру окна, поле душа вырезается */
-function wallCells(id){const W=TWALL[id];if(!W)return[];const out=[];
-  W.walls.forEach((w,wi)=>{const mw=W.tw+TJOINT,mh=W.th+TJOINT,sh=id==="bath"?showerRect(wi):null;
+function wallCells(id){const W=TWALL[id];if(!W)return[];const out=[],hor=W.dir==="x",tu=hor?W.th:W.tw,tv=hor?W.tw:W.th;
+  W.walls.forEach((w,wi)=>{const mw=tu+TJOINT,mh=tv+TJOINT,sh=id==="bath"?showerRect(wi):null;
     const ph=w.holes.length?((((w.holes[0][0]+w.holes[0][1])/2-w.u0-mw/2)%mw)+mw)%mw:0;
     for(let y=0;y<W.H;y+=mh)for(let u=w.u0+ph;u<w.u1;u+=mw){
-      let parts=[[u,y,Math.min(u+W.tw,w.u1),Math.min(y+W.th,W.H)]];
-      /* проёмы заданы как [u0,u1,y0,y1], а cutR ждёт [x1,y1,x2,y2] — иначе проём не вырезался
-         и стена плиткой затягивала дверь в санузле (из него было не выйти в прогулке) */
+      let parts=[[u,y,Math.min(u+tu,w.u1),Math.min(y+tv,W.H)]];
       w.holes.forEach(h=>{parts=parts.flatMap(p=>cutR(p,[h[0],h[2],h[1],h[3]]))});
       if(sh)parts=parts.flatMap(p=>cutR(p,sh));
       parts.forEach(p=>{const pw=p[2]-p[0],ph2=p[3]-p[1];if(pw<2||ph2<2)return;
-        out.push({wi,sh:0,u1:p[0],u2:p[2],y1:p[1],y2:p[3],cu:u,cv:y,full:pw>=W.tw-1.5&&ph2>=W.th-1.5})})}});
+        out.push({wi,sh:0,u1:p[0],u2:p[2],y1:p[1],y2:p[3],cu:u,cv:y,full:pw>=tu-1.5&&ph2>=tv-1.5})})}});
   return out}
 /* душ: отдельная плитка своей сеткой от внутреннего угла, не связанной со стенами */
-function showerWallCells(id){const W=TWALL[id];if(!W)return[];const out=[],mw=W.tw+TJOINT,mh=W.th+TJOINT;
+function showerWallCells(id){const W=TWALL[id];if(!W)return[];const out=[],hor=W.dir==="x",tu=hor?W.th:W.tw,tv=hor?W.tw:W.th,mw=tu+TJOINT,mh=tv+TJOINT;
   WSHOWER.walls.forEach(s=>{const len=Math.abs(s.u1-s.u0),c0=Math.min(s.u0,s.u1),c1=Math.max(s.u0,s.u1);
     const uu=(a,b)=>s.dir>0?[c0+a,c0+b]:[c1-b,c1-a];
     for(let y=0;y<WSHOWER.y1;y+=mh)for(let k=0;k*mw<len;k++){
-      const [u1,u2]=uu(k*mw,Math.min(k*mw+W.tw,len)),y2=Math.min(y+W.th,WSHOWER.y1),cu=s.dir>0?c0+k*mw:c1-(k+1)*mw+TJOINT;
-      out.push({wi:s.wi,sh:1,u1,u2,y1:y,y2,cu,cv:y,full:(u2-u1)>=W.tw-1.5&&(y2-y)>=W.th-1.5})}});
+      const [u1,u2]=uu(k*mw,Math.min(k*mw+tu,len)),y2=Math.min(y+tv,WSHOWER.y1),cu=s.dir>0?c0+k*mw:c1-(k+1)*mw+TJOINT;
+      out.push({wi:s.wi,sh:1,u1,u2,y1:y,y2,cu,cv:y,full:(u2-u1)>=tu-1.5&&(y2-y)>=tv-1.5})}});
   return out}
 function buildWallTiles(id){const W=TWALL[id];if(!W)return null;
   const baseCells=wallCells(id),shCells=id==="bath"?showerWallCells(id):[],cells=baseCells.concat(shCells);
@@ -3203,9 +3202,11 @@ function buildWallTiles(id){const W=TWALL[id];if(!W)return null;
         else{const x=(w.at+w.dir*12)*S;A=[x,y1,u1];B=[x,y1,u2];C=[x,y2,u2];D=[x,y2,u1];nx=w.dir}
         [A,B,C,A,C,D].forEach(p=>{P.push(p[0],p[1],p[2]);N.push(nx,0,nz)});
         /* UV: фото Bari — один кадр на плитку (местные координаты, зеркало через плитку); камни — непрерывно, один кадр на 2000 мм */
-        if(bari){const cu=c.cu!=null?c.cu:c.u1,cv=c.cv!=null?c.cv:c.y1;let uA=(c.u1-cu)/W.tw,uB=(c.u2-cu)/W.tw;const vA=(c.y1-cv)/W.th,vB=(c.y2-cv)/W.th;
-          const mir=(Math.round(cu/(W.tw+TJOINT))&1)===1;if(mir){uA=1-uA;uB=1-uB}
-          U.push(uA,vA,uB,vA,uB,vB,uA,vA,uB,vB,uA,vB);
+        if(bari){const cu=c.cu!=null?c.cu:c.u1,cv=c.cv!=null?c.cv:c.y1,hor=W.dir==="x",tu=hor?W.th:W.tw,tv=hor?W.tw:W.th;
+          let uA=(c.u1-cu)/tu,uB=(c.u2-cu)/tu;const vA=(c.y1-cv)/tv,vB=(c.y2-cv)/tv;
+          const mir=(Math.round(cu/(tu+TJOINT))&1)===1;if(mir){uA=1-uA;uB=1-uB}
+          if(hor)U.push(vA,uA,vA,uB,vB,uB,vA,uA,vB,uB,vB,uA);
+          else U.push(uA,vA,uB,vA,uB,vB,uA,vA,uB,vB,uA,vB);
         }else U.push(c.u1/UVS,c.y1/UVS,c.u2/UVS,c.y1/UVS,c.u2/UVS,c.y2/UVS,c.u1/UVS,c.y1/UVS,c.u2/UVS,c.y2/UVS,c.u1/UVS,c.y2/UVS)});
       const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(N,3));
       g.setAttribute("uv",new THREE.Float32BufferAttribute(U,2));
@@ -3329,6 +3330,7 @@ function renderInfo(){if(!SEL){infoBox.hidden=true;infoBox.innerHTML="";return}
     selRow("Формат, мм",TFMT.map((f,i)=>[String(i),f.id]),String(st.fi),v=>{st.fi=+v;st.on=true;st.pat=TFMT[st.fi].pat;buildTiles(SEL);renderInfo()}),
     selRow("Раскладка",[["0","прямая"],[String(.5),"вразбежку 1/2"],[String(1/3),"вразбежку 1/3"]],String(st.pat),v=>{st.pat=+v;buildTiles(SEL);renderInfo()}),
     selRow("Направление",[["x","длинной стороной ↔"],["y","длинной стороной ↕"]],st.dir,v=>{st.dir=v;buildTiles(SEL);renderInfo()}));
+  if(SEL==="bath")tw.append(selRow("Стены санузла",[["y","вертикально ↕"],["x","горизонтально ↔"]],TWALL.bath.dir||"y",v=>{TWALL.bath.dir=v;setBathWallRot(v);buildTiles(SEL);renderInfo()}));
   const ti=tileInfo[SEL];
   if(ti){const p=document.createElement("p");p.className="rstat";
     p.textContent="Пол: "+ti.n+", подрезов "+ti.cuts+(ti.wn?" · Стены: "+ti.wn+", подрезов "+ti.wcuts:"")+(ti.shn?" · душ 1 × 1 м: "+ti.shn+", подрезов "+ti.shcuts:"")+" · шов 2 мм";tw.append(p)}
