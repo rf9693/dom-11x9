@@ -2059,7 +2059,7 @@ box(900,370,2300,400,1900,2300,mOak); // полка над окном
 const KANIM=[];
 (function(){
  const mCer=M(0xFBFBF9,{roughness:.08}),mCerD=M(0xFBFBF9,{roughness:.08,side:THREE.DoubleSide}),mBlk=M(0x1C1D1F,{roughness:.38,metalness:.55}),mBlk2=M(0x2C2E31,{roughness:.3,metalness:.5}),
-  mTray=M(0xEDEBE6,{roughness:.6}),mWat=M(0x8CCBE0,{roughness:.02,metalness:.1,transparent:true,opacity:.55,depthWrite:false}),
+  mTray=M(0xE4E1DB,{roughness:.45}),mPodG=M(0xB8B4AC,{roughness:.9}),mWat=M(0x8CCBE0,{roughness:.02,metalness:.1,transparent:true,opacity:.55,depthWrite:false}),
   mStr=M(0xD8F0FA,{roughness:.05,transparent:true,opacity:.55,emissive:0x1E3644,depthWrite:false}),mTw=M(0xD9CFC0,{roughness:1}),mTw2=M(0x8C9A86,{roughness:1}),
   mPool=M(0x9FB9C2,{roughness:.05});
  const rr=(w,d,r)=>rrShape(w*S,d*S,r*S);
@@ -2129,12 +2129,12 @@ const KANIM=[];
  // держатель бумаги на стене у унитаза
  box(4990,1010,5004,1036,700,740,mBlk);cx_(5004,1023,5,5004,5116,mBlk).position.set(5060*S,720*S,1023*S);cx_(5004,1023,55,5014,5114,KJ[5]).position.set(5066*S,720*S,1023*S);
 
- /* ---- Душ 1000 × 1000 в углу у окна: поддон из литьевого камня 30 мм с линейным трапом, стекло 8 мм в чёрном профиле, распашная дверь; окно 600 × 2500 — в 40 мм от поддона ---- */
- box(6320,360,7320,1360,0,30,mTray);box(7210,420,7250,1300,30,31,mBlk);
- box(6320,1352,7320,1360,30,2000,mGlass);box(6316,360,6324,700,30,2000,mGlass);
- box(6313,360,6327,376,30,2000,mBlk);box(7304,1346,7320,1362,30,2000,mBlk);box(6320,1346,7320,1362,1994,2004,mBlk);box(6313,360,6327,700,1994,2004,mBlk);
+ /* ---- Душ 1000 × 1000 в углу у окна: бетонный подиум 100 мм под плиткой пола 60 × 60 (швы продолжают сетку пола, уклон 15 мм к трапу не моделируется) с линейным трапом, стекло 8 мм в чёрном профиле, распашная дверь; окно 600 × 2500 — в 40 мм от подиума ---- */
+ box(6320,360,7320,1360,0,100,mTray);box(7210,420,7250,1300,100,101,mBlk);box(6794,360,6796,1360,100,100.5,mPodG);box(6320,758,7320,760,100,100.5,mPodG);box(6319.5,758,6320.5,760,2,100,mPodG);
+ box(6320,1352,7320,1360,100,2000,mGlass);box(6316,360,6324,700,100,2000,mGlass);
+ box(6313,360,6327,376,100,2000,mBlk);box(7304,1346,7320,1362,100,2000,mBlk);box(6320,1346,7320,1362,1994,2004,mBlk);box(6313,360,6327,700,1994,2004,mBlk);
  [300,1700].forEach(y=>box(6310,690,6330,716,y,y+80,mBlk));
- {const g=kGrp(6320,0,701);kB(g,6316,703,6324,1346,30,2000,mGlass);kB(g,6296,1190,6344,1202,950,1250,mBlk);kB(g,6296,1180,6344,1212,940,950,mBlk);kB(g,6296,1180,6344,1212,1250,1260,mBlk);
+ {const g=kGrp(6320,0,701);kB(g,6316,703,6324,1346,100,2000,mGlass);kB(g,6296,1190,6344,1202,950,1250,mBlk);kB(g,6296,1180,6344,1212,940,950,mBlk);kB(g,6296,1180,6344,1212,1250,1260,mBlk);
   kAdd(g,a=>{g.rotation.y=-1.4*a},["открыть дверь душа","закрыть дверь душа"])}
  // термостат на стене, штанга, кронштейн и тропическая лейка 300 × 300, ручной душ на шланге
  const shG=kGrp(0,0,0);kB(shG,7298,720,7320,900,1030,1130,mBlk);cx_(7280,760,30,7268,7298,mBlk,shG).position.set(7283*S,1080*S,760*S);cx_(7280,860,30,7268,7298,mBlk,shG).position.set(7283*S,1080*S,860*S);
@@ -2147,7 +2147,7 @@ const KANIM=[];
     for(let y=2096-o;y>-P;y-=P)seg.push(x*S,y*S,z*S,(x+(Math.random()-.5)*6)*S,(y-60)*S,z*S)}
   const gg=new THREE.BufferGeometry();gg.setAttribute("position",new THREE.Float32BufferAttribute(seg,3));
   const rain=new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0xE6F6FF,transparent:true,opacity:.5,depthWrite:false}));const rg=kGrp(0,0,0);rg.add(rain);rg.visible=false;
-  const film=box(6340,380,7300,1340,30,31.5,mWat);film.visible=false;film.castShadow=false;
+  const film=box(6340,380,7300,1340,100.5,102,mWat);film.visible=false;film.castShadow=false;
   KANIM.push(now=>{if(!rg.visible)return false;rain.position.y=-((now*3.2)%P)*S;return true});
   kAdd(shG,a=>{rg.visible=film.visible=a>.05},["включить душ","выключить душ"],false)}
 
@@ -3080,7 +3080,7 @@ const TROOM={liv:{f:"600×600",pat:0,dir:"x",mat:"devon"},kid:{f:"200×600",pat:
 /* текстура на плитку пола; если материала нет в FRTEX — плитка рисуется ровным цветом TCOL */
 const FRTEX={darkmarble:bathTileTex,tp66m14:tp66Tex};
 const TCOL={devon:0x2E2F30,oak:0x7A563C,concrete:0xC9C4BB,darkmarble:0x2E2F30,tp66m14:0xE4E1DB},TGRT={devon:0x1E1E1F,oak:0x5E4C3D,concrete:0x9D968C,darkmarble:0x1E1E1F,tp66m14:0xB8B4AC};
-/* Плитка санузла: поддон душа 1000 × 1000 не облицовывается, плитка режется по его контуру;
+/* Плитка санузла: под подиумом душа 1000 × 1000 пол не облицовывается, плитка пола режется по его контуру (сам подиум под той же плиткой — в блоке душа);
    окно 600 × 2500 стоит в 40 мм от поддона, поэтому стена с окном тоже в раскладке */
 const THOLES={bath:[[6320,360,7320,1360],[6800,1360,7320,3460]]}; /* поддон и ванна без плитки: под ванну плитка заводится на 180 мм — самый экономный расклад */
 /* Якорь сетки пола TP66M14 60 × 60: шов идёт от стены детской (x = 4990) и от линии z = 760 —
@@ -3339,7 +3339,7 @@ function renderInfo(){if(!SEL){infoBox.hidden=true;infoBox.innerHTML="";return}
   if(ti){const p=document.createElement("p");p.className="rstat";
     p.textContent="Пол: "+ti.n+", подрезов "+ti.cuts+(ti.wn?" · Стены: "+ti.wn+", подрезов "+ti.wcuts:"")+(ti.shn?" · душ 1 × 1 м: "+ti.shn+", подрезов "+ti.shcuts:"")+" · шов 2 мм";tw.append(p)}
   if(SEL==="bath"){const p=document.createElement("p");p.className="rstat";
-    p.textContent="Стены душа 1000 × 1000 облицованы отдельной плиткой со своей сеткой от внутреннего угла: у угла целая плита, подрезка уходит под стекло и под потолок (при 600 × 1200 — 398 и 346 мм). Остальные стены идут своей раскладкой, стык полей — по краю душевой зоны. Окно 600 × 2500 стоит в 40 мм от поддона.";tw.append(p)}
+    p.textContent="Стены душа 1000 × 1000 облицованы отдельной плиткой со своей сеткой от внутреннего угла: у угла целая плита, подрезка уходит под стекло и под потолок (при 600 × 1200 — 398 и 346 мм). Остальные стены идут своей раскладкой, стык полей — по краю душевой зоны. Окно 600 × 2500 стоит в 40 мм от подиума душа.";tw.append(p)}
   /* стены санузла: формат (300×600 или 600×1200 вертикально), цвет, отдельная плитка душа и акцент у ванны */
   if(SEL==="bath"){
     const WF=[{id:"300 × 600 ↕",tw:300,th:600},{id:"600 × 1200 ↕",tw:600,th:1200}];
@@ -3356,7 +3356,7 @@ function renderInfo(){if(!SEL){infoBox.hidden=true;infoBox.innerHTML="";return}
     tw.append(row);
     const p=document.createElement("p");p.className="rstat";
     p.textContent="Стены — керамогранит Axima Ceramica Bari 600 × 1200 × 11 вертикально, прямая раскладка: вся стена у ванной (x = 7320, 3100 мм: за ванной и за душем) — синий, три остальные стены — белый. Душ 1000 × 1000 облицован отдельной плиткой со своей сеткой от внутреннего угла: у угла целая плита, подрезка 398 и 346 мм уходит под стекло и под потолок. Текстуры — фото Axima Ceramica Bari (белый и синий); пресеты 2–4 — запасные варианты.";tw.append(p);
-    const pf=document.createElement("p");pf.className="rstat";pf.textContent="Пол — белый керамогранит TP66M14 60 × 60 (keramo.by) под мрамор с серыми и золотыми прожилками, матовый, ректифицированный. Сетка от стены детской (x = 4990) и от линии z = 760: ряд 600 мм упирается в край поддона (z = 1360), к окну подрез 398 мм, к южной стене 292 мм, у душа крайний ряд подрезан до 126 мм; узких подрезов нет. По раскладке 16 плиток в дело, 5 упаковок по 4 шт = 7,2 м².";tw.append(pf)}
+    const pf=document.createElement("p");pf.className="rstat";pf.textContent="Пол — белый керамогранит TP66M14 60 × 60 (keramo.by) под мрамор с серыми и золотыми прожилками, матовый, ректифицированный. Сетка от стены детской (x = 4990) и от линии z = 760: ряд 600 мм упирается в край подиума душа (z = 1360), к окну подрез 398 мм, к южной стене 292 мм, у душа крайний ряд подрезан до 126 мм; узких подрезов нет. Подиум душа бетонный, +100 мм, с уклоном 1,7 % к трапу, под той же плиткой. По раскладке 16 плиток на пол и 4 на подиум — 20 в дело, 6 упаковок по 4 шт = 8,64 м².";tw.append(pf)}
   const dl=document.createElement("label");dl.className="rchk";
   const dc=document.createElement("input");dc.type="checkbox";dc.checked=DIMS;
   dc.onchange=()=>{DIMS=dc.checked;buildDims(SEL);renderInfo()};

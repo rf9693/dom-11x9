@@ -212,7 +212,7 @@ td.n{text-align:right;white-space:nowrap;font-family:var(--f-mono)}
   <div class="calc">
     <label>Ось водорозеток над поддоном, мм<input id="h" type="number" inputmode="numeric" value="1100"></label>
     <label>От оси смесителя до низа лейки по паспорту системы, мм<input id="sys" type="number" inputmode="numeric" value="1000"></label>
-    <label>Потолок над поддоном, мм<input id="ceil" type="number" inputmode="numeric" value="2750"></label>
+    <label>Потолок над подиумом душа, мм<input id="ceil" type="number" inputmode="numeric" value="2710"></label>
     <label>Межосевое между водорозетками, мм<input id="ax" type="number" inputmode="numeric" value="150"></label>
     <label>Разница высот двух выводов, мм<input id="dh" type="number" inputmode="numeric" value="0"></label>
     <label>Сейчас торец выступает из блока, мм<input id="out" type="number" inputmode="numeric" value="27"></label>
@@ -226,7 +226,7 @@ td.n{text-align:right;white-space:nowrap;font-family:var(--f-mono)}
     <div id="r3"><small>Межосевое</small><b>—</b><span></span></div>
     <div id="r4"><small>Глубина вывода</small><b>—</b><span></span></div>
   </div>
-  <p class="muted" style="font-size:13px">Потолок натяжной на 2810 от чистового пола; верх поддона обычно на 40–120 мм выше пола — вычтите его. Расстояние «смеситель — лейка» есть в паспорте системы (часто пишут «высота системы» и «от оси подключения»).</p>
+  <p class="muted" style="font-size:13px">Потолок натяжной на 2810 от чистового пола; подиум душа в проекте на 100 мм выше пола, поэтому над ним 2710 мм. Расстояние «смеситель — лейка» есть в паспорте системы (часто пишут «высота системы» и «от оси подключения»).</p>
 </section>
 
 <section class="card">
@@ -331,7 +331,7 @@ td.n{text-align:right;white-space:nowrap;font-family:var(--f-mono)}
    4:['Готовый душ: снаружи только панель и лейка','<ul><li>Крышку снимают и ставят <b>внешнюю панель</b> с ручкой или кнопками. Она закрывает отверстие целиком.</li><li>В верхний вывод вкручивают <b>кронштейн из стены</b>, на нём висит тропическая лейка.</li><li>Сбоку стоит шланговое подключение и держатель ручного душа.</li><li>Штанги и смесителя на стене нет: вся механика внутри коробки, а панель снимается для обслуживания.</li></ul>']
   };
   function draw(){
-    var h=v('h')||1100, sys=v('sys')||1000, ceil=v('ceil')||2750, top=h+sys, ho=top+60, H=Math.max(ceil,top+220), wp=(m==='skr')?Math.max(2200,ho+100):2200;
+    var h=v('h')||1100, sys=v('sys')||1000, ceil=v('ceil')||2710, top=h+sys, ho=top+60, H=Math.max(ceil,top+220), wp=(m==='skr')?Math.max(2200,ho+100):2200;
     var y0=575, k=545/H, W=1000, x0=36, Y=function(q){return y0-q*k}, X=function(q){return x0+q*k}, cx=X(500), hs=h+650;
     var o=[];
     function R(a,b,c,d,at){o.push('<rect x="'+X(a)+'" y="'+Y(d)+'" width="'+((c-a)*k)+'" height="'+((d-b)*k)+'" '+at+'/>')}
