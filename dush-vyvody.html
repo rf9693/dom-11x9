@@ -208,9 +208,9 @@ td.n{text-align:right;white-space:nowrap;font-family:var(--f-mono)}
 </section>
 
 <section class="card" id="calc">
-  <div class="sh"><span class="eyebrow">КАЛЬКУЛЯТОР</span><h2>Проверьте свои выводы</h2><p class="muted">Подставьте то, что намерили рулеткой. Высоты — от верха поддона (будущего чистового уровня в душе).</p></div>
+  <div class="sh"><span class="eyebrow">КАЛЬКУЛЯТОР</span><h2>Проверьте свои выводы</h2><p class="muted">Подставьте то, что намерили рулеткой. Высоты — от верха подиума (будущего чистового уровня в душе).</p></div>
   <div class="calc">
-    <label>Ось водорозеток над поддоном, мм<input id="h" type="number" inputmode="numeric" value="1100"></label>
+    <label>Ось водорозеток над подиумом, мм<input id="h" type="number" inputmode="numeric" value="1100"></label>
     <label>От оси смесителя до низа лейки по паспорту системы, мм<input id="sys" type="number" inputmode="numeric" value="1000"></label>
     <label>Потолок над подиумом душа, мм<input id="ceil" type="number" inputmode="numeric" value="2710"></label>
     <label>Межосевое между водорозетками, мм<input id="ax" type="number" inputmode="numeric" value="150"></label>
@@ -221,7 +221,7 @@ td.n{text-align:right;white-space:nowrap;font-family:var(--f-mono)}
     <label>Плитка, мм<input id="lt" type="number" inputmode="numeric" value="9"></label>
   </div>
   <div class="res" aria-live="polite">
-    <div id="r1"><small>Низ лейки над поддоном</small><b>—</b><span></span></div>
+    <div id="r1"><small>Низ лейки над подиумом</small><b>—</b><span></span></div>
     <div id="r2"><small>Запас до потолка</small><b>—</b><span></span></div>
     <div id="r3"><small>Межосевое</small><b>—</b><span></span></div>
     <div id="r4"><small>Глубина вывода</small><b>—</b><span></span></div>
@@ -287,9 +287,9 @@ td.n{text-align:right;white-space:nowrap;font-family:var(--f-mono)}
 <section class="card">
   <div class="sh"><span class="eyebrow">ВЫСОТЫ</span><h2>Ориентиры для тропического душа</h2></div>
   <div class="tbl"><table><thead><tr><th>Что</th><th>Где</th><th style="text-align:right">мм</th></tr></thead><tbody>
-    <tr><td>Ось смесителя (водорозеток)</td><td>над верхом поддона</td><td class="n">1000–1200</td></tr>
+    <tr><td>Ось смесителя (водорозеток)</td><td>над верхом подиума</td><td class="n">1000–1200</td></tr>
     <tr><td>Межосевое водорозеток</td><td>по горизонтали</td><td class="n">150</td></tr>
-    <tr><td>Низ тропической лейки</td><td>над поддоном</td><td class="n">1950–2150</td></tr>
+    <tr><td>Низ тропической лейки</td><td>над подиумом</td><td class="n">1950–2150</td></tr>
     <tr><td>Запас от лейки до натяжного потолка</td><td>минимум</td><td class="n">≥ 50</td></tr>
     <tr><td>Торец водорозетки</td><td>от плоскости плитки внутрь</td><td class="n">0…3</td></tr>
     <tr><td>Гидроизоляция душевых стен</td><td>от пола</td><td class="n">2200</td></tr>
@@ -400,7 +400,7 @@ td.n{text-align:right;white-space:nowrap;font-family:var(--f-mono)}
     }
     if(st===4){for(var i=-4;i<=4;i++){var lx=cx+i*25*k;L(lx,Y(top)+6,lx+i*2,Y(top)+26,'stroke="var(--blue)" stroke-dasharray="2 3" opacity=".75"')}
       o.push('<text x="'+(X(0)+6)+'" y="'+(Y(top)+4)+'" class="d dw">'+(m==='skr'?'кронштейн, лейка':'лейка')+'</text>');}
-    o.push('<rect x="'+(X(0)-6)+'" y="'+y0+'" width="'+(W*k+12)+'" height="8" fill="var(--paper)" stroke="var(--line)"/><text x="'+X(0)+'" y="'+(y0+20)+'" class="d">верх поддона = 0</text>');
+    o.push('<rect x="'+(X(0)-6)+'" y="'+y0+'" width="'+(W*k+12)+'" height="8" fill="var(--paper)" stroke="var(--line)"/><text x="'+X(0)+'" y="'+(y0+20)+'" class="d">верх подиума = 0</text>');
     L(X(0)-6,Y(ceil),X(W)+120,Y(ceil),'stroke="var(--muted)" stroke-dasharray="5 4"');o.push('<text x="'+(X(W)+8)+'" y="'+(Y(ceil)-5)+'" class="d">потолок '+ceil+'</text>');
     var dx=X(W)+18;
     function dim(a,b,label,cls,x){L(x,Y(a),x,Y(b),'stroke="var(--muted)"');L(x-4,Y(a),x+4,Y(a),'stroke="var(--muted)"');L(x-4,Y(b),x+4,Y(b),'stroke="var(--muted)"');o.push('<text x="'+(x+5)+'" y="'+(Y(b)+14)+'" class="'+cls+'">'+label+'</text>')}
@@ -492,7 +492,7 @@ td.n{text-align:right;white-space:nowrap;font-family:var(--f-mono)}
       var gx=X(850),gy=Y(h+450);C(gx,gy,15,'fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"');L(gx,gy,gx+8,gy-8,'stroke="var(--acc)" stroke-width="2"');
       o.push('<path d="M'+gx+' '+(gy+15)+' V'+(Y(h)-14)+' H'+(X(720)+8)+'" fill="none" stroke="var(--chrome)" stroke-width="2"/><text x="'+(gx-10)+'" y="'+(gy-20)+'" class="d">бар</text>');}
     if(s===9)tr.slice(1).forEach(function(t){R(t[0]-50,t[1],t[2]+50,t[3],'fill="none" stroke="var(--acc)" stroke-dasharray="2 2" opacity=".8"')});
-    o.push('<rect x="'+(X(0)-6)+'" y="'+y0+'" width="'+(W*k+12)+'" height="8" fill="var(--paper)" stroke="var(--line)"/><text x="'+X(0)+'" y="'+(y0+20)+'" class="d">верх поддона = 0</text>');
+    o.push('<rect x="'+(X(0)-6)+'" y="'+y0+'" width="'+(W*k+12)+'" height="8" fill="var(--paper)" stroke="var(--line)"/><text x="'+X(0)+'" y="'+(y0+20)+'" class="d">верх подиума = 0</text>');
     var dx=X(W)+18;
     function dim(a,b,label,cls,x){L(x,Y(a),x,Y(b),'stroke="var(--muted)"');L(x-4,Y(a),x+4,Y(a),'stroke="var(--muted)"');L(x-4,Y(b),x+4,Y(b),'stroke="var(--muted)"');o.push('<text x="'+(x+5)+'" y="'+(Y(b)+14)+'" class="'+cls+'">'+label+'</text>')}
     dim(0,h,'центр '+h,'da',dx);dim(0,ho,'вывод '+ho,'d',dx+62);

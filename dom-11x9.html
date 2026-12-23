@@ -806,7 +806,7 @@ function tileLayout(sf,f,o){
  let sy=0,best=-1;
  if(sf.rowFit){const len=M[3]-M[1],n=Math.max(1,Math.floor(len/my)),r=len-n*my;sy=((r/2<my/3&&n>1?(r+my)/2:r/2)-my)}
  else if(wallV&&(M[3]-M[1])%my>=Math.min(ty/4,250))sy=0;else for(let s=0;s>-my;s-=2){const e=edge(M[1],M[3],s,ty,my);if(e>best+.5){best=e;sy=s}}
- // якорь сетки: шов стоит точно по линии плана (у санузла — по краю поддона), дальше идут целые плиты и подрезка у стены
+ // якорь сетки: шов стоит точно по линии плана (у санузла — по краю подиума), дальше идут целые плиты и подрезка у стены
  let ancSx=null;
  if(sf.anchor){const a=rot?sf.anchor.x:sf.anchor.z;if(a!=null)sy=((a-M[1])%my+my)%my;const b=rot?sf.anchor.z:sf.anchor.x;if(b!=null)ancSx=((b-M[0])%mx+mx)%mx}
  let rows;const mkRows=()=>{rows=[];for(let y=M[1]+sy-Math.ceil((M[1]+sy-bb[1])/my)*my;y<bb[3];y+=my)rows.push(y)};mkRows();
